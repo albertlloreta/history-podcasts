@@ -1,0 +1,7 @@
+{
+  // history.allr.cat: Worker només amb fitxers estàtics (dist/ el fa scripts/deploy.sh)
+  "name": "history-podcasts",
+  "compatibility_date": "2026-10-23",
+  "assets": { "directory": "./dist", "html_handling": "auto-trailing-slash" },
+  "routes": [{ "pattern": "history.allr.cat", "custom_domain": true }]
+}

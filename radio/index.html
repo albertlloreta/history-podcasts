@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>Radio history.allr.cat</title>
+<meta name="description" content="A radio station playing history podcasts and lectures around the clock. Everyone hears the same episode at the same time.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23f0644d'/%3E%3Cpath d='M12.5 9.5v13l11-6.5z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://history.allr.cat/radio/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://history.allr.cat/radio/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Radio history.allr.cat">
+<meta property="og:description" content="A 24/7 digital radio playing history podcasts and lectures.">
+<meta property="og:image" content="https://history.allr.cat/radio/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Radio history.allr.cat: strips of artworks from every era, with a play button">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/dm-serif-display.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: 'DM Serif Display'; font-display: swap; src: url(fonts/dm-serif-display.woff2) format('woff2'); }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #fdf6e3; --bg-2: #ede8d6; --fg: #002b36; --muted: #586e75; --line: #cfd0c0; --accent: #1f7a88;
+  --dial: #002b36; --dial-fg: #fdf6e3; --agulla: #e5432d;
+  --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+  --titol: 'DM Serif Display', Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #3a3845; --bg-2: #2f2e38; --fg: #fadac3; --muted: #c0a28e; --line: #5a5360; --accent: #b6bae2;
+    --dial: #24232c; --dial-fg: #fadac3; --agulla: #f0644d; }
+}
+body { font: 16px/1.55 var(--sans); background: var(--bg); color: var(--fg); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-color: currentColor; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--agulla); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.wrap { max-width: 984px; margin: 0 auto; padding: 0 2rem; }
+
+.escena { position: relative; overflow: hidden; background: var(--dial); color: var(--dial-fg); }
+/* ── Fons: obres de l'època, que s'encadenen i es desplacen a poc a poc ── */
+.fons, .fons::after { position: absolute; inset: 0; }
+.fons::after { content: ''; background:
+  linear-gradient(0deg, var(--dial) 0, color-mix(in srgb, var(--dial) 70%, transparent) 64px, transparent 130px),
+  linear-gradient(90deg, color-mix(in srgb, var(--dial) 84%, transparent), color-mix(in srgb, var(--dial) 66%, transparent) 55%, color-mix(in srgb, var(--dial) 42%, transparent)); }
+.fons img { position: absolute; left: 0; top: 0; width: 100%; height: 150%; object-fit: cover; opacity: 0; transition: opacity 3s; animation: deriva 60s ease-in-out infinite alternate; }
+.fons img.on { opacity: 1; }
+@keyframes deriva { from { transform: translateY(0); } to { transform: translateY(-33.3%); } }
+@media (prefers-reduced-motion: reduce) { .fons img { animation: none; top: -25%; transition: none; } }
+.credit { padding-top: .45rem; font-size: .8rem; color: var(--muted); text-align: right; min-height: 1.7rem; }
+.cap { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .3rem 1rem; padding-top: 1.1rem; }
+.nom { font: 400 1.6rem/1.1 var(--titol); }
+#ones { font: 600 .86em/1 var(--sans); letter-spacing: -.01em; margin-right: .06em; }
+/* Senyal mal sintonitzat: les línies del text desplaçades de costat. Està quiet; només salta en tocar-lo o en engegar la ràdio */
+#ones { display: inline-block; white-space: nowrap; padding: .15em 0; filter: url(#glitch); }
+.lema { flex: 0 0 100%; font-size: .95rem; line-height: 1.4; text-wrap: balance; }
+.idioma { flex: 0 0 100%; display: flex; justify-content: flex-end; margin-bottom: -.2rem; }
+.idioma span { display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .7rem; border-radius: 999px; background: rgba(255,255,255,.16); color: #fff; font-size: .8rem; text-decoration: none; }
+.idioma:hover span { background: rgba(255,255,255,.28); }
+.idioma { text-decoration: none; }
+.nom a { text-decoration: none; }
+.nom a:hover { text-decoration: underline; }
+#oients { white-space: nowrap; font-size: 1.05rem; text-align: right; font-variant-numeric: tabular-nums; min-height: 1.55em; }
+
+/* ── Dial: la franja dels anys corre sota una agulla fixa, que porta l'any ── */
+.dial { position: relative; height: 78px; overflow: hidden; }
+.any { position: absolute; left: 50%; top: 0; transform: translateX(-50%); height: 32px; padding: 0 .65rem; white-space: nowrap; background: var(--agulla); color: #fff; font-size: 1.1rem; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 32px; border-radius: 3px; }
+.any:empty { display: none; }
+.franja { position: absolute; left: 50%; bottom: 0; height: 44px; overflow: visible; will-change: transform; transition: transform 2.4s cubic-bezier(.3,.05,.15,1); }
+.franja line { stroke: var(--dial-fg); opacity: .5; stroke-width: 1; }
+.franja line.g { opacity: .9; }
+.franja text { fill: var(--dial-fg); opacity: .85; font: 12px var(--sans); text-anchor: middle; font-variant-numeric: tabular-nums; }
+.franja rect { fill: var(--agulla); opacity: .6; }
+.agulla { position: absolute; left: calc(50% - 1px); bottom: 0; width: 2px; height: 50px; background: var(--agulla); }
+@media (prefers-reduced-motion: reduce) { .franja { transition: none; } }
+
+/* ── El que sona ── */
+.ara { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 1.75rem; align-items: start; position: relative; padding-top: 2.5rem; padding-bottom: 2.25rem; }
+#logo { width: 136px; height: 136px; border-radius: 4px; }
+#play { width: 92px; height: 92px; border-radius: 50%; background: var(--agulla); color: #fff; display: grid; place-items: center; }
+#play:hover { filter: brightness(1.08); }
+#play:active { transform: scale(.96); }
+#play svg { width: 38px; height: 38px; fill: currentColor; }
+#play[aria-busy=true] svg { animation: puls 1s ease-in-out infinite alternate; }
+@keyframes puls { to { opacity: .35; } }
+.sona { display: flex; align-items: center; gap: .5rem; margin-bottom: .35rem; line-height: 1.4; }
+.sona::before { content: ''; width: .55rem; height: .55rem; border-radius: 50%; background: var(--agulla); }
+h1 a { text-decoration: none; }
+h1 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+h1 { font: 400 clamp(1.6rem, 3.6vw, 2.25rem)/1.15 var(--titol); text-wrap: balance; overflow-wrap: break-word; }
+.qui { margin-top: 0.5rem; }
+.escena a { text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+.escena a:hover { text-decoration-color: currentColor; }
+.temps { margin-top: 1.1rem; }
+.barra { height: 4px; background: color-mix(in srgb, var(--dial-fg) 30%, transparent); border-radius: 2px; overflow: hidden; }
+.barra i { display: block; height: 100%; width: 0; background: var(--agulla); }
+.temps p { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.4rem; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+#avis { margin-top: 0.75rem; font-size: 0.95rem; }
+#avis:empty { display: none; }
+.control { width: 92px; }
+/* Temporitzador per dormir: la llista nativa, invisible, a sobre de la lluna i el text */
+.dorm { position: relative; display: flex; align-items: center; gap: .3rem; width: max-content; height: 26px; margin: .3rem 0 0 -3px; font-size: .78rem; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dorm svg { flex: none; width: 26px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; }
+.dorm.on svg { fill: currentColor; }
+.dorm:hover span { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.dorm:focus-within { outline: 2px solid var(--agulla); outline-offset: 2px; }
+.dorm select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+.dorm option { color: #222; background: #fff; }
+#volum { display: flex; align-items: center; gap: .3rem; margin-top: .7rem; width: 92px; }
+#volum input { flex: 1; min-width: 0; accent-color: var(--agulla); }
+#mut { flex: none; display: grid; place-items: center; width: 26px; height: 26px; margin-left: -3px; }
+#mut svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+#mut .caixa { fill: currentColor; stroke-linejoin: round; }
+#mut .creu, #volum.mut .ona, #volum.fluix .gran { display: none; }
+#volum.mut .creu { display: block; }
+
+.info { display: grid; grid-template: 'text dades' auto 'mapa dades' 1fr / minmax(0, 1.5fr) minmax(0, 1fr); gap: 2rem 3.5rem; padding-top: 1.25rem; }
+.text { grid-area: text; } .mapa { grid-area: mapa; } dl { grid-area: dades; }
+.mapa svg { display: block; width: 100%; aspect-ratio: 2; background: var(--bg-2); border-radius: 4px; }
+.mapa { position: relative; }
+.mapa svg { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.mapa svg.mou { cursor: grabbing; }
+.zoom { position: absolute; right: .6rem; top: .6rem; display: grid; border-radius: 4px; overflow: hidden; background: var(--bg); }
+.zoom button { width: 36px; height: 36px; font-size: 1.25rem; line-height: 1; }
+.zoom button + button { border-top: 1px solid var(--line); }
+.zoom button:disabled { opacity: .35; cursor: default; }
+#z-torna { position: absolute; left: .6rem; top: .6rem; height: 36px; padding: 0 .8rem; border-radius: 4px; background: var(--bg); font-size: .9rem; }
+.zoom button:hover:not(:disabled), #z-torna:hover { color: var(--agulla); }
+.mapa path { fill: color-mix(in srgb, var(--fg) 24%, var(--bg-2)); stroke: color-mix(in srgb, var(--fg) 24%, var(--bg-2)); stroke-width: .6px; vector-effect: non-scaling-stroke; }
+/* Sense fronteres: les actuals no servirien per a gairebé cap capítol. _PC i _OC només es dibuixen quan toca */
+.mapa path[data-p=_PC]:not(.on), .mapa path[data-p=_OC]:not(.on) { display: none; }
+.mapa path.on { fill: color-mix(in srgb, var(--agulla) 48%, var(--bg-2)); stroke: none; }
+.mapa circle { fill: var(--agulla); }
+.mapa circle.halo { opacity: .28; }
+figcaption { margin-top: .5rem; }
+.text p { font-size: 1.08rem; line-height: 1.65; max-width: 62ch; }
+.text a { display: inline-block; margin-top: 1rem; color: var(--accent); text-decoration-color: currentColor; }
+dl { display: grid; gap: 1rem; align-content: start; }
+dt { font-size: 0.88rem; color: var(--muted); }
+dd { line-height: 1.5; }
+.llistes { margin-top: 2.75rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+h2 { font: 400 1.35rem/1.2 var(--titol); margin-bottom: 0.9rem; }
+ul { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 3.5rem; }
+li { line-height: 1.4; }
+li small { display: block; font-size: 0.88rem; color: var(--muted); margin-top: 0.1rem; }
+footer { margin-top: 3.5rem; background: var(--bg-2); font-size: 0.92rem; color: var(--muted); }
+footer .wrap { padding-top: 1.5rem; padding-bottom: calc(1.75rem + env(safe-area-inset-bottom)); }
+footer p { max-width: 75ch; }
+footer p + p { margin-top: .5rem; }
+#xifres { font: 400 1.35rem/1.3 var(--titol); color: var(--fg); margin-bottom: .9rem; text-wrap: balance; }
+
+/* ── Mòbil: una pantalla tranquil·la, amb l'obra a dalt i el capítol i el botó a baix ── */
+@media (max-width: 680px) {
+  .wrap { padding: 0 1.35rem; }
+  .escena { display: flex; flex-direction: column; min-height: 90vh; min-height: 90svh; }
+  .escena > .wrap { width: 100%; }
+  .fons { bottom: 36%; }
+  .fons::after { background: linear-gradient(0deg, var(--dial) 0, color-mix(in srgb, var(--dial) 72%, transparent) 28%, color-mix(in srgb, var(--dial) 18%, transparent) 55%, color-mix(in srgb, var(--dial) 22%, transparent) 70%, color-mix(in srgb, var(--dial) 72%, transparent) 86%, color-mix(in srgb, var(--dial) 88%, transparent)); }
+  .fons img { height: 100%; animation-name: deriva-costat; }
+  @keyframes deriva-costat { from { object-position: 25% 50%; } to { object-position: 75% 50%; } }
+  .cap { flex-direction: column; flex-wrap: nowrap; gap: .25rem; padding-top: 1.1rem; }
+  .nom { font-size: 1.4rem; white-space: nowrap; }
+  .lema { display: none; }
+  .idioma { position: absolute; right: 1.35rem; top: .45rem; width: auto; }
+  .cap { padding-top: 1.6rem; }
+  #oients { font-size: .92rem; overflow: hidden; text-overflow: ellipsis; }
+  /* La regla dels anys no hi cap bé: en queda la data, en text */
+  .dial { order: 1; height: auto; margin-top: auto; padding: 5rem 1.35rem 0; }
+  .franja, .agulla { display: none; }
+  .any { position: static; transform: none; height: auto; padding: 0; background: none; color: inherit; opacity: .85; font-size: .95rem; font-weight: 400; line-height: 1.4; text-align: right; }
+  .ara { order: 2; grid-template-columns: auto minmax(0, 1fr); gap: 0 .8rem; align-items: center; margin-top: -1.33rem; padding-top: 0; padding-bottom: 1.75rem; } /* «Ara sona» comparteix línia amb la data */
+  .que { display: contents; }
+  .sona, h1, .temps, #avis, .control { grid-column: 1 / -1; }
+  .sona { font-size: .95rem; margin-bottom: .3rem; }
+  h1 { order: 1; font-size: clamp(1.45rem, 6.6vw, 1.75rem); }
+  #logo { order: 2; width: 44px; height: 44px; margin-top: 1rem; }
+  .qui { order: 3; margin-top: 1rem; font-size: .95rem; line-height: 1.4; }
+  #logo[hidden] + .qui, .qui:only-child { grid-column: 1 / -1; }
+  .temps { order: 4; margin-top: 1.5rem; }
+  .barra { height: 2px; }
+  .temps p { font-size: .8rem; opacity: .8; }
+  #avis { order: 5; }
+  .control { order: 6; justify-self: center; margin-top: 1rem; }
+  #play { width: 76px; height: 76px; }
+  #play svg { width: 32px; height: 32px; }
+  #volum { display: none; }
+  .control { width: auto; display: grid; justify-items: center; }
+  .dorm { height: 36px; margin: 1rem 0 0; padding: 0 1rem 0 .7rem; border: 1px solid color-mix(in srgb, currentColor 35%, transparent); border-radius: 999px; font-size: .88rem; }
+  .credit { font-size: .74rem; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .info { grid-template: 'text' auto 'mapa' auto 'dades' auto / minmax(0, 1fr); gap: 2.25rem; padding-top: 1.75rem; }
+  .text p { font-size: 1.02rem; }
+  dl { gap: .7rem; }
+  dl > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .75rem; align-items: baseline; }
+  ul { grid-template-columns: 1fr; gap: 1.1rem; }
+  li a { text-decoration: none; }
+  .llistes { margin-top: 2.25rem; padding-top: 2rem; }
+  #xifres { font-size: 1.2rem; }
+}
+</style>
+<script>
+// Live visits: reports which part of the site is being viewed. What it collects and what it doesn't: legal.html
+{
+  const VISITES = 'https://visites.albert-lloreta.workers.dev', s = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? `http://${location.hostname}:8792` : VISITES;
+  const e = document.createElement('script'); e.src = s + '/v.js'; e.dataset.web = 'history'; document.head.append(e);
+}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="glitch" x="-15%" y="-10%" width="130%" height="120%" color-interpolation-filters="sRGB">
+  <feTurbulence id="g-soroll" type="fractalNoise" baseFrequency="0.002 0.28" numOctaves="1" seed="7"/>
+  <feColorMatrix values="1 0 0 0 0  0 0 0 0 .5  0 0 0 0 0  0 0 0 0 1" result="n"/>
+  <feDisplacementMap id="g-desp" in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="t"/>
+  <feOffset id="g-vermell" in="t" dx="-1.2" result="a"/><feFlood flood-color="#ff3b2f"/><feComposite in2="a" operator="in" result="v"/>
+  <feOffset id="g-blau" in="t" dx="1.2" result="b"/><feFlood flood-color="#22c7d6"/><feComposite in2="b" operator="in" result="c"/>
+  <feMerge><feMergeNode in="v"/><feMergeNode in="c"/><feMergeNode in="t"/></feMerge>
+</filter></svg>
+<div class="escena">
+  <div class="fons" id="fons" aria-hidden="true"></div>
+  <header class="cap wrap">
+    <a class="idioma" href="https://historia.allr.cat/radio/" hreflang="ca"><span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.7 5.7 3.7 9s-1.2 6.3-3.7 9c-2.5-2.7-3.7-5.7-3.7-9S9.5 5.7 12 3z"/></svg>Catalan version</span></a>
+    <p class="nom"><span id="ones">Radio</span> <a href="/" target="_blank" title="Every episode, in chronological order">history.allr.cat</a></p>
+    <p id="oients" role="status"></p>
+    <p class="lema">A 24/7 digital radio playing history podcasts and lectures.</p>
+  </header>
+  <section class="ara wrap">
+    <div class="control">
+      <button id="play" aria-label="Play the radio"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="icona" d="M7 4.5v15l13-7.5z"/></svg></button>
+      <div id="volum">
+        <button id="mut" aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="caixa" d="M3 9.5v5h3.5L11.5 19V5L6.5 9.5z"/><path class="ona" d="M14.8 9.2a4 4 0 0 1 0 5.6"/><path class="ona gran" d="M17.4 6.6a7.7 7.7 0 0 1 0 10.8"/><path class="creu" d="m15.5 9.5 5 5m0-5-5 5"/></svg></button>
+        <input type="range" min="0" max="1" step="0.02" value="1" aria-label="Volume">
+      </div>
+      <label class="dorm" id="dorm" title="Sleep timer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></svg><span id="dorm-queda" aria-hidden="true">Sleep</span>
+        <select id="dorm-tria" aria-label="Sleep timer">
+          <option value="0">No timer</option>
+          <option value="10">10 minutes</option>
+          <option value="20">20 minutes</option>
+          <option value="30">30 minutes</option>
+          <option value="45">45 minutes</option>
+          <option value="60">1 hour</option>
+          <option value="90">1½ hours</option>
+          <option value="120">2 hours</option>
+          <option value="fi">At the end of the episode</option>
+        </select></label>
+    </div>
+    <div class="que">
+      <p class="sona" id="sona" hidden>Now playing:</p>
+      <h1><a id="titol" target="_blank">Tuning in…</a></h1>
+      <p class="qui" id="qui"></p>
+      <div class="temps"><div class="barra"><i id="fet"></i></div><p><span id="fa"></span><span id="queden"></span></p></div>
+      <p id="avis" role="alert"></p>
+    </div>
+    <img id="logo" width="136" height="136" alt="" hidden>
+  </section>
+  <div class="dial" id="dial">
+    <svg class="franja" id="franja" width="1" height="44" aria-hidden="true"></svg>
+    <div class="agulla"></div>
+    <p class="any" id="any"></p>
+  </div>
+</div>
+<p class="wrap credit" id="credit"></p>
+
+<main class="wrap">
+  <section class="info" id="info">
+    <div class="text"><p id="descripcio"></p><a id="enllac" target="_blank" rel="noopener">Listen from the beginning</a></div>
+    <figure class="mapa"><svg id="mapa" viewBox="-138 -84 276 141" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of the area"><g id="terres"></g><g id="punt"></g></svg><div class="zoom"><button id="z-mes" aria-label="Zoom in">+</button><button id="z-menys" aria-label="Zoom out">−</button></div><button id="z-torna" hidden>Back to the place</button><figcaption id="zona"></figcaption></figure>
+    <dl id="dades"></dl>
+  </section>
+  <section class="llistes" id="bloc-semblants">
+    <h2>Similar episodes</h2><ul id="semblants"></ul>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p id="xifres" hidden></p>
+  <p>This is a round-the-clock digital radio playing episodes from a range of history podcasts and lectures. Every episode plays directly from its producer’s own servers, ads included: this page is just another way to come across them. It is a non-profit educational project, not affiliated with or endorsed by any of the sources.</p>
+  <p><a href="/" target="_blank">Every episode, in chronological order</a>. Corrections and removals: <a href="mailto:albert@allr.cat">albert@allr.cat</a>. <a href="/legal.html" target="_blank">Legal notice and privacy</a>. <a href="https://github.com/albertlloreta/history-podcasts" target="_blank" rel="noopener">Open source on GitHub</a>.</p>
+  <p>A project by <a href="https://allr.cat" target="_blank" rel="noopener">Albert Lloreta</a>, in English and in Catalan. In Catalan: <a href="https://historia.allr.cat/radio/" lang="ca">La ràdio d’historia.allr.cat</a> and <a href="https://historia.allr.cat/" lang="ca">Història en pòdcasts</a>.</p>
+</div></footer>
+<audio id="audio" preload="none"></audio>
+
+<script type="module">
+const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const OIENTS = LOCAL ? `ws://${location.hostname}:8791` : 'wss://radio-listeners.albert-lloreta.workers.dev';
+const FONTS = { 'in-our-time': 'In Our Time', '100-objects': 'A History of the World in 100 Objects', 'fall-of-civilizations': 'Fall of Civilizations', 'rest-is-history': 'The Rest Is History', 'the-ancients': 'The Ancients', 'gone-medieval': 'Gone Medieval', 'empire': 'Empire: World History', 'tides-of-history': 'Tides of History', 'revolutions': 'Revolutions', 'past-present-future': 'Past Present Future', 'history-of-rome': 'The History of Rome', 'youre-dead-to-me': "You're Dead to Me", 'china-history': 'The China History Podcast', 'history-of-egypt': 'The History of Egypt Podcast', 'gresham-college': 'Gresham College Lectures', 'history-of-byzantium': 'The History of Byzantium', 'the-forum': 'The Forum', 'history-of-persia': 'History of Persia', 'literature-and-history': 'Literature and History', 'ottoman-history': 'Ottoman History Podcast', 'historias': 'Historias', 'africa-past-present': 'Africa Past & Present' };
+const LOGOS = { 'in-our-time': 'iot', '100-objects': 'obj', 'fall-of-civilizations': 'foc', 'rest-is-history': 'trih', 'the-ancients': 'anc', 'gone-medieval': 'med', 'empire': 'emp', 'tides-of-history': 'toh', 'revolutions': 'rev', 'past-present-future': 'ppf', 'history-of-rome': 'hor', 'youre-dead-to-me': 'ydtm', 'china-history': 'chp', 'history-of-egypt': 'egy', 'gresham-college': 'gre', 'history-of-byzantium': 'byz', 'the-forum': 'fob', 'history-of-persia': 'per', 'literature-and-history': 'lit', 'ottoman-history': 'ohp', 'historias': 'his', 'africa-past-present': 'afr' };
+const EPOQUES = { prehistoria: 'Prehistory', antiguitat: 'Antiquity', medieval: 'Middle Ages', moderna: 'Early modern period', contemporania: 'Modern period' };
+const REG = { EUS: 'Southern Europe', EUO: 'Western Europe', EUC: 'Central Europe', EUN: 'Northern Europe', EUE: 'Eastern Europe', PO: 'Middle East', NA: 'North Africa', AS: 'Sub-Saharan Africa', ACM: 'Central Asia', ASM: 'South Asia', AO: 'East Asia', SEA: 'Southeast Asia', AN: 'North America', AL: 'Latin America', OC: 'Oceania', GLO: 'The whole world' };
+const $ = id => document.getElementById(id);
+const audio = $('audio');
+const el = (tag, props = {}, ...fills) => { const n = Object.assign(document.createElement(tag), props); n.append(...fills); return n; };
+
+// ── Rellotge comú: l'hora del servidor, no la de l'aparell ──
+let desfase = 0, salt = 0; // «salt» només es fa servir en les proves en local
+const ara = () => (Date.now() + desfase + salt) / 1000;
+
+// ── Graella ──
+let graella, cicle, inicis;
+async function carregaGraella() {
+  const t0 = Date.now();
+  const r = await fetch('schedule.json', { cache: 'no-cache' });
+  if (!r.ok) throw new Error(r.status);
+  const t1 = Date.now(), data = Date.parse(r.headers.get('Date'));
+  // La capçalera Date no porta mil·lèsimes: de mitjana en falten 500
+  if (data && Math.abs(data + 500 - (t0 + t1) / 2) > 1500) desfase = data + 500 - (t0 + t1) / 2;
+  graella = await r.json();
+  inicis = []; cicle = 0;
+  for (const [, d] of graella.items) { inicis.push(cicle); cicle += d; }
+}
+// Què s'emet en un instant: { i, id, inici, fi } (en segons)
+function emissio(t) {
+  const x = (((t - graella.inici) % cicle) + cicle) % cicle;
+  let a = 0, b = inicis.length - 1;
+  while (a < b) { const m = (a + b + 1) >> 1; inicis[m] <= x ? a = m : b = m - 1; }
+  const inici = t - x + inicis[a];
+  return { i: a, id: graella.items[a][0], inici, fi: inici + graella.items[a][1] };
+}
+const fitxes = new Map();
+function fitxa(id) {
+  if (!fitxes.has(id)) fitxes.set(id, fetch(`f/${id}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { fitxes.delete(id); throw e; }));
+  return fitxes.get(id);
+}
+
+// ── Textos ──
+const milers = n => (n >= 10000 ? n.toLocaleString('en-GB') : String(n));
+const fmtAny = n => (n < 0 ? `${milers(-n)} BC` : n < 1000 ? `${n} AD` : String(n));
+function fmtRang(r) {
+  if (!r) return '';
+  const [a, b] = r;
+  if (a === b) return fmtAny(a);
+  if (b < 0) return `${milers(-a)}–${milers(-b)} BC`;
+  if (a >= 0) return `${a}–${fmtAny(b)}`;
+  return `${fmtAny(a)} – ${fmtAny(b)}`;
+}
+const hora = t => new Date(t * 1000).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+const minuts = s => { const m = Math.max(0, Math.round(s / 60)); return m < 1 ? 'less than a minute' : m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60 ? m % 60 + ' min' : ''}`.trim(); };
+const paisos = new Intl.DisplayNames('en', { type: 'region' });
+// IL i PS es mostren junts com a Palestina (igual que a la cronologia)
+const codiPais = c => (c === 'IL' ? 'PS' : c);
+const nomPais = c => (codiPais(c) === 'PS' ? 'Palestine' : paisos.of(c));
+// Enllaç a la cronologia amb el filtre posat. En una pestanya nova, perquè la ràdio no s'aturi
+const filtre = (k, v, text) => el('a', { href: `/#${new URLSearchParams({ [k]: v })}`, target: '_blank', title: 'See all its episodes', textContent: text });
+const TEM = { pol: 'Politics', gue: 'War and conflict', soc: 'Society', eco: 'Economy and work', rel: 'Religion', art: 'Art', arq: 'Architecture and cities', lit: 'Literature', mus: 'Music', cie: 'Science and technology', fil: 'Philosophy and ideas', quo: 'Everyday life', arqu: 'Archaeology', exp: 'Exploration and travel', gen: 'Women and gender', cul: 'Popular culture and media', esp: 'Sport', his: 'Historiography and memory', dre: 'Law and justice', med: 'Medicine and health', cin: 'Film and image' };
+const enLlista = parts => parts.flatMap((p, i) => (i ? [', ', p] : [p]));
+
+// ── Dial ── posició de cada any: l'escala s'eixampla a mesura que ens acostem al present
+const ESCALA = [[-3000000, 0], [-100000, 420], [-10000, 700], [-3000, 1080], [-1000, 1480], [0, 1980], [500, 2380], [1000, 2880], [1500, 3680], [1800, 4430], [1900, 5030], [2030, 5980]];
+function posicio(y) {
+  if (y <= ESCALA[0][0]) return 0;
+  for (let i = 1; i < ESCALA.length; i++) if (y <= ESCALA[i][0]) {
+    const [y0, p0] = ESCALA[i - 1], [y1, p1] = ESCALA[i];
+    return p0 + (p1 - p0) * (y - y0) / (y1 - y0);
+  }
+  return ESCALA.at(-1)[1];
+}
+function pintaDial() {
+  let s = '<g id="abast"></g>';
+  const marca = (y, g) => { const x = posicio(y).toFixed(1); s += `<line x1="${x}" x2="${x}" y1="${g ? 28 : 36}" y2="44"${g ? ' class="g"' : ''}/>`; if (g) s += `<text x="${x}" y="20">${fmtAny(y).replace(' AD', '')}</text>`; };
+  const trams = [[-3000000, -100000, 200000, 5], [-100000, -10000, 10000, 5], [-10000, -3000, 500, 4], [-3000, -1000, 100, 5], [-1000, 0, 50, 4], [0, 1000, 20, 5], [1000, 1500, 10, 5], [1500, 1800, 5, 5], [1800, 1900, 2, 5], [1900, 2030, 1, 10]];
+  for (const [a, b, pas, cada] of trams) for (let y = a, i = 0; y < b; y += pas, i++) marca(y === 0 ? 1 : y, i % cada === 0);
+  $('franja').innerHTML = s;
+  $('franja').style.transform = `translateX(${-posicio(2026)}px)`;
+}
+function mouDial(f) {
+  $('any').textContent = fmtRang(f.rang);
+  const [a, b] = f.rang.map(posicio);
+  // La franja vermellosa marca tot el període del capítol; l'agulla, on comença
+  $('abast').innerHTML = b - a > 2 ? `<rect x="${a}" y="40" width="${b - a}" height="4"/>` : '';
+  requestAnimationFrame(() => requestAnimationFrame(() => { $('franja').style.transform = `translateX(${-a}px)`; }));
+}
+
+// ── Mapa ── la mateixa projecció que scripts/radio-mapa.py. S'acosta al lloc; si el capítol és d'abast mundial, es veu sencer
+const mapa = fetch('map.json').then(r => r.json()).catch(() => null);
+const K = Math.cos(40 * Math.PI / 180), MON = [-138, -84, 276, 141];
+const CAIXES = { EUS: [-10, 35, 30, 47], EUO: [-11, 42, 9, 60], EUC: [5, 45, 25, 55], EUN: [3, 54, 32, 71], EUE: [20, 44, 60, 66], PO: [26, 12, 63, 42], NA: [-17, 18, 36, 38], AS: [-18, -35, 51, 16], ACM: [46, 35, 88, 55], ASM: [60, 6, 97, 37], AO: [75, 20, 146, 52], SEA: [92, -10, 141, 28], AN: [-128, 24, -60, 56], AL: [-110, -55, -35, 30], OC: [112, -47, 179, 0] };
+let vista = MON, voltaMapa = 0;
+function enquadra(f, M) {
+  const regs = (f.regions || []).filter(r => CAIXES[r]), ps = f.formes.filter(p => M[p]);
+  if ((f.regions || []).includes('GLO') || ps.length > 8 || (!f.punt && !ps.length && !regs.length)) return null;
+  if (f.punt) { const [x, y] = [f.punt[1] * K, -f.punt[0]]; return [x - 16, y - 8, 32, 16]; }
+  const cs = ps.length ? ps.map(p => M[p][1]) : regs.map(r => { const c = CAIXES[r]; return [c[0] * K, -c[3], c[2] * K, -c[1]]; });
+  let [x0, y0, x1, y1] = [0, 1, 2, 3].map(i => Math[i < 2 ? 'min' : 'max'](...cs.map(c => c[i])));
+  const w = Math.max(20, (x1 - x0) * 1.25, (y1 - y0) * 1.25 * 2);
+  if (w > 170) return null;
+  return [(x0 + x1 - w) / 2, (y0 + y1 - w / 2) / 2, w, w / 2];
+}
+async function pintaMapa(f) {
+  const M = await mapa;
+  if (!M || f !== dades) { $('info').querySelector('.mapa svg').style.display = M ? '' : 'none'; return; }
+  if (!$('terres').childElementCount) $('terres').innerHTML = Object.entries(M).map(([k, [d]]) => `<path data-p="${k}" d="${d}"/>`).join('');
+  for (const p of $('terres').children) p.classList.toggle('on', !f.punt && f.formes.includes(p.dataset.p));
+  const desti = enquadra(f, M);
+  casa = desti || MON;
+  $('z-torna').hidden = true;
+  $('z-torna').textContent = desti ? 'Back to the place' : 'Back to the world map';
+  anima(casa, 1800);
+}
+let casa = MON; // l'enquadrament del capítol que sona
+function dibuixa(v) {
+  vista = v;
+  $('mapa').setAttribute('viewBox', v.map(n => n.toFixed(3)).join(' '));
+  // El punt manté la mida encara que el mapa s'acosti
+  const u = v[2] / ($('mapa').clientWidth || 500), p = dades?.punt;
+  $('punt').innerHTML = p ? [['halo', 15], ['', 5.5]].map(([c, r]) => `<circle class="${c}" cx="${p[1] * K}" cy="${-p[0]}" r="${r * u}"/>`).join('') : '';
+  $('z-mes').disabled = v[2] <= MINIM * 1.01; $('z-menys').disabled = v[2] >= MON[2] * .99;
+}
+function anima(b, ms) {
+  const a = vista, volta = ++voltaMapa, t0 = performance.now();
+  if (document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return dibuixa(b);
+  requestAnimationFrame(function pas(t) {
+    if (volta !== voltaMapa) return;
+    const x = Math.min(1, Math.max(0, (t - t0) / ms)), e = x < .5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2;
+    const w = a[2] * (b[2] / a[2]) ** e, q = Math.abs(a[2] - b[2]) < .01 ? e : (a[2] - w) / (a[2] - b[2]);
+    const cx = (a[0] + a[2] / 2) * (1 - q) + (b[0] + b[2] / 2) * q, cy = (a[1] + a[3] / 2) * (1 - q) + (b[1] + b[3] / 2) * q, h = w * (a[3] / a[2] * (1 - e) + b[3] / b[2] * e);
+    dibuixa([cx - w / 2, cy - h / 2, w, h]);
+    if (x < 1) requestAnimationFrame(pas);
+  });
+}
+new ResizeObserver(() => dibuixa(vista)).observe($('mapa'));
+
+// Zoom i desplaçament: botons, arrossegar, doble clic, pinça, i la roda amb Ctrl o ⌘ (sola, la pàgina baixa com sempre)
+const MINIM = 7;
+// Amplada nova `w` mantenint al seu lloc el punt (fx, fy), en fracció del mapa
+function amplia([x, y, w0, h0], factor, fx = .5, fy = .5) {
+  const w = Math.min(MON[2], Math.max(MINIM, w0 * factor)), h = w * h0 / w0;
+  return dinsMon([x + (w0 - w) * fx, y + (h0 - h) * fy, w, h]);
+}
+const dinsMon = ([x, y, w, h]) => [Math.min(MON[0] + MON[2] - w, Math.max(MON[0], x)), Math.min(MON[1] + MON[3] - h, Math.max(MON[1], y)), w, h];
+const remena = (v, ms) => { $('z-torna').hidden = false; if (ms) anima(v, ms); else { voltaMapa++; dibuixa(v); } };
+const fraccio = e => { const c = $('mapa').getBoundingClientRect(); return [(e.clientX - c.left) / c.width, (e.clientY - c.top) / c.height]; };
+$('z-mes').onclick = () => remena(amplia(vista, .5), 350);
+$('z-menys').onclick = () => remena(amplia(vista, 2), 350);
+$('z-torna').onclick = () => { $('z-torna').hidden = true; anima(casa, 700); };
+$('mapa').ondblclick = e => remena(amplia(vista, .5, ...fraccio(e)), 350);
+$('mapa').addEventListener('wheel', e => {
+  if (!e.ctrlKey && !e.metaKey) return;
+  e.preventDefault();
+  remena(amplia(vista, Math.exp(Math.max(-40, Math.min(40, e.deltaY)) * .012), ...fraccio(e)));
+}, { passive: false });
+const dits = new Map();
+$('mapa').onpointerdown = e => { if (e.button) return; dits.set(e.pointerId, fraccio(e)); $('mapa').setPointerCapture(e.pointerId); $('mapa').classList.add('mou'); };
+$('mapa').onpointermove = e => {
+  if (!dits.has(e.pointerId)) return;
+  const abans = [...dits.values()];
+  dits.set(e.pointerId, fraccio(e));
+  const ara2 = [...dits.values()], mig = l => [0, 1].map(i => l.reduce((s, p) => s + p[i], 0) / l.length);
+  const [ax, ay] = mig(abans), [bx, by] = mig(ara2);
+  if (ax === bx && ay === by && ara2.length < 2) return;
+  let v = dinsMon([vista[0] - (bx - ax) * vista[2], vista[1] - (by - ay) * vista[3], vista[2], vista[3]]);
+  if (ara2.length === 2) { const d = l => Math.hypot((l[0][0] - l[1][0]) * 2, l[0][1] - l[1][1]); v = amplia(v, d(abans) / (d(ara2) || 1), bx, by); }
+  remena(v);
+};
+$('mapa').onpointerup = $('mapa').onpointercancel = e => { dits.delete(e.pointerId); if (!dits.size) $('mapa').classList.remove('mou'); };
+
+// ── Obres de fons ── primer la més propera en data al capítol; cada 45 s, una altra de la mateixa època
+const obres = fetch('art/works.json').then(r => r.json()).catch(() => []);
+let obraActual = null;
+async function pintaFons() {
+  const mig = (dades.rang[0] + Math.min(dades.rang[1], 2030)) / 2;
+  const set = (await obres).filter(o => o.era === dades.era).sort((a, b) => Math.abs(a.any - mig) - Math.abs(b.any - mig));
+  if (!set.length) return;
+  const o = set[Math.floor(Math.max(0, ara() - actual.inici) / 45) % set.length];
+  if (o === obraActual) return;
+  obraActual = o;
+  const img = el('img', { src: `art/${o.f}.webp`, alt: '' });
+  try { await img.decode(); } catch { return; }
+  if (o !== obraActual) return;
+  const velles = [...$('fons').children];
+  $('fons').append(img);
+  img.offsetWidth; img.classList.add('on');
+  setTimeout(() => velles.forEach(v => v.remove()), 3200);
+  $('credit').replaceChildren('Background: ', el('a', { href: o.pag, target: '_blank', rel: 'noopener', textContent: o.t }));
+}
+
+// ── Pàgina ──
+let actual = null, dades = null;
+function pinta(f) {
+  mouDial(f);
+  $('sona').hidden = false; $('titol').textContent = f.titol; $('titol').href = `/#${new URLSearchParams({ cap: f.clau })}`; $('titol').title = 'See it in the timeline';
+  $('qui').replaceChildren(filtre('font', f.font, FONTS[f.font]), f.veus?.length ? `, with ${new Intl.ListFormat('en').format(f.veus)}` : '');
+  $('logo').src = `img/${LOGOS[f.font]}.jpg`; $('logo').alt = FONTS[f.font]; $('logo').hidden = false;
+  $('descripcio').textContent = f.descripcio || 'This episode has no description.';
+  $('enllac').href = f.enllac;
+  const files = [];
+  const fila = (nom, parts) => parts.length && files.push(el('div', {}, el('dt', { textContent: nom }), el('dd', {}, ...enLlista(parts))));
+  fila('Era', [el('span', {}, filtre('epoca', f.era, EPOQUES[f.era]), ` (${fmtRang(f.rang)})`)]);
+  const zona = f.lloc ? [f.lloc[1] > 1 ? filtre('lloc', f.lloc[0], f.lloc[0]) : f.lloc[0]] : [...new Set(f.formes.map(codiPais))].filter(c => c !== 'KP').map(c => (c === 'KR' ? 'Korea' : nomPais(c)));
+  if (!zona.length) zona.push(...(f.regions || []).map(r => filtre('regio', r, REG[r])));
+  $('zona').replaceChildren(...enLlista(zona));
+  pintaMapa(f);
+  fila('Topics', (f.tematiques || []).map((t, i) => filtre('tema', t, i ? TEM[t].toLowerCase() : TEM[t])));
+  if (f.emes) fila(f.font === 'gresham-college' ? 'Lecture date' : 'First released', [new Date(f.emes + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })]);
+  $('dades').replaceChildren(...files);
+  $('semblants').replaceChildren(...f.semblants.map(s => el('li', {}, el('a', { href: `/#${new URLSearchParams({ cap: s.clau })}`, target: '_blank', textContent: s.titol }), el('small', { textContent: [FONTS[s.font], fmtRang(s.rang)].filter(Boolean).join(', ') }))));
+  $('bloc-semblants').hidden = !f.semblants.length;
+  if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: f.titol, artist: FONTS[f.font], album: 'Radio history.allr.cat', artwork: [{ src: $('logo').src, type: 'image/jpeg' }] });
+}
+function pintaTemps() {
+  // Si sona, compta el que sent aquesta persona; si no, el que marca la graella
+  const propi = senyal(), fet = propi ? audio.currentTime : Math.max(0, ara() - actual.inici), tot = propi ? audio.duration : actual.fi - actual.inici;
+  $('fet').style.width = `${Math.min(100, 100 * fet / tot)}%`;
+  $('fa').textContent = fet < 60 ? 'Just started' : `Started ${minuts(fet)} ago`;
+  $('queden').textContent = `Ends at ${hora(ara() + tot - fet)}`;
+}
+
+// ── Àudio ──
+let sonant = false, gen = 0, reintents = 0;
+// Aquests pòdcasts porten anuncis que canvien segons el dia i el país: el mateix capítol dura uns minuts més o menys
+// per a cadascú. Per això s'entra al punt que toca per l'hora, però després cadascú sent el capítol fins al final, i
+// «retard» és quant va endarrerit (o avançat, si és negatiu) respecte de la graella. Si passa de MASSA, s'hi torna a posar.
+let retard = 0, aAntena = false;
+const MASSA = 240;
+const meva = () => ara() - retard;
+const senyal = () => sonant && aAntena && isFinite(audio.duration);
+async function sintonitza() {
+  const g = ++gen;
+  aAntena = false;
+  $('avis').textContent = '';
+  $('play').setAttribute('aria-busy', 'true');
+  try {
+    audio.src = dades.audio;
+    audio.onloadedmetadata = () => {
+      if (g !== gen) return;
+      const p = meva() - actual.inici;
+      if (p > audio.duration - 5) return batec(true);
+      if (p > 3) audio.currentTime = p;
+      aAntena = true;
+      if (dorm === 'fi') comptaDorm();
+    };
+    await audio.play();
+  } catch (e) {
+    if (g !== gen || !sonant || e.name === 'AbortError') return;
+    if (e.name === 'NotAllowedError') return para();
+    falla(g);
+  }
+}
+function falla(g) {
+  if (g !== gen || !sonant) return;
+  $('play').removeAttribute('aria-busy');
+  gen++; aAntena = false;
+  if (reintents++ < 3) { $('avis').textContent = 'Signal lost. Tuning back in…'; const h = gen; setTimeout(() => { if (h === gen && sonant) sintonitza(); }, 2500 * reintents); }
+  else $('avis').textContent = `This episode can’t be played right now. The radio continues at ${hora(actual.fi)} with the next one.`;
+}
+function posa() { sonant = true; retard = 0; reintents = 0; boto(); diu(); comptaDorm(); sintonitza(); }
+function para() { sonant = false; aAntena = false; retard = 0; gen++; audio.pause(); audio.removeAttribute('src'); audio.load(); $('avis').textContent = ''; $('play').removeAttribute('aria-busy'); boto(); diu(); comptaDorm(); }
+
+// ── Temporitzador per dormir ── compta mentre sona; els últims vint segons abaixa el volum i atura la ràdio
+let dorm = '0', dormA = 0;
+function comptaDorm() {
+  dormA = !sonant || dorm === '0' ? 0 : Date.now() + (dorm === 'fi' ? (senyal() ? audio.duration - audio.currentTime - 1 : actual ? actual.fi - ara() - 1 : 60) : dorm * 60) * 1000;
+  audio.volume = vol.value;
+  pintaDorm();
+}
+function pintaDorm() {
+  const min = Math.ceil((dormA - Date.now()) / 60000);
+  const t = dorm === '0' ? 'Sleep timer' : dorm === 'fi' ? 'Stops at the end of the episode' : !dormA ? `Will stop after ${dorm} min` : min > 1 ? `Stops in ${min} min` : 'Stops in less than a minute';
+  const q = dorm === '0' ? 'Sleep' : dorm === 'fi' ? 'End of episode' : `${dormA ? Math.max(1, min) : dorm} min`;
+  if ($('dorm').title !== t) { $('dorm').title = t; $('dorm-tria').setAttribute('aria-label', t); }
+  if ($('dorm-queda').textContent !== q) $('dorm-queda').textContent = q;
+  $('dorm').classList.toggle('on', dorm !== '0');
+}
+function adorm() { dorm = $('dorm-tria').value = '0'; para(); $('avis').textContent = 'The radio has stopped. Good night.'; }
+function miraDorm() {
+  if (!sonant || !dormA) return;
+  const queden = (dormA - Date.now()) / 1000;
+  if (queden <= 0) return adorm();
+  audio.volume = vol.value * Math.min(1, queden / 20);
+  pintaDorm();
+}
+$('dorm-tria').onchange = e => { dorm = e.target.value; comptaDorm(); };
+// Amb la pantalla bloquejada els rellotges de la pàgina s'alenteixen; l'àudio continua avisant
+audio.addEventListener('timeupdate', miraDorm);
+setInterval(miraDorm, 1000);
+// Mig segon d'interferències al nom; després torna a quedar quiet
+let tGlitch = 0;
+function glitch() {
+  clearInterval(tGlitch);
+  const [soroll, desp, vermell, blau] = ['g-soroll', 'g-desp', 'g-vermell', 'g-blau'].map($);
+  const posa = (llavor, freq, força, color) => { soroll.setAttribute('seed', llavor); soroll.setAttribute('baseFrequency', `0.002 ${freq}`); desp.setAttribute('scale', força); vermell.setAttribute('dx', -color); blau.setAttribute('dx', color); };
+  let n = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 9;
+  const pas = () => {
+    if (n-- <= 0) { clearInterval(tGlitch); return posa(7, .28, 7, 1.2); }
+    posa(Math.floor(Math.random() * 99), .06 + Math.random() * .4, 8 + Math.random() * 26, 1 + Math.random() * 4);
+  };
+  pas(); tGlitch = setInterval(pas, 55);
+}
+function boto() {
+  glitch();
+  $('icona').setAttribute('d', sonant ? 'M6 6h12v12H6z' : 'M7 4.5v15l13-7.5z');
+  $('play').setAttribute('aria-label', sonant ? 'Stop the radio' : 'Play the radio');
+  if ('mediaSession' in navigator) navigator.mediaSession.playbackState = sonant ? 'playing' : 'paused';
+  dispatchEvent(new CustomEvent('visita', { detail: { escolta: sonant || null } }));
+}
+$('play').onclick = () => (sonant ? para() : posa());
+audio.addEventListener('playing', () => { $('play').removeAttribute('aria-busy'); $('avis').textContent = ''; reintents = 0; });
+audio.addEventListener('waiting', () => { if (sonant) $('play').setAttribute('aria-busy', 'true'); });
+audio.addEventListener('error', () => { if (audio.getAttribute('src')) falla(gen); });
+audio.addEventListener('ended', () => { if (sonant && dorm === 'fi') return adorm(); if (senyal()) batec(true); });
+// Pausa feta pel sistema (auriculars, trucada): en una ràdio és aturar-la
+audio.addEventListener('pause', () => { if (sonant && !audio.ended && audio.getAttribute('src') && audio.readyState > 2) para(); });
+const vol = $('volum').querySelector('input');
+let volAbans = 1;
+function posaVolum(v) {
+  audio.volume = vol.value = v;
+  if (v > 0) volAbans = v;
+  $('volum').className = !v ? 'mut' : v < .5 ? 'fluix' : '';
+  $('mut').setAttribute('aria-pressed', !v);
+}
+vol.oninput = () => posaVolum(+vol.value);
+$('mut').onclick = () => posaVolum(+vol.value ? 0 : volAbans);
+if ('mediaSession' in navigator) {
+  navigator.mediaSession.setActionHandler('play', posa);
+  for (const a of ['pause', 'stop']) try { navigator.mediaSession.setActionHandler(a, para); } catch {}
+  for (const a of ['seekbackward', 'seekforward', 'seekto', 'previoustrack', 'nexttrack']) try { navigator.mediaSession.setActionHandler(a, null); } catch {}
+}
+
+// ── Oients ──
+let ws, escoltant = null, espera = 1000;
+function pintaOients() {
+  const n = escoltant;
+  $('oients').textContent = n == null ? '' : n === 0 ? 'Nobody listening right now' : n === 1 ? (sonant ? 'Only you are listening' : 'One person listening') : `${n.toLocaleString('en-GB')} people listening`;
+}
+function diu() { if (ws?.readyState === 1) ws.send(sonant ? 'on' : 'off'); pintaOients(); }
+function connecta() {
+  const t0 = Date.now(); let primer = true;
+  ws = new WebSocket(OIENTS);
+  ws.onopen = () => { espera = 1000; if (sonant) diu(); };
+  ws.onmessage = ({ data }) => {
+    if (data === 'pong') return;
+    const m = JSON.parse(data);
+    if (primer && m.hora) { const t1 = Date.now(); if (t1 - t0 < 1500) desfase = m.hora - (t1 - (t1 - t0) / 4); primer = false; }
+    escoltant = m.n; pintaOients();
+  };
+  ws.onclose = () => { escoltant = null; pintaOients(); setTimeout(connecta, espera); espera = Math.min(espera * 2, 60000); };
+}
+setInterval(() => { if (ws?.readyState === 1) ws.send('ping'); }, 50000);
+
+// ── Batec ── cada segon: canvi de capítol, barra i deriva
+let canviant = false;
+async function batec(avanca) {
+  if (canviant || (avanca && !actual)) return;
+  let e;
+  if (avanca) {
+    // S'ha acabat el capítol: s'enllaça amb el següent de seguida, encara que no sigui l'hora
+    // (amb la pantalla bloquejada, un silenci pot aturar la pàgina)
+    e = emissio(actual.fi + 0.5);
+    retard = ara() - e.inici - 0.5;
+    // Massa lluny de la graella (molts anuncis de més o de menys): es torna al que sona ara
+    if (Math.abs(retard) > MASSA) {
+      retard = 0; e = emissio(ara());
+      if (e.i === actual.i && e.inici === actual.inici) { if (sonant) sintonitza(); return; }
+    }
+  } else if (senyal() && actual && Math.abs(meva() - actual.inici - audio.currentTime) < 900) e = actual;
+  else { if (senyal()) retard = 0; e = emissio(meva()); }
+  if (!actual || e.i !== actual.i || Math.abs(e.inici - actual.inici) > 5) {
+    canviant = true;
+    try {
+      const f = await fitxa(e.id);
+      actual = e; dades = f; reintents = 0;
+      pinta(f);
+      if (sonant) sintonitza();
+    } catch { aAntena = false; if (!actual) $('titol').textContent = 'No connection. Trying again in a few seconds.'; await new Promise(r => setTimeout(r, 4000)); }
+    canviant = false;
+    if (!actual) return;
+  }
+  pintaTemps(); if (!document.hidden) pintaFons();
+}
+if (LOCAL) window.radio = { dormEn: s => { dormA = Date.now() + s * 1000; }, audio, emissio, ara, estat: () => ({ actual, dades, sonant, desfase, retard, aAntena }), salta: s => { salt += s * 1000; actual = null; retard = 0; aAntena = false; batec(); }, final: s => { audio.currentTime = audio.duration - s; } };
+if (LOCAL) {
+  const prova = (text, onclick) => el('button', { textContent: text, onclick, style: 'padding:.6rem 1rem;border-radius:4px;background:var(--fg);color:var(--bg)' });
+  document.body.append(el('div', { style: 'position:fixed;right:1rem;bottom:1rem;display:flex;gap:.5rem' },
+    prova('Test: 12 s before the change', () => { if (sonant) radio.final(12); else { radio.salta(actual.fi - 12 - ara()); posa(); } }),
+    prova('Test: another episode', () => { const e = emissio(ara() + Math.random() * cicle); radio.salta(e.inici + (e.fi - e.inici) * Math.random() * .8 - ara()); })));
+}
+$('ones').onpointerenter = $('ones').onclick = () => glitch();
+fetch('f/totals.json').then(r => r.json()).then(x => {
+  const n = v => v.toLocaleString('en-GB');
+  $('xifres').textContent = `${n(x.capitols)} episodes and ${n(x.hores)} hours of history: ${n(x.dies)} days of non-stop radio.`;
+  $('xifres').hidden = false;
+}).catch(() => {});
+pintaDial();
+connecta();
+(async function engega() {
+  try { await carregaGraella(); } catch { $('titol').textContent = 'No connection. Trying again in a few seconds.'; return setTimeout(engega, 5000); }
+  batec(); setInterval(() => batec(), 1000);
+  // La graella es pot renovar mentre la pàgina és oberta
+  setInterval(() => carregaGraella().catch(() => {}), 6 * 3600e3);
+})();
+</script>
+</body>
+</html>

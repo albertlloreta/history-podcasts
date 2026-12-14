@@ -1,0 +1,365 @@
+# nom|expressió (buida = el nom)|lat|lon|regió
+Rome|[Ss]ack(?:ing)? of Rome|[Cc]ity of Rome|(?:[Ss]iege|[Ff]ounding|[Oo]rigins|[Bb]irth|[Ss]treets|[Ww]alls|[Hh]ills|Great Fire) of Rome|[Ii]n (?:[Aa]ncient |[Mm]edieval |[Rr]enaissance )?Rome|March on Rome|Colosseum|Circus Maximus|Roman Forum|Pantheon|Catacomb\w*|Vatican|Palatine|Romulus|41.893|12.483|EUS
+Pompeii||40.751|14.487|EUS
+Herculaneum||40.806|14.348|EUS
+Ostia||41.755|12.292|EUS
+Venice|Venice|45.437|12.334|EUS
+Florence|Florence(?! Nightingale)|43.770|11.256|EUS
+Milan|Milan\b|45.464|9.190|EUS
+Naples||40.852|14.268|EUS
+Genoa||44.405|8.946|EUS
+Ravenna||44.418|12.204|EUS
+Syracuse|Syracuse(?! Univ)|37.075|15.287|EUS
+Sicily||37.600|14.015|EUS
+Sardinia||40.121|9.013|EUS
+Cannae||41.306|16.133|EUS
+Lake Trasimene|Trasimene|43.137|12.100|EUS
+Paestum||40.420|15.005|EUS
+Monte Cassino||41.490|13.814|EUS
+Athens|Athens|37.984|23.728|EUS
+Sparta|Sparta\b|37.074|22.430|EUS
+Corinth|Corinth\b|37.906|22.879|EUS
+Delphi||38.482|22.501|EUS
+Olympia|Olympia\b|37.638|21.630|EUS
+Mycenae||37.731|22.756|EUS
+Thebes (Greece)|Theban Hegemony|38.320|23.318|EUS
+Knossos||35.298|25.163|EUS
+Crete|Crete|35.240|24.809|EUS
+Marathon|(?:Battle of|at) Marathon|38.118|23.978|EUS
+Thermopylae||38.796|22.537|EUS
+Salamis|Salamis|37.951|23.531|EUS
+Plataea||38.219|23.274|EUS
+Delos||37.393|25.271|EUS
+Santorini|Santorini|Thera|36.393|25.461|EUS
+Thessaloniki|Thessalonik?[ai]|Thessalonica|40.640|22.944|EUS
+Madrid||40.417|-3.704|EUS
+Barcelona||41.385|2.173|EUS
+Guernica||43.316|-2.678|EUS
+Toledo|Toledo|39.863|-4.027|EUS
+Granada|Granada(?! TV)(?<!New Kingdom of Granada)|37.177|-3.599|EUS
+Córdoba|C[oó]rdoba|37.888|-4.779|EUS
+Seville||37.389|-5.984|EUS
+Altamira||43.377|-4.119|EUS
+Gibraltar||36.140|-5.354|EUS
+Lisbon||38.722|-9.139|EUS
+Malta|Malta\b|35.899|14.515|EUS
+Rhodes|(?<!Cecil )(?<!Professor )Rhodes\b|36.434|28.218|EUS
+Cyprus|Cyprus|35.126|33.430|EUS
+Sarajevo||43.856|18.413|EUS
+Srebrenica||44.106|19.297|EUS
+Kosovo|Kosovo|42.602|20.903|EUS
+Belgrade||44.787|20.457|EUS
+Dubrovnik|Dubrovnik|Ragusa|42.650|18.094|EUS
+Lepanto||38.392|21.828|EUS
+Actium||38.934|20.767|EUS
+London|London(?!derry)(?! School)(?! Review)|51.507|-0.128|EUO
+Westminster|Westminster (?:Abbey|Hall|Palace)|51.499|-0.127|EUO
+Tower of London||51.508|-0.076|EUO
+Oxford|(?<!at )(?<!of )Oxford(?! University)(?! English)|51.752|-1.258|EUO
+Cambridge|medieval Cambridge|52.205|0.122|EUO
+Canterbury|(?<!Archbishop of )Canterbury(?! Tales)|51.280|1.079|EUO
+York|(?<!New )(?<!Duke of )(?<!House of )(?<!Richard of )\bYork\b(?! University)(?!shire)|53.960|-1.087|EUO
+Manchester|Manchester|53.481|-2.242|EUO
+Liverpool|Liverpool|53.408|-2.992|EUO
+Bristol|Bristol|51.455|-2.588|EUO
+Stonehenge||51.179|-1.826|EUO
+Avebury||51.429|-1.854|EUO
+Sutton Hoo||52.089|1.338|EUO
+Hadrian's Wall|Hadrian.s Wall|55.024|-2.293|EUO
+Vindolanda||54.991|-2.361|EUO
+Hastings|(?:Battle of )Hastings|50.914|0.488|EUO
+Bosworth|Bosworth|52.591|-1.410|EUO
+Stamford Bridge|Stamford Bridge|53.989|-0.913|EUO
+Towton|Towton|53.850|-1.273|EUO
+Lindisfarne||55.669|-1.801|EUO
+Whitby|Whitby|54.486|-0.614|EUO
+Colchester||51.889|0.904|EUO
+Bath|Roman Bath|Aquae Sulis|51.381|-2.360|EUO
+Runnymede||51.444|-0.565|EUO
+Peterloo|Peterloo|53.478|-2.246|EUO
+Edinburgh|Edinburgh|55.953|-3.188|EUO
+Glasgow|Glasgow|55.864|-4.252|EUO
+Bannockburn||56.093|-3.914|EUO
+Culloden||57.477|-4.093|EUO
+Dumbarton|Dumbarton(?! Oaks)|55.944|-4.571|EUO
+Orkney||58.981|-2.960|EUO
+Shetland||60.390|-1.150|EUO
+Skara Brae||59.049|-3.342|EUO
+Anglesey|Anglesey|53.283|-4.400|EUO
+Caernarfon|Caernar[fv]on|53.139|-4.277|EUO
+Cornwall|Cornwall|50.416|-4.750|EUO
+Dublin|(?<!College )Dublin|53.350|-6.260|EUO
+Belfast||54.597|-5.930|EUO
+Derry|\bDerry\b|Londonderry|Bloody Sunday|54.997|-7.319|EUO
+Drogheda||53.718|-6.356|EUO
+Newgrange||53.695|-6.475|EUO
+Paris|\bParis\b(?! Hilton)(?! and Helen)|48.857|2.352|EUO
+Versailles|Versailles|48.805|2.120|EUO
+Verdun|Verdun|49.160|5.384|EUO
+The Somme|Somme\b|50.014|2.693|EUO
+Agincourt||50.464|2.142|EUO
+Crécy|Cr[eé]cy|50.257|1.888|EUO
+Poitiers|Poitiers|46.580|0.340|EUO
+Orléans|(?<!of )Orl[eé]ans(?<!New Orleans)|47.903|1.909|EUO
+Avignon||43.949|4.806|EUO
+Normandy|Normandy(?!-in)|49.183|-0.371|EUO
+Dunkirk||51.034|2.377|EUO
+Dieppe||49.923|1.077|EUO
+Calais|Calais|50.951|1.859|EUO
+Bayeux|Bayeux|49.276|-0.703|EUO
+Lascaux||45.054|1.168|EUO
+Alesia||47.537|4.500|EUO
+Carnac||47.593|-3.083|EUO
+Bordeaux||44.838|-0.579|EUO
+Marseille|Marseille|Massalia|43.297|5.370|EUO
+Amsterdam||52.374|4.890|EUO
+Leiden|Leiden\b|52.160|4.497|EUO
+Waterloo||50.680|4.412|EUO
+Bruges||51.209|3.225|EUO
+Antwerp||51.221|4.400|EUO
+Ypres|Ypres|Passchendaele|50.851|2.886|EUO
+Brussels|Brussels|50.847|4.357|EUO
+Berlin|(?<!Irving )(?<!Isaiah )\bBerlin\b|52.520|13.405|EUC
+Munich||48.135|11.582|EUC
+Dresden||51.050|13.738|EUC
+Nuremberg||49.452|11.077|EUC
+Cologne|Cologne|50.938|6.960|EUC
+Aachen||50.776|6.084|EUC
+Münster|M[uü]nster (?:rebellion|Rebellion)|Siege of M[uü]nster|51.961|7.628|EUC
+Teutoburg Forest|Teutoburg|52.408|8.129|EUC
+Weimar|\bin Weimar\b|50.980|11.329|EUC
+Vienna||48.208|16.372|EUC
+Salzburg||47.809|13.055|EUC
+Hallstatt||47.562|13.649|EUC
+Prague||50.087|14.421|EUC
+Budapest||47.498|19.040|EUC
+Warsaw||52.230|21.012|EUC
+Kraków|Krak[oó]w|Cracow|50.062|19.938|EUC
+Auschwitz||50.036|19.178|EUC
+Gdańsk|Gda[nń]sk|Danzig|54.352|18.647|EUC
+Geneva|Geneva|46.204|6.143|EUC
+Zürich|Z[uü]rich|47.377|8.541|EUC
+Leipzig|Leipzig|51.340|12.375|EUC
+Austerlitz|Austerlitz|49.128|16.763|EUC
+Copenhagen||55.676|12.568|EUN
+Stockholm|Stockholm|59.329|18.069|EUN
+Oslo|Oslo\b|59.914|10.752|EUN
+Birka||59.335|17.543|EUN
+Helsinki|Helsinki|60.170|24.938|EUN
+Iceland|Iceland|64.147|-21.943|EUN
+Greenland||64.181|-51.694|EUN
+Gotland||57.468|18.487|EUN
+Moscow||55.756|37.617|EUE
+St Petersburg|St\.? Petersburg|Petrograd|Leningrad|59.939|30.316|EUE
+Stalingrad||48.708|44.513|EUE
+Yekaterinburg|[YE]katerinburg|56.838|60.605|EUE
+Siberia|Siberia|60.000|90.000|EUE
+Kyiv|Ky[ií]v|Kiev|50.450|30.523|EUE
+Lviv|Lviv|Lw[oó]w|49.840|24.030|EUE
+Odesa|Odess?a\b|46.482|30.724|EUE
+Crimea|Crimea|Balaclava|45.000|34.000|EUE
+Chernobyl||51.389|30.099|EUE
+Constantinople|Constantinople|Hagia Sophia|Istanbul|41.008|28.978|PO
+Ephesus||37.940|27.341|PO
+Troy|\bTroy\b|Trojan War|39.957|26.239|PO
+Gallipoli||40.236|26.277|PO
+Göbekli Tepe|G[oö]bekli|37.223|38.922|PO
+Çatalhöyük|[CÇ]atalh[oö]y[uü]k|37.668|32.828|PO
+Hattusa|Hattus[ah]?|40.019|34.615|PO
+Ankara|Ankara\b|39.933|32.860|PO
+Trebizond|Trebizond|41.005|39.717|PO
+Manzikert|Manzikert|39.145|42.539|PO
+Nicaea|Nicaea|40.429|29.721|PO
+Antioch|Antioch|36.202|36.160|PO
+Edessa|Edessa|37.159|38.796|PO
+Smyrna|Smyrna|38.423|27.143|PO
+Gordion|Gordion|39.650|31.979|PO
+Jerusalem|Jerusalem|31.778|35.235|PO
+Bethlehem|Bethlehem|31.705|35.202|PO
+Gaza|Gaza\b|31.500|34.467|PO
+Masada||31.316|35.354|PO
+Jericho|Jericho|31.871|35.444|PO
+Megiddo|Megiddo|Armageddon|32.585|35.185|PO
+Acre|(?:Siege|Fall|[Cc]ity) of Acre|32.928|35.082|PO
+Hattin|Hattin|32.804|35.444|PO
+Petra|\bPetra\b|30.329|35.444|PO
+Damascus|Damascus|33.513|36.292|PO
+Aleppo|Aleppo|36.202|37.134|PO
+Palmyra||34.551|38.273|PO
+Ugarit||35.602|35.782|PO
+Ebla|\bEbla\b|35.798|36.798|PO
+Kadesh|Kadesh\b|34.557|36.519|PO
+Beirut||33.894|35.502|PO
+Tyre|\bTyre\b|33.270|35.196|PO
+Byblos|Byblos|34.123|35.651|PO
+Babylon|Babylon\b|32.542|44.421|PO
+Baghdad||33.315|44.366|PO
+Nineveh||36.360|43.153|PO
+Ur|\b(?:of|at) Ur\b|30.963|46.103|PO
+Uruk||31.322|45.636|PO
+Nippur|Nippur|32.126|45.233|PO
+Samarra|Samarra|34.198|43.874|PO
+Basra|Basra|30.508|47.783|PO
+Mosul|Mosul|36.340|43.130|PO
+Karbala|Karbala|32.616|44.025|PO
+Tehran|Tehran|35.689|51.389|PO
+Persepolis||29.935|52.891|PO
+Isfahan|Isfahan|32.655|51.668|PO
+Susa|\bSusa\b|32.189|48.258|PO
+Behistun|Behistun|34.386|47.436|PO
+Mecca|Mecca\b|21.423|39.826|PO
+Medina|Medina\b|24.470|39.611|PO
+Yemen|Yemen|15.350|44.200|PO
+Qatar|Qatar|25.286|51.533|PO
+Dubai|Dubai|25.205|55.271|PO
+Aden|\bAden\b|12.785|45.019|PO
+Alexandria|(?<!Queen )Alexandria|31.200|29.919|NA
+Cairo||30.044|31.236|NA
+Giza|Giza|Great Pyramid|Sphinx|Khufu|Khafra|29.979|31.134|NA
+Saqqara|Saqqara|Djoser|Imhotep|29.871|31.216|NA
+Memphis (Egypt)|Serapeum|29.845|31.251|NA
+Amarna|Amarna|Akhet-Aten|Nefertiti Bust|27.646|30.896|NA
+Thebes (Egypt)|Deir el[- ]Medina|Karnak|Luxor|Valley of the Kings|Valley of the Queens|Tomb of Tutankhamun|Deir el[- ]Bahari|25.720|32.610|NA
+Abydos|Abydos|26.185|31.919|NA
+Abu Simbel||22.337|31.626|NA
+Dendera|Dendera|26.142|32.670|NA
+Elephantine|Elephantine|24.085|32.886|NA
+Suez|Suez|29.967|32.550|NA
+El Alamein|Alamein|30.822|28.943|NA
+Carthage|Carthage|36.853|10.323|NA
+Tunis|Tunis\b|36.806|10.182|NA
+Algiers|Algiers|36.754|3.059|NA
+Tripoli|Tripoli\b|32.888|13.191|NA
+Leptis Magna|Le[pb]tis|32.638|14.293|NA
+Fez|\bFez\b|34.034|-5.000|NA
+Marrakesh|Marrakesh|Marrakech|31.630|-7.981|NA
+Timbuktu||16.773|-3.007|AS
+Benin City|Benin|6.335|5.627|AS
+Great Zimbabwe||-20.267|30.933|AS
+Aksum|A[kx]sum|14.131|38.720|AS
+Meroë|Mero[eë]|Kush\b|16.938|33.749|AS
+Khartoum|Khartoum|Omdurman|15.501|32.560|AS
+Kilwa|Kilwa|-8.958|39.523|AS
+Zanzibar|Zanzibar|-6.165|39.199|AS
+Nairobi|Nairobi|-1.286|36.817|AS
+Kinshasa|Kinshasa|-4.322|15.313|AS
+Lagos|Lagos\b(?! State)|6.455|3.394|AS
+Accra|Accra|5.604|-0.187|AS
+Kumasi|Ashanti|Asante|6.688|-1.624|AS
+Dakar|(?<!Diop, )Dakar|14.693|-17.447|AS
+Johannesburg|Johannesburg|Soweto|-26.204|28.047|AS
+Cape Town|Cape Town|Robben Island|-33.925|18.424|AS
+Isandlwana|Isandlwana|Rorke.s Drift|-28.357|30.652|AS
+Mafeking|Mafeking|-25.865|25.644|AS
+Marikana|Marikana|-25.700|27.480|AS
+Samarkand|Samarkand|39.655|66.976|ACM
+Kabul|Kabul|34.555|69.208|ACM
+Begram|Begram|34.970|69.297|ACM
+Xinjiang|Xinjiang|41.000|85.000|ACM
+Delhi|Delhi|28.656|77.241|ASM
+Agra|\bAgra\b|Taj Mahal|27.175|78.042|ASM
+Mumbai|Mumbai|Bombay|18.922|72.835|ASM
+Kolkata|Calcutta|Kolkata|22.573|88.364|ASM
+Amritsar|Amritsar|31.634|74.872|ASM
+Lahore|Lahore|31.558|74.351|ASM
+Lucknow|Lucknow|26.847|80.946|ASM
+Plassey|Plassey|23.800|88.250|ASM
+Hyderabad|Hyderabad|17.385|78.487|ASM
+Kashmir|Kashmir|34.084|74.797|ASM
+Harappa|Harappa|30.629|72.867|ASM
+Goa|\bGoa\b|15.299|74.124|ASM
+Sri Lanka|Sri Lanka|Ceylon|7.873|80.772|ASM
+Beijing|Beijing|Peking|Forbidden City|39.904|116.407|AO
+Shanghai|Shanghai|31.230|121.474|AO
+Nanjing|Nanjing|Nanking|32.060|118.797|AO
+Guangzhou|Guangzhou|23.129|113.264|AO
+Hong Kong|Hong Kong|Kowloon|22.319|114.169|AO
+Taiwan|Taiwan|23.700|121.000|AO
+Xi'an|Xi.an\b|Chang.an\b|Terracotta|34.341|108.940|AO
+Sanxingdui|Sanxingdui|30.993|104.200|AO
+Yan'an|Yan.an\b|36.585|109.490|AO
+Henan|Henan|34.765|113.753|AO
+Yunnan|Yunnan|25.045|102.710|AO
+Hainan|Hainan|19.200|109.700|AO
+Kaifeng|Kaifeng|34.797|114.308|AO
+Tibet|Tibet(?!an Buddh)|29.653|91.117|AO
+Great Wall of China|Great Wall|40.432|116.570|AO
+Dunhuang|Dunhuang|40.142|94.662|AO
+Hiroshima|Hiroshima|34.385|132.455|AO
+Nagasaki|Nagasaki|32.750|129.878|AO
+Tokyo|Tokyo\b|35.690|139.692|AO
+Kyoto|Kyoto\b|35.012|135.768|AO
+Pearl Harbor|Pearl Harbou?r|21.365|-157.950|OC
+Angkor|Angkor|13.412|103.867|SEA
+Saigon|Saigon|10.776|106.701|SEA
+Dien Bien Phu|[DĐ]i[eệ]n Bi[eê]n Ph[uủ]|21.386|103.017|SEA
+Singapore|Singapore|1.352|103.820|SEA
+Borneo|Borneo|0.962|114.555|SEA
+Java|\bJava\b|-7.608|110.204|SEA
+Bali|\bBali\b|-8.410|115.189|SEA
+Banda Islands|Banda (?:Islands|Massacre)|-4.525|129.900|SEA
+Manila|Manila|14.599|120.984|SEA
+New York|New York(?! Times)(?! University)|40.713|-74.006|AN
+Washington, D.C.|Washington,? D\.?C|White House|Watergate|38.907|-77.037|AN
+Boston|(?<!at )(?<!of )Boston(?! University)(?! College)|42.360|-71.058|AN
+Philadelphia|Philadelphia|39.953|-75.164|AN
+Salem|Salem\b|42.519|-70.897|AN
+Plymouth Colony|Plymouth Colony|Mayflower|41.957|-70.668|AN
+Roanoke|Roanoke|Lost Colony|35.938|-75.710|AN
+Jamestown|Jamestown|37.209|-76.778|AN
+Gettysburg|Gettysburg|39.831|-77.231|AN
+Antietam|Antietam|39.474|-77.744|AN
+Yorktown|Yorktown|37.239|-76.510|AN
+Saratoga|Saratoga|43.000|-73.637|AN
+Little Bighorn|Little Big ?[Hh]orn|Custer.s Last Stand|45.570|-107.427|AN
+Chicago|Chicago(?! Univ)|41.878|-87.630|AN
+Detroit|Detroit|42.331|-83.046|AN
+Dallas|Dallas|JFK Assassination|32.779|-96.808|AN
+Memphis (Tennessee)|Memphis, Tenn|35.150|-90.049|AN
+New Orleans|New Orleans|29.951|-90.072|AN
+San Francisco|San Francisco|37.775|-122.419|AN
+Los Angeles|Los Angeles|Hollywood|L\.A\.|34.052|-118.244|AN
+California|California(?! State)(?!, )(?! Institute)|36.778|-119.418|AN
+Alamo|Alamo\b|29.426|-98.486|AN
+Tulsa|Tulsa|36.154|-95.993|AN
+Cahokia|Cahokia|38.660|-90.062|AN
+Chaco Canyon|Chaco|36.060|-107.961|AN
+L'Anse aux Meadows|Anse aux Meadows|Vinland|51.595|-55.533|AN
+Quebec|Qu[eé]bec|46.814|-71.208|AN
+Alaska|Alaska|64.201|-149.494|AN
+Mexico City|Mexico City|Tenochtitl[aá]n|19.433|-99.133|AL
+Teotihuacan|Teotihuac[aá]n|19.692|-98.844|AL
+Chichén Itzá|Chich[eé]n|20.684|-88.568|AL
+Havana|Havana|23.113|-82.367|AL
+Bay of Pigs|Bay of Pigs|22.070|-81.030|AL
+Port Royal|Port Royal|17.937|-76.841|AL
+Jamaica|Jamaica|18.110|-77.298|AL
+Barbados|Barbados|13.194|-59.543|AL
+Haiti|Haiti|Saint-Domingue|18.971|-72.285|AL
+Panama|Panama|9.080|-79.680|AL
+Cusco|Cu[sz]co|-13.532|-71.967|AL
+Machu Picchu|Machu Picchu|-13.163|-72.545|AL
+Nazca|Na[zs]ca|-14.739|-75.130|AL
+Lima|\bLima\b|-12.046|-77.043|AL
+Cajamarca|Cajamarca|-7.164|-78.510|AL
+Potosí|Potos[ií]|-19.589|-65.754|AL
+Tiwanaku|Tiwanaku|-16.555|-68.673|AL
+Caral|\bCaral\b|-10.893|-77.520|AL
+Caracas|Caracas|10.481|-66.904|AL
+Bogotá|Bogot[aá]|4.711|-74.072|AL
+Quito|Quito\b|-0.180|-78.468|AL
+Buenos Aires|Buenos Aires|-34.604|-58.382|AL
+Rio de Janeiro|Rio de Janeiro|-22.907|-43.173|AL
+Amazon|(?:the|Ancient) Amazon\b|Amazonia|-3.465|-62.216|AL
+Palmares|Palmares|-9.160|-36.080|AL
+Iguazú|Igua[zç][uú]|-25.695|-54.437|AL
+Santiago de Chile|Santiago(?= ?,? Chile)|-33.449|-70.669|AL
+Falkland Islands|Falklands?|-51.796|-59.524|AL
+Easter Island|Easter Island|Rapa Nui|-27.113|-109.350|OC
+Hawaii|Hawai.?i|19.897|-155.583|OC
+Sydney|Sydney\b(?! Univ)|Botany Bay|-33.869|151.209|OC
+Tasmania|Tasmania|-42.035|146.637|OC
+New Zealand|New Zealand|-40.900|174.886|OC
+Tahiti|Tahiti|-17.651|-149.426|OC
+Antarctica|Antarctic|South Pole|-82.863|135.000|GLO
+Norwich|Norwich|52.629|1.297|EUO

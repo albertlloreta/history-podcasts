@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>History in Podcasts · allr.cat</title>
+<meta name="description" content="The best history podcasts, lectures and documentaries in English, arranged in chronological order of the history they tell.">
+<link rel="canonical" href="https://history.allr.cat/">
+<link rel="alternate" hreflang="en" href="https://history.allr.cat/">
+<link rel="alternate" hreflang="ca" href="https://historia.allr.cat/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://history.allr.cat/">
+<meta property="og:site_name" content="allr.cat">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="History in Podcasts">
+<meta property="og:description" content="Nearly 7,000 history podcasts, lectures and documentaries in English, in chronological order.">
+<meta property="og:image" content="https://history.allr.cat/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="History in Podcasts, over a watercolour of the Basilica Cistern in Constantinople">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="list.json" as="fetch" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23002b36'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-size='23' text-anchor='middle' fill='%23fdf6e3'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/dm-serif-display.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Fonts locals (OFL), subconjuntades amb les lletres del títol */
+@font-face { font-family: 'Cinzel'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/cinzel.woff2) format('woff2'); }
+@font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/dm-serif-display.woff2) format('woff2'); }
+@font-face { font-family: 'IM Fell English'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/im-fell-english.woff2) format('woff2'); }
+@font-face { font-family: 'Rubik Dirt'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/rubik-dirt.woff2) format('woff2'); }
+@font-face { font-family: 'Special Elite'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/special-elite.woff2) format('woff2'); }
+@font-face { font-family: 'UnifrakturMaguntia'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/unifrakturmaguntia.woff2) format('woff2'); }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+h1, h2, h3 { font: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+
+:root {
+  --bg: #fdf6e3;
+  --bg-2: #ede8d6;
+  --bg-3: #e0d7b8;
+  --accent-rgb: 42, 145, 161;
+  --fg: #002b36;
+  --muted: #586e75;
+  --faint: #839496;
+  --border: #adb8b8;
+  --accent: #2a91a1;
+  --controls-h: 96px;
+  --player-h: 0px;
+  --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Inter", sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, "Cascadia Mono", "Roboto Mono", Menlo, Monaco, Consolas, monospace;
+  /* Com els #tags d'Obsidian (AnuPpuccin): accent al 10/20/15 % */
+  --row: rgba(var(--accent-rgb), 0.1);
+  --row-hover: rgba(var(--accent-rgb), 0.2);
+  --row-border: rgba(var(--accent-rgb), 0.15);
+  --tint: rgba(var(--accent-rgb), 0.3);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #3a3845;
+    --bg-2: #2f2e38;
+    --bg-3: #554d52;
+    --accent-rgb: 182, 186, 226;
+    --fg: #fadac3;
+    --muted: #ad907c;
+    --faint: #786660;
+    --border: #4c464e;
+    --accent: #b6bae2;
+  }
+}
+
+html { scroll-padding-top: var(--controls-h); }
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--fg);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: var(--player-h);
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 2rem; }
+
+/* ── Controls ── */
+.controls-bar {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--bg-2);
+}
+.controls-row { display: flex; align-items: center; gap: 1.25rem; padding: 0.7rem 0; }
+.controls-row + .controls-row { padding-top: 0; }
+.controls-bar .controls-row:first-child { padding-top: 0.6rem; }
+.controls-bar .controls-row:last-child { padding-bottom: 0.6rem; }
+
+.search-count { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
+
+.tabs-label { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); width: 4.5rem; flex-shrink: 0; }
+
+/* ── Intro ── */
+
+#main { padding-top: 1rem; }
+.title-link { display: inline-block; color: inherit; text-decoration: none; }
+.page-title { cursor: pointer; }
+/* Cada lletra viatja per les tipografies de les èpoques en passar-hi per sobre */
+.page-title { white-space: nowrap; height: 1.2em; }
+.t-l { display: inline-block; text-align: center; transition: color 0.25s; height: 1.2em; line-height: 1.2; vertical-align: top; }
+.t-l.on { color: var(--accent); }
+.t-l[data-era="0"] { font-family: 'Rubik Dirt', var(--sans); font-weight: 400; }
+.t-l[data-era="1"] { font-family: 'Cinzel', serif; font-weight: 700; }
+.t-l[data-era="2"] { font-family: 'UnifrakturMaguntia', serif; font-weight: 400; }
+.t-l[data-era="3"] { font-family: 'IM Fell English', serif; font-style: italic; font-weight: 400; }
+.t-l[data-era="4"] { font-family: 'Special Elite', monospace; font-weight: 400; }
+
+/* ── Tira de la ràdio: una línia prima amb el nom i quanta gent escolta ── */
+
+@font-face { font-family: 'DM Serif sencera'; font-display: swap; src: url(radio/fonts/dm-serif-display.woff2) format('woff2'); }
+/* ── Tira de la ràdio: una línia prima amb el nom i quanta gent escolta ── */
+.tira { display: block; background: #002b36; color: #fdf6e3; text-decoration: none; font-size: .82rem; line-height: 1.3; }
+@media (prefers-color-scheme: dark) { .tira { background: #24232c; color: #fadac3; } }
+.tira a { color: inherit; text-decoration: none; }
+.tira a:focus-visible { outline-offset: -3px; }
+.tira-radio { flex: 1; min-width: 0; display: flex; align-items: center; gap: .5rem; min-height: 34px; }
+.tira-lang { flex: none; display: inline-flex; align-items: center; gap: .35rem; margin-left: .5rem; padding: .2rem .7rem; border-radius: 999px; background: rgba(255,255,255,.16); font-size: .78rem; }
+.tira-lang:hover { background: rgba(255,255,255,.28); }
+.tira-in { display: flex; align-items: center; gap: .5rem; min-height: 34px; white-space: nowrap; }
+.tira-play { flex: none; display: grid; color: #f0644d; }
+.tira-play svg { width: 14px; height: 14px; }
+.tira b { font: 400 .95rem/1.3 'DM Serif sencera', Georgia, serif; }
+.tira-radio:hover { background-image: linear-gradient(rgba(255,255,255,.07), rgba(255,255,255,.07)); }
+.tira-lema { margin-left: .6rem; opacity: .85; }
+.tira-oients { margin-left: auto; font-size: .78rem; opacity: .75; }
+.tira-glitch { display: inline-block; font-weight: 600; padding: .15em 0; filter: url(#glitch); }
+@media (max-width: 800px) { .tira-lema { display: none; } }
+@media (max-width: 520px) { .tira-oients { display: none; } .tira b { font-size: .86rem; } .tira-lang { padding: .15rem .55rem; font-size: .74rem; } }
+.tira-radio { overflow: hidden; }
+
+/* ── Capçalera: il·lustració a sang (Préaulx) ── */
+.hero {
+  position: relative;
+  color: #fff;
+  background:
+    linear-gradient(90deg, rgba(10,8,6,.72) 0%, rgba(10,8,6,.45) 45%, rgba(10,8,6,.08) 80%),
+    linear-gradient(0deg, rgba(10,8,6,.7), rgba(10,8,6,.35) 30%, transparent 55%),
+    url('preaulx-cisterna.webp') 50% 35% / cover no-repeat;
+}
+.hero-in { display: flex; flex-direction: column; justify-content: center; gap: 0.6rem; padding: 2rem 2rem 2.25rem; }
+.hero .page-title {
+  font-family: 'DM Serif Display', Georgia, serif; font-weight: 400;
+  font-size: clamp(2rem, 6vw, 3.6rem); letter-spacing: -0.01em; line-height: 1.05;
+  text-shadow: 0 2px 24px rgba(0,0,0,.35);
+}
+.hero-desc { font-size: clamp(0.95rem, 1.3vw, 1.1rem); max-width: 42ch; line-height: 1.45; text-shadow: 0 1px 12px rgba(0,0,0,.4); }
+.hero a { color: inherit; text-decoration-color: rgba(255,255,255,.45); text-underline-offset: 3px; }
+.hero a:hover { text-decoration-color: #fff; }
+.hero-search { display: flex; align-items: center; gap: 1rem; max-width: 640px; margin-top: 0.4rem; border-bottom: 1px solid rgba(255,255,255,.85); }
+.hero-search input { flex: 1; min-width: 0; background: transparent; border: 0; outline: none; color: #fff; font: inherit; font-size: 1.1rem; padding: 0.6rem 0; }
+.hero-search input::placeholder { color: rgba(255,255,255,.75); }
+.hero-search .search-count { color: rgba(255,255,255,.8); }
+.hero-credit { position: absolute; right: 1rem; bottom: 0.6rem; font-size: 0.65rem; color: rgba(255,255,255,.7) !important; text-decoration: none; }
+.hero-credit:hover { color: #fff !important; }
+/* Botó d'episodi a l'atzar (només a l'ordinador) */
+.hero-row { display: flex; align-items: center; gap: 1rem; max-width: 820px; margin-top: 0.4rem; }
+.hero-row .hero-search { flex: 1; margin-top: 0; }
+.hero-random { flex: none; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.95rem; border: 1px solid rgba(255,255,255,.7); border-radius: 999px; background: rgba(255,255,255,.08); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); color: #fff; font: inherit; font-size: 0.88rem; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s; }
+.hero-random svg { flex: none; transition: transform .4s ease; }
+.hero-random .txt { background: linear-gradient(90deg, #ff9ec4, #ffc98a, #ffeb8a, #9be8bb, #8cc7ff, #c5a8ff, #ff9ec4) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; transition: background-position .6s ease; }
+.hero-random:hover { background-color: rgba(255,255,255,.16); border-color: #fff; }
+.hero-random:hover .txt { background-position: 100% 0; }
+.hero-random:hover svg { transform: rotate(90deg); }
+.hero-random:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.site-foot { padding: 2.5rem 2rem 3rem; color: var(--muted); font-size: 0.85rem; }
+.foot-label { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); margin-bottom: 0.5rem; }
+.foot-sources { list-style: none; display: grid; gap: 0.25rem; }
+.foot-sources a { text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 3px; }
+.foot-sources a:hover { color: var(--fg); text-decoration-color: currentColor; }
+.ep.flash { animation: flash 1.4s ease-out; }
+@keyframes flash { from { background: var(--tint); } }
+.credit { color: var(--faint); font-size: 0.78rem; }
+.credit a { color: inherit; }
+.foot-credit { margin-top: 1.25rem; }
+
+/* ── Èpoques ── */
+.era-section { margin-bottom: 0.75rem; }
+.era-section:last-of-type { margin-bottom: 3rem; }
+.era-section[hidden] { display: none; }
+.era-head {
+  position: sticky; top: var(--controls-h); z-index: 50;
+  background: var(--bg);
+}
+.era-head h2 { background: rgba(var(--accent-rgb), 0.22); border: 1px solid var(--row-border); border-radius: 4px; }
+.era-toggle {
+  width: 100%;
+  display: flex; align-items: baseline; gap: 0.9rem;
+  padding: 0.9rem 1rem 0.8rem;
+  text-align: left;
+}
+.era-toggle:hover .era-name { color: var(--accent); }
+.era-chev { width: 0.8rem; flex-shrink: 0; color: var(--muted); transition: transform 0.15s; align-self: center; }
+.era-section.collapsed .era-chev { transform: rotate(-90deg); }
+.era-name { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; }
+.era-years { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+.era-count { margin-left: auto; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+.era-section.collapsed .era-body { display: none; }
+
+/* ── Episodis ── */
+.era-body { list-style: none; display: grid; gap: 3px; padding-top: 3px; }
+.ep {
+  min-width: 0;
+  background: var(--row);
+  border: 1px solid var(--row-border);
+  border-radius: 4px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 52px;
+}
+.ep:hover, .ep.open { background: var(--row-hover); }
+.ep.playing { background: var(--tint); }
+.ep:empty { min-height: 52px; }
+.ep[hidden] { display: none; }
+.ep-row {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) fit-content(45%) 2.25rem;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+}
+.ep-when { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ep-title { font-family: var(--serif); font-size: 1rem; line-height: 1.4; }
+.ep-row:hover .ep-title { color: var(--accent); }
+.ep-src { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 0.7rem; color: var(--faint); white-space: nowrap; letter-spacing: 0.02em; }
+.ep-play {
+  align-self: center; justify-self: end;
+  width: 2rem; height: 2rem;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--fg);
+}
+.ep-play:hover { background: var(--fg); color: var(--bg); }
+.ep-play::before { content: ''; width: 0.7rem; height: 0.7rem; background: currentColor; clip-path: polygon(29% 17%, 83% 50%, 29% 83%); }
+.ep-play.on::before { clip-path: polygon(25% 17%, 42% 17%, 42% 83%, 58% 83%, 58% 17%, 75% 17%, 75% 83%, 25% 83%); }
+.ep.playing .ep-play { background: var(--accent); color: var(--bg); }
+.ep.playing .ep-title { color: var(--accent); }
+
+.ep-body { display: none; padding: 0 3.25rem 1.1rem 9.5rem; }
+.ep.open .ep-body { display: block; }
+.ep-meta { font-size: 0.8rem; color: var(--fg); margin-bottom: 0.4rem; }
+.ep-desc { font-size: 0.86rem; color: var(--muted); line-height: 1.7; margin-bottom: 0.6rem; max-width: 62ch; }
+.ep-desc.empty { font-style: italic; color: var(--faint); }
+.ep-link { font-size: 0.78rem; color: var(--muted); text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 3px; }
+.ep-link:hover { color: var(--fg); text-decoration-color: currentColor; }
+
+.no-results-msg { padding: 4rem 0; text-align: center; font-size: 0.9rem; color: var(--muted); font-style: italic; }
+
+/* ── Reproductor ── */
+.player {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 200;
+  background: var(--bg-3);
+}
+.player[hidden] { display: none; }
+.player-in { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 1.25rem; padding-top: 0.75rem; padding-bottom: calc(0.75rem + env(safe-area-inset-bottom)); }
+/* Caràtula: inicials de la font sobre el seu color */
+.p-art { width: 3.1rem; height: 3.1rem; border-radius: 6px; display: grid; place-items: center; background: var(--bg-2) center / cover no-repeat; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); user-select: none; }
+.p-btns { display: flex; align-items: center; gap: 0.15rem; }
+.p-btn { width: 2.4rem; height: 2.4rem; display: grid; place-items: center; color: var(--muted); border-radius: 50%; transition: color 0.15s, transform 0.1s; }
+.p-btn:hover { color: var(--fg); }
+.p-btn:active { transform: scale(0.92); }
+.p-btn svg { width: 1.05rem; height: 1.05rem; }
+.p-btn svg.p-skip { width: 1.85rem; height: 1.85rem; }
+#p-prev svg, #p-next svg { width: 0.95rem; height: 0.95rem; }
+.p-main { width: 3rem; height: 3rem; color: var(--fg); margin: 0 0.15rem; }
+.p-main svg { width: 1.75rem; height: 1.75rem; }
+.p-info { min-width: 0; text-align: center; }
+.p-title { cursor: pointer; font-family: var(--serif); font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.p-sub { font-size: 0.72rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Barra de progrés: la part feta, en color; temps fet a l'esquerra i restant a la dreta */
+.p-seek { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "bar bar" "cur dur"; margin-top: 0.35rem; font-family: var(--mono); font-size: 0.66rem; color: var(--muted); text-align: left; }
+#p-cur { grid-area: cur; }
+#p-dur { grid-area: dur; }
+.p-seek input { grid-area: bar; -webkit-appearance: none; appearance: none; width: 100%; min-width: 0; height: 1rem; margin: 0; cursor: pointer; background: linear-gradient(to right, var(--accent) var(--p, 0%), var(--row-border) var(--p, 0%)) center / 100% 4px no-repeat; }
+.p-seek input::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 0; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
+.p-seek input::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 0; }
+.p-seek input::-moz-range-track { background: transparent; }
+.p-seek input:focus-visible { outline-offset: 4px; }
+.p-rate { font-family: var(--mono); font-size: 0.72rem; min-width: 2.6rem; height: 1.6rem; padding: 0 0.35rem; color: var(--muted); border: 1.5px solid currentColor; border-radius: 4px; margin: 0 0.35rem; }
+.p-rate:hover { color: var(--fg); }
+.p-side { display: flex; align-items: center; gap: 0.25rem; }
+/* Vídeo incrustat (Vimeo/YouTube) quan no hi ha àudio: flota sobre la barra. YouTube demana un mínim de 200×200 px */
+.p-video { position: absolute; right: 1rem; bottom: calc(100% + 0.5rem); width: min(356px, calc(100vw - 2rem)); height: 200px; background: #000; border-radius: 6px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,.25); }
+.p-video[hidden] { display: none; }
+/* Minimitzat: el vídeo s'amaga però continua sonant */
+.p-video.min { width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.p-btn[hidden] { display: none; }
+#p-shuffle[aria-pressed="true"] { color: var(--fg); background: var(--bg-2, rgba(127,127,127,.15)); }
+.p-video iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+/* ── Filtres de metadades ── */
+.filters { display: flex; flex-wrap: nowrap; align-items: center; gap: 0.35rem 0.5rem; flex: 1; min-width: 0; font-size: 0.8rem; }
+.f-check { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.f-check input { accent-color: var(--accent); }
+.f-pill { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.15rem 0.3rem 0.15rem 0.55rem; border-radius: 4px; background: var(--fg); color: var(--bg); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.f-pill[hidden] { display: none; }
+.f-pill button { color: inherit; padding: 0 0.25rem; opacity: 0.8; }
+.f-pill button:hover { opacity: 1; }
+.row-tools .view-map.active, .row-tools .view-map.active:hover { color: var(--bg); background: var(--fg); border-color: var(--fg); }
+/* Etiquetes dins de la fitxa de l'episodi */
+.ep-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0 0 0.7rem; font-size: 0.75rem; }
+.ep-tags .tg { padding: 0.1rem 0.45rem; border-radius: 4px; background: var(--bg); color: var(--muted); border: 1px solid var(--row-border); }
+.ep-tags button.tg:hover { color: var(--fg); border-color: var(--accent); }
+.ep-tags .tg-k { color: var(--faint); margin-right: 0.15rem; }
+.ep-tags .tg-lloc { color: var(--fg); }
+/* Mapa */
+.map { height: min(62vh, 560px); margin: 0 0 1rem; border-radius: 6px; border: 1px solid var(--row-border); overflow: hidden; background: var(--bg-2); isolation: isolate; scroll-margin-top: 0.75rem; }
+.map[hidden] { display: none; }
+.map-pop { font-family: var(--sans); font-size: 0.8rem; max-height: 14rem; overflow-y: auto; }
+.map-pop h4 { font-size: 0.85rem; margin-bottom: 0.3rem; }
+.map-pop ol { list-style: none; display: grid; gap: 0.2rem; }
+.map-pop button { text-align: left; color: #0b5b68; text-decoration: underline; text-underline-offset: 2px; }
+.map-pop .more { margin-top: 0.35rem; font-weight: 600; }
+.toast { position: fixed; left: 50%; bottom: calc(var(--player-h, 0px) + 1rem); z-index: 300; display: flex; align-items: center; gap: 0.75rem; max-width: calc(100vw - 2rem); padding: 0.55rem 0.5rem 0.55rem 0.9rem; border-radius: 8px; background: var(--fg); color: var(--bg); font-family: var(--sans); font-size: 0.85rem; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25); opacity: 0; transform: translateX(-50%) translateY(0.5rem); transition: opacity 0.2s ease, transform 0.2s ease; pointer-events: none; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+.toast button { display: flex; padding: 0.15rem 0.35rem; color: inherit; font-size: 1rem; line-height: 1; opacity: 0.75; }
+.toast button:hover { opacity: 1; }
+
+.row-tools { margin-left: auto; display: flex; align-items: center; gap: 0.3rem; flex-shrink: 0; font-size: 0.75rem; padding-left: 0.6rem; border-left: 1px solid var(--border); }
+.row-tools .tool, .row-tools .f-check { color: var(--muted); white-space: nowrap; border: 1px solid var(--border); border-radius: 999px; padding: 0.2rem 0.55rem; line-height: 1.3; }
+.row-tools .tool:hover, .row-tools .f-check:hover { color: var(--fg); border-color: var(--fg); }
+.row-tools .tool.on { color: var(--accent); border-color: var(--accent); font-weight: 600; }
+.row-tools .f-check { font-size: 0.75rem; cursor: pointer; }
+.row-tools .f-check input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.row-tools .f-check:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.row-tools .f-check:has(input:checked) { color: var(--accent); border-color: var(--accent); font-weight: 600; }
+.pill-row[hidden], .row-tools .clear[hidden] { display: none; }
+.row-tools .clear { border-style: dashed; }
+/* Desplegables de filtre (tots iguals) */
+.dd { position: relative; flex: 0 1 8.5rem; min-width: 5.5rem; }
+.dd-btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 0.35rem; width: 100%; font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 0.2rem 0.45rem; white-space: nowrap; }
+.dd-btn:hover { border-color: var(--muted); }
+.dd-btn .dd-label { overflow: hidden; text-overflow: ellipsis; }
+.dd-btn.on { border-color: var(--accent); color: var(--accent); }
+.dd-btn .chev { flex-shrink: 0; transition: transform 0.15s; }
+.dd-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.dd-panel { position: absolute; top: calc(100% + 0.3rem); left: 0; z-index: 120; width: max-content; min-width: 15rem; max-width: min(24rem, calc(100vw - 2rem)); max-height: min(60vh, 26rem); overflow-y: auto; overscroll-behavior: contain; background: var(--bg); border: 1px solid var(--row-border); border-radius: 8px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18); font-family: var(--sans); font-size: 0.85rem; }
+.dd-panel[hidden] { display: none; }
+.dd-panel ul { list-style: none; padding: 0.3rem; }
+.dd-panel li { display: flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0.55rem; border-radius: 5px; cursor: pointer; color: var(--fg); }
+.dd-panel li.act { background: var(--bg-3); }
+.dd-panel li[aria-selected="true"] { color: var(--accent); font-weight: 600; }
+.dd-panel li:first-child { color: var(--muted); }
+.dd-panel li:first-child[aria-selected="true"] { color: var(--accent); }
+.dd-panel .dd-name { flex: 1; }
+.dd-panel .dd-count { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); font-weight: 400; }
+.dd-panel input { margin: 0; cursor: pointer; }
+.pill-row { font-size: 0.8rem; }
+
+/* ── Responsive ── */
+/* Fins a 900 px la fila de filtres es desplaça de costat; el panell dels desplegables passa a fixed perquè no el retalli */
+@media (max-width: 900px) {
+  .controls-bar .controls-row:first-child .tabs-label { display: none; }
+  .controls-bar .controls-row:first-child { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 0.4rem; }
+  .controls-bar .controls-row:first-child::-webkit-scrollbar { display: none; }
+  .controls-bar .controls-row:first-child .filters { flex: 0 0 auto; gap: 0.4rem; }
+  .controls-bar .controls-row:first-child .row-tools { flex: 0 0 auto; flex-basis: auto; padding-right: 1rem; }
+  .dd { position: static; }
+  .row-tools .f-check { position: relative; }
+  .dd-panel { position: fixed; left: 1rem; right: 1rem; width: auto; min-width: 0; max-width: none; }
+  .dd { flex: 0 0 8.5rem; }
+}
+@media (max-width: 680px) {
+  .wrap { padding: 0 1rem; }
+  .tabs-label { display: none; }
+  .controls-row { gap: 0.75rem; padding: 0.4rem 0; }
+  /* Mòbil: sense desplaçament lateral; desplegables en una fila de 4 i eines a sota */
+  .controls-bar .controls-row:first-child { flex-wrap: wrap; overflow: visible; gap: 0.45rem; }
+  .controls-bar .controls-row:first-child .filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); flex: 1 1 100%; gap: 0.35rem; }
+  .controls-bar .controls-row:first-child .dd { min-width: 0; }
+  .dd-btn { padding: 0.2rem 0.35rem; }
+  .controls-bar .controls-row:first-child .row-tools { flex: 1 1 100%; margin-left: 0; padding: 0; border-left: 0; gap: 0.35rem; justify-content: flex-start; flex-wrap: wrap; }
+  .row-tools .clear { margin-left: auto; }
+  .row-tools .tool, .row-tools .f-check { min-height: 32px; padding: 0.2rem 0.5rem; }
+  .dd-btn { min-height: 32px; }
+  .era-head { position: static; }
+  .hero-in { padding: 1.5rem 1rem 2.25rem; }
+  .hero-credit { display: none; }
+  .hero-random { display: none; }
+  .ep-row { grid-template-columns: 1fr 2.25rem; grid-template-areas: "when play" "title play" "src play"; gap: 0.1rem 0.75rem; }
+  .ep-when { grid-area: when; }
+  .ep-title { grid-area: title; }
+  .ep-src { grid-area: src; }
+  .ep-play { grid-area: play; }
+  .ep-row { padding: 0.7rem 0.75rem; }
+  .ep-body { padding: 0 0.75rem 1rem; }
+  .era-toggle { padding: 0.8rem 0.75rem 0.7rem; }
+  /* Reproductor: caràtula, títol i tancar a dalt; progrés a tota l'amplada; controls a sota */
+  .wrap { padding-left: max(1rem, env(safe-area-inset-left)); padding-right: max(1rem, env(safe-area-inset-right)); }
+  .player-in { grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: "art title vid close" "art sub vid close" "seek seek seek seek" "shuf btns btns rate"; gap: 0 0.6rem; padding-top: 0.75rem; padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
+  .p-art { grid-area: art; width: 2.6rem; height: 2.6rem; }
+  .p-info, .p-side { display: contents; }
+  .p-title { grid-area: title; font-size: 0.95rem; text-align: left; align-self: end; }
+  .p-sub { grid-area: sub; text-align: left; align-self: start; }
+  .p-seek { grid-area: seek; margin: 0.55rem 0 0.2rem; }
+  .p-seek input { height: 1.5rem; }
+  #p-vid { grid-area: vid; align-self: center; }
+  #p-close { grid-area: close; align-self: center; margin-right: -0.5rem; }
+  #p-shuffle { grid-area: shuf; align-self: center; margin-left: -0.5rem; }
+  #p-rate { grid-area: rate; align-self: center; justify-self: end; margin: 0; }
+  .p-btns { grid-area: btns; justify-content: center; gap: 0.4rem; }
+  .p-btn { width: 2.75rem; height: 2.75rem; }
+  .p-main { width: 3.4rem; height: 3.4rem; }
+  .p-main svg { width: 2rem; height: 2rem; }
+  .p-btn svg.p-skip { width: 2.05rem; height: 2.05rem; }
+}
+</style>
+<script>
+// Live visits: reports which part of the site is being viewed. What it collects and what it doesn't: legal.html
+{
+  const VISITES = 'https://visites.albert-lloreta.workers.dev', s = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? `http://${location.hostname}:8792` : VISITES;
+  const e = document.createElement('script'); e.src = s + '/v.js'; e.dataset.web = 'history'; document.head.append(e);
+}
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="glitch" x="-15%" y="-10%" width="130%" height="120%" color-interpolation-filters="sRGB">
+  <feTurbulence id="g-soroll" type="fractalNoise" baseFrequency="0.002 0.28" numOctaves="1" seed="7"/>
+  <feColorMatrix values="1 0 0 0 0  0 0 0 0 .5  0 0 0 0 0  0 0 0 0 1" result="n"/>
+  <feDisplacementMap id="g-desp" in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="t"/>
+  <feOffset id="g-vermell" in="t" dx="-1.2" result="a"/><feFlood flood-color="#ff3b2f"/><feComposite in2="a" operator="in" result="v"/>
+  <feOffset id="g-blau" in="t" dx="1.2" result="b"/><feFlood flood-color="#22c7d6"/><feComposite in2="b" operator="in" result="c"/>
+  <feMerge><feMergeNode in="v"/><feMergeNode in="c"/><feMergeNode in="t"/></feMerge>
+</filter></svg>
+<div class="tira" id="tira"><span class="wrap tira-in"><a class="tira-radio" href="/radio/" target="_blank">
+  <span class="tira-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+  <span class="tira-nom"><span class="tira-glitch">Radio</span> <b>history.allr.cat</b></span>
+  <span class="tira-lema">A 24/7 digital radio playing history podcasts and lectures.</span>
+  <span class="tira-oients" id="tira-oients"></span></a>
+  <a class="tira-lang" href="https://historia.allr.cat/" hreflang="ca"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.7 5.7 3.7 9s-1.2 6.3-3.7 9c-2.5-2.7-3.7-5.7-3.7-9S9.5 5.7 12 3z"/></svg>Catalan version</a>
+</span></div>
+<header class="hero">
+  <div class="wrap hero-in">
+    <a class="title-link" href="/" title="Home"><h1 class="page-title" id="page-title" aria-label="History in Podcasts">History in Podcasts</h1></a>
+    <p class="hero-desc">History podcasts, lectures and documentaries, arranged in chronological order.</p>
+    <div class="hero-row">
+      <search class="hero-search">
+        <label for="search" class="sr-only">Search episodes</label>
+        <input type="search" id="search" placeholder="Search by title, topic, guest..." autocomplete="off">
+        <span class="search-count" id="search-count" aria-live="polite"></span>
+      </search>
+      <button class="hero-random" id="random-ep" type="button"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="5.2" cy="5.2" r="1.4" fill="#ff7eb3"/><circle cx="8" cy="8" r="1.4" fill="#ffe66d"/><circle cx="10.8" cy="10.8" r="1.4" fill="#6bb7ff"/></svg><span class="txt">Random episode</span></button>
+    </div>
+  </div>
+  <a class="hero-credit" href="https://www.rijksmuseum.nl/en/collection/object/Interieur-te-Constantinopel--12000cadbc1e3ebd5810ca9a541f865f" target="_blank" rel="noopener">Michel François Préaulx, <i>Interior of the Basilica Cistern, Constantinople</i> (1814), Rijksmuseum</a>
+</header>
+
+<div class="controls-bar" id="controls">
+  <div class="wrap">
+    <div class="controls-row">
+      <span class="tabs-label">Filters</span>
+      <div class="filters" id="filters">
+        <div class="dd" id="dd-font"></div>
+        <div class="dd" id="dd-tema"></div>
+        <div class="dd" id="dd-regio"></div>
+        <div class="dd" id="dd-tipus"></div>
+      </div>
+      <div class="row-tools">
+        <button class="tool view-map" id="view-map" type="button" aria-pressed="false">Map</button>
+        <button class="tool" id="fold-all" type="button">Collapse all</button>
+        <button class="tool clear" id="f-clear" type="button" hidden title="Clear all filters">Clear ✕</button>
+      </div>
+    </div>
+    <div class="controls-row pill-row" id="pill-row" hidden>
+      <span class="tabs-label"></span>
+      <span class="f-pill" id="f-pill" hidden><span id="f-pill-txt"></span><button type="button" id="f-pill-x" aria-label="Remove filter">✕</button></span>
+    </div>
+  </div>
+</div>
+
+<main id="main" class="wrap">
+  <div class="map" id="map" hidden></div>
+  <p class="no-results-msg" id="no-results" hidden>No episodes match your search.</p>
+</main>
+
+<footer class="wrap site-foot">
+  <p class="foot-label">Sources</p>
+  <ul class="foot-sources">
+    <li><a href="https://www.bbc.co.uk/programmes/b006qykl" target="_blank" rel="noopener">In Our Time</a>, BBC Radio 4 (<span data-count="in-our-time"></span> episodes)</li>
+    <li><a href="https://www.bbc.co.uk/programmes/b00nrtd2" target="_blank" rel="noopener">A History of the World in 100 Objects</a>, BBC Radio 4 and the British Museum (<span data-count="100-objects"></span> episodes)</li>
+    <li><a href="https://fallofcivilizationspodcast.com/" target="_blank" rel="noopener">Fall of Civilizations</a>, Paul Cooper (<span data-count="fall-of-civilizations"></span> episodes)</li>
+    <li><a href="https://therestishistory.com/" target="_blank" rel="noopener">The Rest Is History</a>, Goalhanger (<span data-count="rest-is-history"></span> episodes)</li>
+    <li><a href="https://shows.acast.com/the-ancients" target="_blank" rel="noopener">The Ancients</a>, History Hit (<span data-count="the-ancients"></span> episodes)</li>
+    <li><a href="https://shows.acast.com/gone-medieval" target="_blank" rel="noopener">Gone Medieval</a>, History Hit (<span data-count="gone-medieval"></span> episodes)</li>
+    <li><a href="https://empirepoduk.com/" target="_blank" rel="noopener">Empire: World History</a>, Goalhanger (<span data-count="empire"></span> episodes)</li>
+    <li><a href="https://art19.com/shows/tides-of-history" target="_blank" rel="noopener">Tides of History</a>, Patrick Wyman (<span data-count="tides-of-history"></span> episodes)</li>
+    <li><a href="https://revolutionspodcast.libsyn.com/" target="_blank" rel="noopener">Revolutions</a>, Mike Duncan (<span data-count="revolutions"></span> episodes)</li>
+    <li><a href="https://www.ppfideas.com/" target="_blank" rel="noopener">Past Present Future</a>, David Runciman (<span data-count="past-present-future"></span> episodes)</li>
+    <li><a href="https://historyofrome.libsyn.com/" target="_blank" rel="noopener">The History of Rome</a>, Mike Duncan (<span data-count="history-of-rome"></span> episodes)</li>
+    <li><a href="https://www.bbc.co.uk/programmes/p07mdbhg" target="_blank" rel="noopener">You're Dead to Me</a>, BBC Radio 4 (<span data-count="youre-dead-to-me"></span> episodes)</li>
+    <li><a href="https://teacup.media/chinahistorypodcast" target="_blank" rel="noopener">The China History Podcast</a>, Laszlo Montgomery (<span data-count="china-history"></span> episodes)</li>
+    <li><a href="https://www.patreon.com/cw/egyptpodcast" target="_blank" rel="noopener">The History of Egypt Podcast</a>, Dominic Perry (<span data-count="history-of-egypt"></span> episodes)</li>
+    <li><a href="https://www.gresham.ac.uk/" target="_blank" rel="noopener">Gresham College Lectures</a>, London (<span data-count="gresham-college"></span> lectures)</li>
+    <li><a href="https://thehistoryofbyzantium.com/" target="_blank" rel="noopener">The History of Byzantium</a>, Robin Pierson (<span data-count="history-of-byzantium"></span> episodes)</li>
+    <li><a href="https://www.bbc.co.uk/programmes/p004kln9" target="_blank" rel="noopener">The Forum</a>, BBC World Service (<span data-count="the-forum"></span> episodes)</li>
+    <li><a href="https://historyofpersiapodcast.com/" target="_blank" rel="noopener">History of Persia</a>, Trevor Culley (<span data-count="history-of-persia"></span> episodes)</li>
+    <li><a href="https://literatureandhistory.com/" target="_blank" rel="noopener">Literature and History</a>, Doug Metzger (<span data-count="literature-and-history"></span> episodes)</li>
+    <li><a href="https://www.ottomanhistorypodcast.com/" target="_blank" rel="noopener">Ottoman History Podcast</a>, Chris Gratien and others (<span data-count="ottoman-history"></span> episodes)</li>
+    <li><a href="https://www.secolas.org/" target="_blank" rel="noopener">Historias</a>, SECOLAS (<span data-count="historias"></span> episodes)</li>
+    <li><a href="https://afripod.aodl.org/" target="_blank" rel="noopener">Africa Past &amp; Present</a>, Michigan State University (<span data-count="africa-past-present"></span> episodes)</li>
+    <li><a href="https://oyc.yale.edu/" target="_blank" rel="noopener">Yale Courses</a> (<span data-count="yale"></span> lectures)</li>
+  </ul>
+  <p class="credit foot-credit">A non-profit educational project, not affiliated with or endorsed by any of the sources. All titles, descriptions, artwork and recordings belong to their producers; audio and video play directly from their servers. To request a correction or removal: <a href="mailto:albert@allr.cat">albert@allr.cat</a>.</p>
+  <p class="credit foot-credit">A project by <a href="https://allr.cat" target="_blank" rel="noopener">Albert Lloreta</a>, in English and in Catalan: <a href="https://historia.allr.cat" lang="ca">Història en pòdcasts</a> (historia.allr.cat) also gathers history podcasts and lectures in Catalan, with <a href="https://historia.allr.cat/radio/" lang="ca">its own radio</a>. Vibecoded with love · <a href="https://allr.cat" target="_blank" rel="noopener">allr.cat</a> · <a href="https://github.com/albertlloreta/history-podcasts" target="_blank" rel="noopener">Open source on GitHub</a> · <a href="/legal.html">Legal notice and privacy</a></p>
+</footer>
+
+<div class="player" id="player" hidden>
+  <div class="p-video" id="p-video" hidden></div>
+  <div class="wrap player-in">
+    <div class="p-art" id="p-art" aria-hidden="true"></div>
+    <div class="p-btns">
+      <button class="p-btn" id="p-prev" type="button" aria-label="Previous" title="Previous"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button class="p-btn" id="p-back" type="button" aria-label="Back 15 seconds" title="−15 s"><svg class="p-skip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M6.7 2.8v3.9h3.9"/><text x="12.3" y="15.1" font-size="8.5" font-family="system-ui, sans-serif" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none">15</text></svg></button>
+      <button class="p-btn p-main" id="p-toggle" type="button" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></button>
+      <button class="p-btn" id="p-fwd" type="button" aria-label="Forward 30 seconds" title="+30 s"><svg class="p-skip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M17.3 2.8v3.9h-3.9"/><text x="11.7" y="15.1" font-size="8.5" font-family="system-ui, sans-serif" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none">30</text></svg></button>
+      <button class="p-btn" id="p-next" type="button" aria-label="Next" title="Next"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+    </div>
+    <div class="p-info">
+      <p class="p-title" id="p-title"></p>
+      <p class="p-sub" id="p-sub"></p>
+      <div class="p-seek">
+        <input type="range" id="p-seek" min="0" max="0" step="1" value="0" aria-label="Position">
+        <span id="p-cur">0:00</span>
+        <span id="p-dur">0:00</span>
+      </div>
+    </div>
+    <div class="p-side">
+      <button class="p-btn" id="p-vid" type="button" aria-label="Hide video" title="Hide video" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg></button>
+      <button class="p-btn" id="p-shuffle" type="button" aria-label="Shuffle" aria-pressed="false" title="Shuffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
+      <button class="p-rate" id="p-rate" type="button" aria-label="Speed">1×</button>
+      <button class="p-btn" id="p-close" type="button" aria-label="Close player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </div>
+  <audio id="audio" preload="none"></audio>
+</div>
+
+<script>
+function parseYear(raw) {
+  if (!raw) return null;
+  const s = String(raw).trim();
+  if (/^-?\d+$/.test(s)) return parseInt(s, 10);
+  const r = s.match(/^(-?\d+)\s*[-–]\s*(-?\d+)$/);
+  if (r) return parseInt(r[1], 10);
+  const ac = s.match(/^(\d+)\s*aC$/i);
+  if (ac) return -parseInt(ac[1], 10);
+  const n = s.match(/-?\d+/);
+  if (n) return parseInt(n[0], 10);
+  return null;
+}
+
+function getEra(y) {
+  if (y === null) return 'desconegut';
+  if (y < -3000)  return 'prehistoria';
+  if (y < 500)    return 'antiguitat';
+  if (y < 1500)   return 'medieval';
+  if (y < 1800)   return 'moderna';
+  return 'contemporania';
+}
+
+const ERA_META = {
+  prehistoria:   { label: 'Prehistory',     years: 'to 3000 BC' },
+  antiguitat:    { label: 'Antiquity',      years: '3000 BC – AD 500' },
+  medieval:      { label: 'Middle Ages',    years: '500 – 1500' },
+  moderna:       { label: 'Early Modern',   years: '1500 – 1800' },
+  contemporania: { label: 'Modern',         years: '1800 – today' },
+  desconegut:    { label: 'Undated',        years: '' },
+};
+const ERA_ORDER = ['prehistoria', 'antiguitat', 'medieval', 'moderna', 'contemporania', 'desconegut'];
+// Capítols que abracen gran part de l'època (durada mínima) i n'arriben al tram final (any mínim): van al final
+// de la secció, perquè no s'acumulin a l'inici. Les parts d'una sèrie es queden al seu lloc.
+const GENERIC = { prehistoria: [3000, 0], antiguitat: [1000, -100], medieval: [400, 1400], moderna: [200, 1700], contemporania: [120, 1950] };
+function isGeneric(e) {
+  const g = GENERIC[e._era], m = String(e.data_historica ?? '').match(/^(-?\d+)-(-?\d+)$/);
+  return !!(g && m && m[2] - m[1] >= g[0] && +m[2] >= g[1] && !/\((part|ep)\.? ?\d+|, part \d/i.test(e.titol));
+}
+function fmtYear(n) {
+  const a = Math.abs(n);
+  if (a >= 1e6) return `${+(a / 1e6).toFixed(1)}M`; // 3.300.000 → 3.3M
+  return a >= 10000 ? a.toLocaleString('en-GB') : String(a);
+}
+// «-1200--323» → 1200–323 BC · «-400-200» → 400 BC – AD 200 · «43-410» → AD 43–410 · «1453» → 1453
+function formatWhen(raw) {
+  const m = String(raw ?? '').match(/^(-?\d+)(?:-(-?\d+))?$/);
+  if (!m) return 'No specific date';
+  const a = +m[1], b = m[2] === undefined ? a : +m[2], ad = n => (n < 1000 ? 'AD ' : '') + fmtYear(n);
+  if (a === b) return a < 0 ? `${fmtYear(a)} BC` : ad(a);
+  if (b < 0) return `${fmtYear(a)}–${fmtYear(b)} BC`;
+  return a < 0 ? `${fmtYear(a)} BC – ${ad(b)}` : `${ad(a)}–${fmtYear(b)}`;
+}
+
+// Fonts: nom al filtre, nom curt a la fila i al reproductor, i caràtula (Sons: la M de Catalunya Música)
+const SOURCES = {
+  'in-our-time':           { name: 'In Our Time',                                short: 'In Our Time',           art: 'img/iot.jpg' },
+  '100-objects':           { name: 'A History of the World in 100 Objects',      short: '100 Objects',           art: 'img/obj.jpg' },
+  'fall-of-civilizations': { name: 'Fall of Civilizations',                      short: 'Fall of Civilizations', art: 'img/foc.jpg' },
+  'rest-is-history':       { name: 'The Rest Is History',                        short: 'The Rest Is History',   art: 'img/trih.jpg' },
+  'the-ancients':          { name: 'The Ancients',                               short: 'The Ancients',          art: 'img/anc.jpg' },
+  'gone-medieval':         { name: 'Gone Medieval',                              short: 'Gone Medieval',         art: 'img/med.jpg' },
+  'empire':                { name: 'Empire: World History',                      short: 'Empire',                art: 'img/emp.jpg' },
+  'tides-of-history':      { name: 'Tides of History',                           short: 'Tides of History',      art: 'img/toh.jpg' },
+  'revolutions':           { name: 'Revolutions',                                short: 'Revolutions',           art: 'img/rev.jpg' },
+  'past-present-future':   { name: 'Past Present Future',                        short: 'Past Present Future',   art: 'img/ppf.jpg' },
+  'history-of-rome':       { name: 'The History of Rome',                        short: 'The History of Rome',   art: 'img/hor.jpg' },
+  'youre-dead-to-me':      { name: "You're Dead to Me",                          short: "You're Dead to Me",     art: 'img/ydtm.jpg' },
+  'china-history': { name: 'The China History Podcast', short: 'China History', art: 'img/chp.jpg' },
+  'history-of-egypt': { name: 'The History of Egypt Podcast', short: 'History of Egypt', art: 'img/egy.jpg' },
+  'gresham-college': { name: 'Gresham College Lectures', short: 'Gresham College', art: 'img/gre.jpg' },
+  'history-of-byzantium': { name: 'The History of Byzantium', short: 'History of Byzantium', art: 'img/byz.jpg' },
+  'the-forum': { name: 'The Forum', short: 'The Forum', art: 'img/fob.jpg' },
+  'history-of-persia': { name: 'History of Persia', short: 'History of Persia', art: 'img/per.jpg' },
+  'literature-and-history': { name: 'Literature and History', short: 'Literature and History', art: 'img/lit.jpg' },
+  'ottoman-history': { name: 'Ottoman History Podcast', short: 'Ottoman History', art: 'img/ohp.jpg' },
+  'historias': { name: 'Historias', short: 'Historias', art: 'img/his.jpg' },
+  'africa-past-present': { name: 'Africa Past & Present', short: 'Africa Past & Present', art: 'img/afr.jpg' },
+  'yale':                  { name: 'Yale Courses',                               short: 'Yale Courses',          art: 'img/yale.jpg' },
+};
+const idle = cb => ('requestIdleCallback' in window ? requestIdleCallback : setTimeout)(cb);
+// Text per cercar: minúscules i sense accents («catala» troba «català»)
+const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+
+// Vocabulari de les metadades (metadades/VOCABULARI.md)
+const TEM = { pol: 'Politics', gue: 'War and conflict', soc: 'Society', eco: 'Economy and work', rel: 'Religion', art: 'Art', arq: 'Architecture and cities', lit: 'Literature', mus: 'Music', cie: 'Science and technology', fil: 'Philosophy and ideas', quo: 'Everyday life', arqu: 'Archaeology', exp: 'Exploration and travel', gen: 'Women and gender', cul: 'Popular culture and media', esp: 'Sport', his: 'Historiography and memory', dre: 'Law and justice', med: 'Medicine and health', cin: 'Film and image' };
+const REG = { EUS: 'Southern Europe', EUO: 'Western Europe', EUC: 'Central Europe', EUN: 'Northern Europe', EUE: 'Eastern Europe', PO: 'Middle East', NA: 'North Africa', AS: 'Sub-Saharan Africa', ACM: 'Central Asia', ASM: 'South Asia', AO: 'East Asia', SEA: 'Southeast Asia', AN: 'North America', AL: 'Latin America', OC: 'Oceania', GLO: 'Global' };
+const TIP = { podcast: 'Podcast', lecture: 'Lecture', documentary: 'Documentary' };
+// Filtre per etiqueta clicada (personatge, esdeveniment, lloc o civilització): { k, v }
+let currentTag = null;
+let perEnllac = false;   // s'ha arribat des d'un enllaç a un filtre: les èpoques es mostren obertes
+const currentF = { tema: '', regio: '', tipus: '' };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+const currentPodcasts = new Set(); // buit = totes les fonts
+let currentSearch = '';
+let motor = null;
+let data = [];
+const rows = [];        // { el, ep, era, text }
+const sections = {};    // era -> { el, count }
+let collapsed = new Set(store.get('collapsed') || []);
+
+const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>';
+const ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+
+function playable(ep) {
+  return !!(ep.audio || ep.vimeo || ep.youtube);
+}
+
+async function init() {
+  const llista = await fetch('list.json').then(r => r.json());
+  versio = llista.v;
+  data = llista.e;
+  data.forEach((e, i) => {
+    e._d = i;   // posició a details.json
+    e._year = parseYear(e.data_historica);
+    e._era = getEra(e._year);
+    e._key = `${e.podcast}:${e.id}`;
+    e._gen = isGeneric(e);
+  });
+  data.sort((a, b) => {
+    if (a._era !== b._era) return ERA_ORDER.indexOf(a._era) - ERA_ORDER.indexOf(b._era);
+    if (a._year === null) return (a.num ?? 0) - (b.num ?? 0);
+    return a._gen - b._gen || a._year - b._year;
+  });
+  data.forEach((e, i) => { e._i = i; });
+  document.querySelectorAll('[data-count]').forEach(el => {
+    el.textContent = data.filter(e => e.podcast === el.dataset.count).length.toLocaleString('en-GB');
+  });
+
+  const main = document.getElementById('main');
+  const noResults = document.getElementById('no-results');
+
+  ERA_ORDER.forEach(era => {
+    const eps = data.filter(e => e._era === era);
+    if (!eps.length) return;
+    const m = ERA_META[era];
+
+    const section = document.createElement('section');
+    section.className = 'era-section' + (collapsed.has(era) ? ' collapsed' : '');
+    section.id = `era-${era}`;
+    section.innerHTML = `
+      <header class="era-head">
+        <h2><button class="era-toggle" type="button" aria-expanded="${!collapsed.has(era)}" aria-controls="body-${era}">
+          <svg class="era-chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4l4 4 4-4"/></svg>
+          <span class="era-name">${m.label}</span>
+          <span class="era-years">${m.years}</span>
+          <span class="era-count"></span>
+        </button></h2>
+      </header>
+      <ol class="era-body" id="body-${era}"></ol>
+    `;
+    main.insertBefore(section, noResults);
+    sections[era] = { el: section, countEl: section.querySelector('.era-count') };
+
+    const body = section.querySelector('.era-body');
+    const frag = document.createDocumentFragment();
+    eps.forEach(ep => {
+      const i = rows.length;
+      const li = document.createElement('li');
+      li.className = 'ep';
+      li.dataset.i = i;
+      frag.appendChild(li);
+      rows.push({ el: li, ep, era });
+    });
+    body.appendChild(frag);
+  });
+
+  fillFilters();
+  applyFilters();
+  updateFoldAll();
+  restorePlayer();
+  obreEnllac();
+  await pintaTot();
+  carregaDetall().catch(() => {});
+}
+
+// Les files es creen buides i s'omplen per trams, començant per les que es veuen
+function pinta(r) {
+  if (r.fet) return;
+  r.fet = true;
+  const ep = r.ep;
+  const tag = ep.num != null ? `ep. ${ep.num}` : ep.youtube && !ep.audio ? 'video' : '';
+  r.el.innerHTML = `<div class="ep-row"><span class="ep-when">${formatWhen(ep.ubicacio || ep.data_historica)}</span><h3 class="ep-title">${esc(ep.titol)}</h3><span class="ep-src">${SOURCES[ep.podcast].short}${tag ? ' · ' + tag : ''}</span>${playable(ep) ? '<button class="ep-play" type="button" aria-label="Play"></button>' : '<span></span>'}</div>`;
+}
+const respira = () => new Promise(r => setTimeout(r));
+async function pintaTot() {
+  for (let i = 0; i < rows.length; i += 200) {
+    await respira();
+    for (const r of rows.slice(i, i + 200)) pinta(r);
+  }
+}
+
+// Descripcions i enllaços (details.json, tres quartes parts del pes): es baixen quan la llista
+// ja es veu, i amb elles es munta el motor de cerca (search.js). Mentrestant el cercador
+// fa servir el títol, la font i els noms.
+let versio = '', detall = null;
+function carregaDetall() {
+  return detall ??= (async () => {
+    const d = await fetch('details.json?v=' + versio).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    for (const e of data) [e.descripcio, e.enllac] = d[e._d];
+    rows.forEach(r => { r.txt = null; if (r.el.classList.contains('open')) openRow(r.el, true, true); });
+    if (currentSearch.trim()) applyFilters();
+    import('./search.js').then(m => m.creaMotor(data, {}, respira))
+      .then(m => { motor = m; if (currentSearch.trim()) applyFilters(); }).catch(() => {});
+  })().catch(e => { detall = null; throw e; });
+}
+const textDe = r => r.txt ??= norm([r.ep.num, r.ep.titol, r.ep.descripcio, r.ep.ubicacio, r.ep.data_historica, r.ep.curs,
+  ...(r.ep.ponents || []), r.ep.lloc?.nom].filter(Boolean).join(' '));
+
+
+// El detall de cada episodi (etiquetes, descripció, enllaç) es pinta en obrir-lo:
+// així la pàgina carrega amb molts menys elements.
+function bodyHtml(ep) {
+  const mins = ep.durada ? `${Math.round(ep.durada / 60)} min` : '';
+  const who = (ep.ponents || []).join(', ');
+  const meta = [ep.curs, who && (ep.format === 'lecture' ? who : 'With ' + who), ep.data_emissio?.slice(0, 4), mins].filter(Boolean).join(' · ');
+  return `${meta ? `<p class="ep-meta">${esc(meta)}</p>` : ''}
+    ${tagsHtml(ep)}
+    ${ep.descripcio ? `<p class="ep-desc">${esc(ep.descripcio)}</p>` : ''}
+    ${!ep.enllac ? '<p class="ep-desc">Loading…</p>' : `<a class="ep-link" href="${esc(ep.enllac)}" target="_blank" rel="noopener">${ep.youtube ? 'Watch at source' : 'Open at source'} →</a>`}`;
+}
+function openRow(li, open = true, refes = false) {
+  const r = rows[+li.dataset.i];
+  pinta(r);
+  let body = li.querySelector('.ep-body');
+  if (open && (!body || refes || !r.ep.enllac)) {
+    if (!body) { body = document.createElement('div'); body.className = 'ep-body'; li.append(body); }
+    body.innerHTML = bodyHtml(r.ep);
+    // Si la descripció no ha arribat, torna-ho a provar; en arribar, la fila es refà sola
+    if (!r.ep.enllac) carregaDetall().catch(() => { const p = body.querySelector('.ep-desc'); if (p) p.textContent = 'Could not load the description. Open the episode again to retry.'; });
+  }
+  li.classList.toggle('open', open);
+}
+
+/* ── Metadades: etiquetes, filtres i mapa ── */
+function tagsHtml(ep) {
+  const t = [];
+  const btn = (k, v, label, cls = '') => `<button type="button" class="tg ${cls}" data-tk="${k}" data-tv="${esc(v)}">${label}</button>`;
+  if (ep.lloc) t.push(btn('lloc', ep.lloc.nom, `<span class="tg-k">Place</span>${esc(ep.lloc.nom)}`, 'tg-lloc'));
+  (ep.tematiques || []).forEach(c => TEM[c] && t.push(btn('tema', c, TEM[c])));
+  (ep.personatges || []).forEach(p => t.push(btn('pers', p.nom, esc(p.nom))));
+  (ep.esdeveniments || []).forEach(p => t.push(btn('esdev', p.nom, esc(p.nom))));
+  (ep.civilitzacions || []).forEach(c => t.push(btn('civ', c, esc(c))));
+  if (ep.convidats?.length) t.push(`<span class="tg"><span class="tg-k">With</span>${esc(ep.convidats.join(', '))}</span>`);
+  return t.length ? `<p class="ep-tags">${t.join('')}</p>` : '';
+}
+
+function matchTag(ep, tag) {
+  switch (tag.k) {
+    case 'lloc':  return ep.lloc?.nom === tag.v;
+    case 'pers':  return (ep.personatges || []).some(p => p.nom === tag.v);
+    case 'esdev': return (ep.esdeveniments || []).some(p => p.nom === tag.v);
+    case 'civ':   return (ep.civilitzacions || []).includes(tag.v);
+    case 'pais':  return (ep.paisos || []).some(c => codiPais(c) === codiPais(tag.v));
+    case 'epoca': return ep._era === tag.v;
+  }
+  return true;
+}
+
+function fillFilters() {
+  const count = (field, isList = true) => {
+    const c = {};
+    data.forEach(e => (isList ? e[field] || [] : [e[field]]).forEach(v => { if (v) c[v] = (c[v] || 0) + 1; }));
+    return c;
+  };
+  const opts = (labels, counts) => Object.keys(labels).filter(k => counts[k])
+    .sort((a, b) => labels[a].localeCompare(labels[b], 'en'))
+    .map(k => ({ v: k, label: labels[k], count: counts[k] }));
+  DD.tema.setOptions(opts(TEM, count('tematiques')));
+  DD.regio.setOptions(opts(REG, count('regions')));
+  DD.tipus.setOptions(opts(TIP, count('format', false)));
+  for (const [k, f] of [['tema', 'tematiques'], ['regio', 'regions']]) document.getElementById('dd-' + k).hidden = !data.some(e => e[f]?.length);
+  document.getElementById('view-map').hidden = !data.some(e => e.lloc);
+  const fonts = count('podcast', false);
+  DD.font.setOptions(Object.entries(SOURCES)
+    .map(([v, s]) => ({ v, label: s.name, count: fonts[v] || 0 }))
+    .sort((a, b) => b.count - a.count));  // de més a menys programes
+}
+
+// Les dades porten codis ISO, però IL i PS es mostren i es filtren junts com a Palestina
+const codiPais = c => (c === 'IL' ? 'PS' : c);
+const nomPais = c => (codiPais(c) === 'PS' ? 'Palestine' : new Intl.DisplayNames('en', { type: 'region' }).of(c));
+
+function setTag(tag) {
+  currentTag = tag;
+  const names = { lloc: 'Place', pers: 'Person', esdev: 'Event', civ: 'People', pais: 'Country', epoca: 'Era' };
+  const valor = t => (t.k === 'epoca' ? ERA_META[t.v].label : t.k === 'pais' ? nomPais(t.v) : t.v);
+  document.getElementById('f-pill').hidden = !tag;
+  document.getElementById('pill-row').hidden = !tag;
+  document.getElementById('f-pill-txt').textContent = tag ? `${names[tag.k]}: ${valor(tag)}` : '';
+  applyFilters();
+  if (tag) window.scrollTo({ top: document.getElementById('main').offsetTop - controlsH(), behavior: 'smooth' });
+}
+
+function passesMeta(ep) {
+  if (currentF.tema && !(ep.tematiques || []).includes(currentF.tema)) return false;
+  if (currentF.regio && !(ep.regions || []).includes(currentF.regio)) return false;
+  if (currentF.tipus && ep.format !== currentF.tipus) return false;
+  if (currentTag && !matchTag(ep, currentTag)) return false;
+  return true;
+}
+
+// Desplegables de filtre: un sol component per a fonts, tema, regió i tipus.
+// Clic a una opció = només aquesta i es tanca; a fonts, la casella en suma més sense tancar.
+const CHEV = '<svg class="chev" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+const DROPS = [];
+function makeDrop(id, { all, aria, plural = null, onChange }) {
+  const el = document.getElementById(id);
+  el.innerHTML = `<button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="dd-label"></span>${CHEV}</button>` +
+    `<div class="dd-panel" hidden><ul role="listbox" aria-label="${aria}"></ul></div>`;
+  const btn = el.firstChild, panel = el.lastChild, ul = panel.firstChild;
+  let opts = [], sel = new Set(), act = 0;
+  const items = () => [{ v: '', label: all }, ...opts];
+  const render = () => {
+    const one = sel.size === 1 && opts.find(o => o.v === [...sel][0]);
+    el.querySelector('.dd-label').textContent = !sel.size ? aria : one ? one.label : `${sel.size} ${plural}`;
+    btn.classList.toggle('on', sel.size > 0);
+    btn.title = !sel.size ? all : btn.querySelector('.dd-label').textContent;
+    ul.innerHTML = items().map((o, i) => {
+      const on = o.v ? sel.has(o.v) : !sel.size;
+      return `<li role="option" data-i="${i}" aria-selected="${on}"${i === act ? ' class="act"' : ''}>` +
+        `<span class="dd-name">${esc(o.label)}</span>` +
+        (o.count != null ? `<span class="dd-count">${o.count.toLocaleString('en-GB')}</span>` : '') +
+        (plural && o.v ? `<input type="checkbox" tabindex="-1" aria-label="Add ${esc(o.label)}"${on ? ' checked' : ''}>` : '') + '</li>';
+    }).join('');
+  };
+  const place = () => {
+    if (!panel.hidden && getComputedStyle(panel).position === 'fixed')
+      panel.style.top = btn.getBoundingClientRect().bottom + 6 + 'px';
+  };
+  const toggle = open => {
+    if (open) DROPS.forEach(d => d !== api && d.close());
+    panel.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    if (open) {
+      act = Math.max(0, items().findIndex(o => o.v ? sel.has(o.v) : !sel.size));
+      render(); place();
+      ul.children[act]?.scrollIntoView({ block: 'nearest' });
+    }
+  };
+  const emit = () => { render(); onChange([...sel]); };
+  const pick = (i, add) => {
+    const v = items()[i].v;
+    if (add && v) { sel.has(v) ? sel.delete(v) : sel.add(v); act = i; emit(); }
+    else { sel = new Set(v ? [v] : []); emit(); toggle(false); btn.focus(); }
+  };
+  const move = i => {
+    act = Math.max(0, Math.min(items().length - 1, i));
+    ul.querySelectorAll('li').forEach((li, j) => li.classList.toggle('act', j === act));
+    ul.children[act]?.scrollIntoView({ block: 'nearest' });
+  };
+  btn.addEventListener('click', () => toggle(panel.hidden));
+  ul.addEventListener('click', e => {
+    const li = e.target.closest('li');
+    if (li) pick(+li.dataset.i, e.target.tagName === 'INPUT');
+  });
+  ul.addEventListener('mousemove', e => { const li = e.target.closest('li'); if (li && +li.dataset.i !== act) move(+li.dataset.i); });
+  el.addEventListener('keydown', e => {
+    if (panel.hidden) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); toggle(true); }
+      return;
+    }
+    if (e.key === 'ArrowDown') { e.preventDefault(); move(act + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); move(act - 1); }
+    else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); move(e.key === 'Home' ? 0 : items().length - 1); }
+    else if (e.key === 'Enter') { e.preventDefault(); pick(act, false); }
+    else if (e.key === ' ' && plural) { e.preventDefault(); pick(act, true); }
+    else if (e.key === 'Escape') { e.preventDefault(); toggle(false); btn.focus(); }
+    else if (e.key === 'Tab') toggle(false);
+    else if (e.key.length === 1 && /\p{L}/u.test(e.key)) {
+      // salta a la següent opció que comença per aquesta lletra
+      const k = norm(e.key), its = items();
+      for (let n = 1; n <= its.length; n++) {
+        const i = (act + n) % its.length;
+        if (norm(its[i].label).startsWith(k)) { move(i); break; }
+      }
+    }
+  });
+  window.addEventListener('scroll', place, { passive: true });
+  window.addEventListener('resize', place);
+  const api = { el, close: () => { if (!panel.hidden) toggle(false); },
+    setOptions: o => { opts = o; render(); }, set: vals => { sel = new Set(vals.filter(Boolean)); render(); } };
+  DROPS.push(api);
+  render();
+  return api;
+}
+// composedPath: el clic a una casella redibuixa la llista i l'element ja no hi és
+document.addEventListener('click', e => { const path = e.composedPath(); DROPS.forEach(d => { if (!path.includes(d.el)) d.close(); }); });
+
+const DD = {
+  font: makeDrop('dd-font', { all: 'All sources', aria: 'Sources', plural: 'sources',
+    onChange: v => { currentPodcasts.clear(); v.forEach(p => currentPodcasts.add(p)); applyFilters(); } }),
+};
+[['tema', 'All topics', 'Topic'], ['regio', 'All regions', 'Region'], ['tipus', 'All formats', 'Format']]
+  .forEach(([k, all, aria]) => { DD[k] = makeDrop('dd-' + k, { all, aria, onChange: v => { currentF[k] = v[0] || ''; applyFilters(); } }); });
+
+document.getElementById('f-pill-x').addEventListener('click', () => setTag(null));
+document.getElementById('main').addEventListener('click', e => {
+  const tg = e.target.closest('button.tg');
+  if (!tg) return;
+  e.stopPropagation();
+  if (tg.dataset.tk === 'tema') {
+    currentF.tema = tg.dataset.tv; DD.tema.set([tg.dataset.tv]); applyFilters();
+  } else setTag({ k: tg.dataset.tk, v: tg.dataset.tv });
+}, true);
+
+// Mapa (Leaflet, es carrega només en obrir-lo)
+let map = null, mapLayer = null;
+const LEAFLET = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/';
+const CLUSTER = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/';
+const loadCss = href => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; document.head.appendChild(l); };
+async function openMap() {
+  const el = document.getElementById('map');
+  el.hidden = false;
+  if (!map) {
+    loadCss(LEAFLET + 'leaflet.min.css');
+    loadCss(CLUSTER + 'MarkerCluster.min.css');
+    loadCss(CLUSTER + 'MarkerCluster.Default.min.css');
+    await loadScript(LEAFLET + 'leaflet.min.js');
+    await loadScript(CLUSTER + 'leaflet.markercluster.min.js');
+    map = L.map(el, { worldCopyJump: true }).setView([41.4, 2.2], 3);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(map);
+    el.addEventListener('click', e => {
+      const b = e.target.closest('[data-play]');
+      if (b) { playRow(+b.dataset.play); return; }
+      const m = e.target.closest('[data-lloc]');
+      if (m) setTag({ k: 'lloc', v: m.dataset.lloc });
+    });
+  }
+  drawMap();
+  setTimeout(() => map.invalidateSize(), 50);
+}
+function drawMap() {
+  if (!map || document.getElementById('map').hidden) return;
+  if (mapLayer) map.removeLayer(mapLayer);
+  mapLayer = L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 45 });
+  const groups = {};
+  rows.forEach((r, i) => {
+    const l = r.ep.lloc;
+    if (!r.visible || !l || l.lat == null) return;
+    (groups[l.nom] ??= { l, items: [] }).items.push(i);
+  });
+  Object.values(groups).forEach(({ l, items }) => {
+    const list = items.slice(0, 8).map(i => `<li><button type="button" data-play="${i}">${esc(rows[i].ep.titol)}</button></li>`).join('');
+    const more = `<button type="button" class="more" data-lloc="${esc(l.nom)}">${items.length > 8 ? `See all (${items.length})` : 'Filter the list by this place'}</button>`;
+    const m = L.marker([l.lat, l.lon], { title: `${l.nom} (${items.length})` });
+    m.bindPopup(`<div class="map-pop"><h4>${esc(l.nom)} · ${items.length} ep.</h4><ol>${list}</ol>${more}</div>`);
+    mapLayer.addLayer(m);
+  });
+  map.addLayer(mapLayer);
+}
+const mapBtn = document.getElementById('view-map');
+function setMapBtn(on) {
+  mapBtn.setAttribute('aria-pressed', String(on));
+  mapBtn.classList.toggle('active', on);
+}
+mapBtn.addEventListener('click', () => {
+  const on = mapBtn.getAttribute('aria-pressed') !== 'true';
+  setMapBtn(on);
+  const mapEl = document.getElementById('map');
+  if (on) {
+    openMap();
+    mapEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else {
+    const r = mapEl.getBoundingClientRect();
+    const y = window.scrollY;
+    const mapVisible = r.bottom > controlsH() && r.top < window.innerHeight;
+    mapEl.hidden = true;
+    window.scrollTo(0, y - Math.min(r.height, Math.max(0, -r.top)));
+    if (!mapVisible) showToast('Map closed');
+  }
+});
+
+let toastTimer = null;
+function showToast(msg) {
+  let t = document.getElementById('toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'toast';
+    t.className = 'toast';
+    t.setAttribute('role', 'status');
+    const label = document.createElement('span');
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.setAttribute('aria-label', "Dismiss");
+    close.textContent = '✕';
+    close.addEventListener('click', hideToast);
+    t.append(label, close);
+    document.body.appendChild(t);
+  }
+  t.querySelector('span').textContent = msg;
+  requestAnimationFrame(() => t.classList.add('show'));
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, 9000);
+}
+function hideToast() {
+  clearTimeout(toastTimer);
+  document.getElementById('toast')?.classList.remove('show');
+}
+
+function applyFilters() {
+  const q = norm(currentSearch.trim());
+  const trobats = q && motor ? motor.filtra(currentSearch) : null;
+  const conte = r => (trobats ? trobats.has(r.ep._i) : textDe(r).includes(q));
+  const counts = {};
+  let visible = 0;
+  rows.forEach(r => {
+    const show = (!currentPodcasts.size || currentPodcasts.has(r.ep.podcast)) && (!q || conte(r)) && passesMeta(r.ep);
+    if (show && visible < 40) pinta(r);
+    if (r.visible !== show) { r.el.hidden = !show; r.visible = show; }
+    if (show) { counts[r.era] = (counts[r.era] || 0) + 1; visible++; }
+  });
+  for (const era in sections) {
+    const c = counts[era] || 0;
+    sections[era].el.hidden = c === 0;
+    sections[era].countEl.textContent = `${c} ep.`;
+    // Amb una cerca activa o venint d'un enllaç a un filtre, s'obren les èpoques amb resultats (sense tocar l'estat desat)
+    const shut = collapsed.has(era) && !((q || perEnllac) && c > 0);
+    sections[era].el.classList.toggle('collapsed', shut);
+    sections[era].el.querySelector('.era-toggle').setAttribute('aria-expanded', String(!shut));
+  }
+  const hasFilter = q || currentPodcasts.size || currentTag || Object.values(currentF).some(Boolean);
+  document.getElementById('search-count').textContent = hasFilter ? `${visible} results` : '';
+  document.getElementById('f-clear').hidden = !hasFilter;
+  document.getElementById('no-results').hidden = visible !== 0;
+  drawMap();
+}
+
+/* ── Plegar / desplegar ── */
+function setCollapsed(era, value) {
+  const s = sections[era];
+  if (!s) return;
+  s.el.classList.toggle('collapsed', value);
+  s.el.querySelector('.era-toggle').setAttribute('aria-expanded', String(!value));
+  value ? collapsed.add(era) : collapsed.delete(era);
+}
+function saveCollapsed() { store.set('collapsed', [...collapsed]); updateFoldAll(); }
+function updateFoldAll() {
+  const all = Object.keys(sections).every(e => collapsed.has(e));
+  document.getElementById('fold-all').textContent = all ? 'Expand all' : 'Collapse all';
+}
+
+document.getElementById('fold-all').addEventListener('click', () => {
+  const all = Object.keys(sections).every(e => collapsed.has(e));
+  Object.keys(sections).forEach(e => setCollapsed(e, !all));
+  saveCollapsed();
+  // «Collapse all» també tanca el mapa (desplegar no l'obre)
+  if (!all) { setMapBtn(false); document.getElementById('map').hidden = true; }
+});
+
+document.getElementById('main').addEventListener('click', e => {
+  const toggle = e.target.closest('.era-toggle');
+  if (toggle) {
+    const era = toggle.closest('.era-section').id.slice(4);
+    const wasOpen = !sections[era].el.classList.contains('collapsed');
+    setCollapsed(era, wasOpen);
+    saveCollapsed();
+    if (wasOpen) scrollToEra(era, 'auto');
+    return;
+  }
+  const li = e.target.closest('.ep');
+  if (!li) return;
+  if (e.target.closest('.ep-play')) { playRow(+li.dataset.i); return; }
+  if (e.target.closest('.ep-row')) openRow(li, !li.classList.contains('open'));
+});
+
+// Les files fora de pantalla no es renderitzen (content-visibility), així que la
+// seva alçada real només es coneix en arribar-hi: anem corregint fins que el destí és estable.
+function settleScroll(targetY) {
+  let last = null, tries = 0;
+  const step = () => {
+    const y = Math.max(0, Math.round(targetY()));
+    if (y === last || tries++ > 10) return;
+    last = y;
+    window.scrollTo({ top: y, behavior: 'instant' });
+    requestAnimationFrame(() => requestAnimationFrame(step));
+  };
+  step();
+}
+const controlsH = () => document.getElementById('controls').offsetHeight;
+function scrollToRow(el) {
+  const i = +el.dataset.i;
+  rows.slice(Math.max(0, i - 40), i + 40).forEach(pinta);
+  settleScroll(() => el.getBoundingClientRect().top + window.scrollY - (window.innerHeight + controlsH()) / 2 + el.offsetHeight / 2);
+}
+
+function scrollToEra(era, behavior = 'smooth') {
+  const s = sections[era];
+  if (!s) return;
+  const h = controlsH();
+  if (behavior === 'auto' && s.el.getBoundingClientRect().top > h) return;
+  settleScroll(() => s.el.getBoundingClientRect().top + window.scrollY - controlsH());
+}
+
+let searchRaf = 0;
+document.getElementById('search').addEventListener('input', e => {
+  currentSearch = e.target.value;
+  cancelAnimationFrame(searchRaf);
+  searchRaf = requestAnimationFrame(applyFilters);
+});
+
+// Esborra tots els filtres: fonts, cerca, Catalunya, desplegables i etiqueta
+document.getElementById('f-clear').addEventListener('click', esborraFiltres);
+function esborraFiltres() {
+  perEnllac = false;
+  currentPodcasts.clear();
+  Object.values(DD).forEach(d => d.set([]));
+  currentSearch = ''; document.getElementById('search').value = '';
+  for (const k of Object.keys(currentF)) currentF[k] = '';
+  setTag(null);
+  // Sense això, en recarregar la pàgina tornaria el filtre de l'enllaç
+  if (filtreEnllac()) history.replaceState(null, '', location.pathname + location.search);
+}
+
+// Enllaços directes a un capítol (#cap=en-guardia:86613) o a un filtre (els fa servir la ràdio): #lloc=Roma, #pers=, #esdev=, #civ=, #pais=IT,
+// #cat=1, #epoca=medieval, #tema=gue, #regio=EUS, #font=en-guardia
+function filtreEnllac() {
+  const [k, v] = [...new URLSearchParams(location.hash.slice(1))][0] || [];
+  const valid = { tema: TEM, regio: REG, font: SOURCES, epoca: ERA_META }[k];
+  if (!v || (valid ? !Object.hasOwn(valid, v) : !['lloc', 'pers', 'esdev', 'civ', 'pais'].includes(k)) || (k === 'pais' && !/^[A-Z]{2}$/.test(v))) return null;
+  return { k, v };
+}
+function obreEnllac() {
+  const cap = new URLSearchParams(location.hash.slice(1)).get('cap');
+  const r = cap && rows.find(x => x.ep._key === cap);
+  if (r) {
+    history.scrollRestoration = 'manual';
+    if (!r.visible) esborraFiltres();
+    setCollapsed(r.era, false);
+    openRow(r.el);
+    scrollToRow(r.el);
+    return;
+  }
+  const f = filtreEnllac();
+  if (!f) return;
+  history.scrollRestoration = 'manual';
+  const hash = location.hash;
+  esborraFiltres();
+  history.replaceState(null, '', hash);
+  perEnllac = true;
+  if (f.k === 'tema' || f.k === 'regio') { currentF[f.k] = f.v; DD[f.k].set([f.v]); applyFilters(); }
+  else if (f.k === 'font') { currentPodcasts.add(f.v); DD.font.set([f.v]); applyFilters(); }
+  else setTag(f);
+}
+window.addEventListener('hashchange', obreEnllac);
+
+// Alçada de la barra de filtres i del reproductor, sempre al dia (canvien amb l'amplada i els filtres)
+const trackHeight = (id, prop) => new ResizeObserver(() =>
+  document.documentElement.style.setProperty(prop, document.getElementById(id).offsetHeight + 'px')).observe(document.getElementById(id));
+trackHeight('controls', '--controls-h');
+trackHeight('player', '--player-h');
+
+/* ══════════ Reproductor ══════════ */
+const audio = document.getElementById('audio');
+const player = document.getElementById('player');
+const $ = id => document.getElementById(id);
+const RATES = [1, 1.25, 1.5, 1.75, 2];
+let rate = RATES.includes(store.get('rate')) ? store.get('rate') : 1;
+// load() i canviar src tornen l'àudio a defaultPlaybackRate: es fixen tots dos i es reaplica en reproduir
+const applyRate = () => {
+  if (media === audio) audio.defaultPlaybackRate = rate;
+  media.playbackRate = rate;
+};
+let cur = null;          // índex de fila en reproducció
+let lastSave = 0;
+
+// Font activa: l'<audio> o un vídeo incrustat (Vimeo/YouTube) amb la mateixa interfície.
+// Els esdeveniments de la font activa arriben tots per `bus`.
+const bus = new EventTarget();
+let media = audio;
+['play', 'pause', 'loadedmetadata', 'timeupdate', 'ended', 'error'].forEach(t =>
+  audio.addEventListener(t, () => { if (media === audio) bus.dispatchEvent(new Event(t)); }));
+audio.addEventListener('play', () => { if (audio.playbackRate !== rate) audio.playbackRate = rate; });
+
+const loadScript = src => new Promise((ok, ko) => {
+  const s = document.createElement('script');
+  s.src = src; s.onload = ok; s.onerror = ko;
+  document.head.append(s);
+});
+let vimeoApi, ytApi;
+const getVimeo = () => vimeoApi ??= loadScript('https://player.vimeo.com/api/player.js');
+const getYT = () => ytApi ??= new Promise((ok, ko) => {
+  window.onYouTubeIframeAPIReady = ok;
+  loadScript('https://www.youtube.com/iframe_api').catch(ko);
+});
+
+class EmbedMedia {
+  paused = true; duration = NaN; _t = 0; _rate = 1;
+  fire(t) { if (media === this) bus.dispatchEvent(new Event(t)); }
+  get currentTime() { return this._t; }
+  set currentTime(s) { this._t = s; this.seek(s); }
+  get playbackRate() { return this._rate; }
+  set playbackRate(r) { this._rate = r; this.rate(r); }
+}
+
+class VimeoMedia extends EmbedMedia {
+  constructor(id, box) {
+    super();
+    this.p = new Vimeo.Player(box, { id, playsinline: true, dnt: true, title: false, byline: false, portrait: false });
+    this.p.on('loaded', async () => { this.duration = await this.p.getDuration(); this.fire('loadedmetadata'); });
+    this.p.on('play', () => { this.paused = false; this.fire('play'); });
+    this.p.on('pause', () => { this.paused = true; this.fire('pause'); });
+    this.p.on('timeupdate', e => { this._t = e.seconds; this.duration = e.duration; this.fire('timeupdate'); });
+    this.p.on('ended', () => { this.paused = true; this.fire('ended'); });
+    this.p.on('error', () => this.fire('error'));
+  }
+  play() { return this.p.play(); }
+  pause() { this.p.pause().catch(() => {}); }
+  seek(s) { this.p.setCurrentTime(s).catch(() => {}); }
+  rate(r) { this.p.setPlaybackRate(r).catch(() => {}); }
+  destroy() { this.p.destroy().catch(() => {}); }
+}
+
+class YouTubeMedia extends EmbedMedia {
+  constructor(id, box) {
+    super();
+    const el = document.createElement('div');
+    box.append(el);
+    this.p = new YT.Player(el, {
+      videoId: id, playerVars: { playsinline: 1, rel: 0 },
+      events: {
+        onReady: () => {
+          this.ready = true;
+          this.duration = this.p.getDuration();
+          if (this._t) this.p.seekTo(this._t, true);
+          this.p.setPlaybackRate(this._rate);
+          if (this.wantPlay) this.p.playVideo();
+          this.fire('loadedmetadata');
+        },
+        onStateChange: e => {
+          const S = YT.PlayerState;
+          if (e.data === S.PLAYING) { this.paused = false; this.duration = this.p.getDuration(); this.fire('loadedmetadata'); this.fire('play'); }
+          else if (e.data === S.PAUSED) { this.paused = true; this.fire('pause'); }
+          else if (e.data === S.ENDED) { this.paused = true; this.fire('ended'); }
+        },
+        onError: () => this.fire('error'),
+      },
+    });
+    this.timer = setInterval(() => {
+      if (!this.ready || this.paused) return;
+      this._t = this.p.getCurrentTime();
+      this.fire('timeupdate');
+    }, 500);
+  }
+  play() { this.wantPlay = true; if (this.ready) this.p.playVideo(); return Promise.resolve(); }
+  pause() { this.wantPlay = false; if (this.ready) this.p.pauseVideo(); }
+  seek(s) { if (this.ready) this.p.seekTo(s, true); }
+  rate(r) { if (this.ready) this.p.setPlaybackRate(r); }
+  destroy() { clearInterval(this.timer); this.p.destroy(); }
+}
+
+// Àudio sempre preferit; el vídeo incrustat només si no n'hi ha
+const embedOf = ep => !ep.audio && (ep.vimeo || ep.youtube) ? ep : null;
+
+async function useEmbed(ep) {
+  const box = $('p-video');
+  box.replaceChildren();
+  box.hidden = false;
+  box.classList.toggle('min', !!store.get('videoMin'));
+  syncVid();
+  if (ep.vimeo) { await getVimeo(); media = new VimeoMedia(ep.vimeo, box); }
+  else { await getYT(); media = new YouTubeMedia(ep.youtube, box); }
+}
+
+function dropMedia() {
+  if (media !== audio) {
+    const old = media;
+    media = audio;
+    old.destroy();
+    $('p-video').replaceChildren();
+    $('p-video').hidden = true;
+    syncVid();
+  } else if (audio.getAttribute('src')) {
+    audio.pause();
+    audio.removeAttribute('src'); audio.load();
+  }
+}
+
+const fmt = s => {
+  if (!isFinite(s)) return '0:00';
+  s = Math.floor(s);
+  const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, sec = String(s % 60).padStart(2, '0');
+  return h ? `${h}:${String(m).padStart(2, '0')}:${sec}` : `${m}:${sec}`;
+};
+
+const audioUrl = ep => ep.audio;
+
+async function playRow(i, { autoplay = true, at = null } = {}) {
+  if (i === cur) { media.paused ? media.play() : media.pause(); return; }
+  const r = rows[i];
+  if (!r) return;
+  savePos();
+  const embed = embedOf(r.ep);
+  if (embed || media !== audio) dropMedia();
+  if (cur !== null) markRow(cur, false);
+  cur = i;
+  const ep = r.ep;
+  $('p-title').textContent = ep.titol;
+  $('p-sub').textContent = [formatWhen(ep.ubicacio || ep.data_historica), SOURCES[ep.podcast].short, ep.num != null ? `ep. ${ep.num}` : ''].filter(Boolean).join(' · ');
+  $('p-cur').textContent = '0:00'; $('p-dur').textContent = '0:00'; $('p-seek').value = 0; paintSeek();
+  $('p-art').style.backgroundImage = `url(${SOURCES[ep.podcast].art})`;
+  player.hidden = false;
+  markRow(i, true);
+  store.set('last', ep._key);
+  try {
+    if (embed) await useEmbed(ep);
+    else audio.src = await audioUrl(ep);
+  } catch {
+    $('p-sub').textContent = embed ? 'Could not load the video.' : 'Could not load the audio.';
+    return;
+  }
+  if (cur !== i) return;
+  const pos = at ?? store.get('pos:' + ep._key);
+  if (pos) bus.addEventListener('loadedmetadata', () => { media.currentTime = pos; }, { once: true });
+  applyRate();
+  if (autoplay) media.play().catch(() => {});
+  else if (!embed) audio.load();
+  setMediaSession(ep);
+}
+
+function markRow(i, on) {
+  const el = rows[i]?.el;
+  if (!el) return;
+  pinta(rows[i]);
+  el.classList.toggle('playing', on);
+  const btn = el.querySelector('.ep-play');
+  if (btn) {
+    const playingNow = on && !media.paused;
+    btn.classList.toggle('on', playingNow);
+    btn.setAttribute('aria-label', playingNow ? 'Pause' : 'Play');
+  }
+}
+
+function syncState() {
+  const playing = !media.paused;
+  $('p-toggle').innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+  $('p-toggle').setAttribute('aria-label', playing ? 'Pause' : 'Play');
+  if (cur !== null) markRow(cur, true);
+  dispatchEvent(new CustomEvent('visita', { detail: { escolta: playing && cur !== null ? rows[cur].ep.titol : null } }));
+}
+
+function savePos() {
+  if (cur === null || !media.currentTime) return;
+  const key = 'pos:' + rows[cur].ep._key;
+  const near = media.duration && media.duration - media.currentTime < 30;
+  store.set(key, near ? 0 : Math.floor(media.currentTime));
+}
+
+bus.addEventListener('play', syncState);
+bus.addEventListener('pause', () => { syncState(); savePos(); });
+bus.addEventListener('loadedmetadata', () => {
+  $('p-seek').max = Math.floor(media.duration) || 0;
+  paintSeek();
+});
+// Pinta la part feta de la barra i el temps restant
+function paintSeek() {
+  const el = $('p-seek'), max = +el.max, v = +el.value;
+  el.style.setProperty('--p', max ? (v / max * 100) + '%' : '0%');
+  $('p-dur').textContent = max ? '−' + fmt(Math.max(0, max - v)) : '0:00';
+}
+bus.addEventListener('timeupdate', () => {
+  if (!seeking) $('p-seek').value = Math.floor(media.currentTime);
+  $('p-cur').textContent = fmt(media.currentTime);
+  if (!seeking) paintSeek();
+  const now = Date.now();
+  if (now - lastSave > 5000) { lastSave = now; savePos(); }
+});
+// Botó per minimitzar el vídeo incrustat (només visible quan n'hi ha un)
+function syncVid() {
+  const box = $('p-video'), btn = $('p-vid');
+  btn.hidden = box.hidden;
+  const min = box.classList.contains('min');
+  btn.setAttribute('aria-label', min ? 'Show video' : 'Hide video');
+  btn.title = btn.getAttribute('aria-label');
+  btn.style.opacity = min ? 0.5 : '';
+}
+$('p-vid').addEventListener('click', () => {
+  const min = $('p-video').classList.toggle('min');
+  store.set('videoMin', min);
+  syncVid();
+});
+
+// Anterior / següent entre els episodis visibles que es poden reproduir, en ordre cronològic o aleatori
+let shuffle = !!store.get('shuffle');
+const played = [];        // índexs reproduïts en mode aleatori, per poder tornar enrere
+function step(dir) {
+  if (cur === null) return;
+  const ok = j => rows[j].visible && playable(rows[j].ep);
+  if (shuffle && dir > 0) {
+    const pool = rows.map((_, j) => j).filter(j => j !== cur && ok(j));
+    if (!pool.length) return;
+    played.push(cur);
+    playRow(pool[Math.floor(Math.random() * pool.length)], { at: 0 });
+    return;
+  }
+  if (shuffle && played.length) { playRow(played.pop(), { at: 0 }); return; }
+  for (let j = cur + dir; j >= 0 && j < rows.length; j += dir) {
+    if (ok(j)) { playRow(j, { at: 0 }); return; }
+  }
+}
+function syncShuffle() {
+  $('p-shuffle').setAttribute('aria-pressed', shuffle);
+  $('p-shuffle').title = shuffle ? 'Shuffle: on' : 'Shuffle';
+}
+syncShuffle();
+$('p-shuffle').addEventListener('click', () => { shuffle = !shuffle; store.set('shuffle', shuffle); played.length = 0; syncShuffle(); });
+$('p-next').addEventListener('click', () => step(1));
+// Anterior: si ja fa més de 5 s que sona, torna al principi
+$('p-prev').addEventListener('click', () => { media.currentTime > 5 ? media.currentTime = 0 : step(-1); });
+
+bus.addEventListener('ended', () => { savePos(); step(1); });
+
+// Random episode d'entre tots els de la web, sense tenir en compte filtres ni cerca
+$('random-ep').addEventListener('click', () => {
+  const pool = rows.map((_, j) => j).filter(j => j !== cur && playable(rows[j].ep));
+  if (pool.length) playRow(pool[Math.floor(Math.random() * pool.length)], { at: 0 });
+});
+bus.addEventListener('error', () => {
+  if (media !== audio) $('p-sub').textContent = 'Could not play the video.';
+  else if (audio.getAttribute('src')) $('p-sub').textContent = 'Could not play the audio.';
+});
+
+let seeking = false;
+$('p-seek').addEventListener('input', () => { seeking = true; $('p-cur').textContent = fmt(+$('p-seek').value); paintSeek(); });
+$('p-seek').addEventListener('change', () => { media.currentTime = +$('p-seek').value; seeking = false; });
+
+$('p-toggle').addEventListener('click', () => { media.paused ? media.play() : media.pause(); });
+const skip = d => { media.currentTime = Math.max(0, Math.min(media.duration || Infinity, media.currentTime + d)); };
+$('p-back').addEventListener('click', () => skip(-15));
+$('p-fwd').addEventListener('click', () => skip(30));
+$('p-rate').addEventListener('click', () => {
+  rate = RATES[(RATES.indexOf(rate) + 1) % RATES.length];
+  applyRate();
+  store.set('rate', rate);
+  $('p-rate').textContent = rate + '×';
+});
+$('p-close').addEventListener('click', () => {
+  media.pause();
+  savePos();
+  if (cur !== null) markRow(cur, false);
+  cur = null;
+  dropMedia();
+  player.hidden = true;
+  store.set('last', null);
+});
+$('p-title').addEventListener('click', () => {
+  if (cur === null) return;
+  const r = rows[cur];
+  if (collapsed.has(r.era)) { setCollapsed(r.era, false); saveCollapsed(); }
+  openRow(r.el);
+  scrollToRow(r.el);
+});
+
+document.addEventListener('keydown', e => {
+  if (e.code !== 'Space' || cur === null || e.target.closest('input, button, a')) return;
+  e.preventDefault();
+  media.paused ? media.play() : media.pause();
+});
+
+function setMediaSession(ep) {
+  if (!('mediaSession' in navigator)) return;
+  const src = SOURCES[ep.podcast];
+  navigator.mediaSession.metadata = new MediaMetadata({ title: ep.titol, artist: src.short, album: 'History in Podcasts',
+    artwork: [{ src: new URL(src.art, location.href).href, sizes: '160x160', type: 'image/jpeg' }] });
+  const ms = navigator.mediaSession;
+  ms.setActionHandler('play', () => media.play());
+  ms.setActionHandler('pause', () => media.pause());
+  ms.setActionHandler('seekbackward', () => skip(-15));
+  ms.setActionHandler('seekforward', () => skip(30));
+  ms.setActionHandler('previoustrack', () => step(-1));
+  ms.setActionHandler('nexttrack', () => step(1));
+}
+
+function restorePlayer() {
+  $('p-rate').textContent = rate + '×';
+  const key = store.get('last');
+  if (!key) return;
+  const i = rows.findIndex(r => r.ep._key === key);
+  if (i >= 0) playRow(i, { autoplay: false });
+}
+
+window.addEventListener('pagehide', savePos);
+
+/* ══════════ Títol: les lletres a través de les èpoques ══════════ */
+(function titleEras() {
+  const h1 = $('page-title');
+  const text = h1.textContent;
+  const STEPS = 5, STEP_MS = 120;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  h1.textContent = '';
+  const letters = [...text].map(ch => {
+    if (ch === ' ') { h1.append(' '); return null; }
+    const s = document.createElement('span');
+    s.className = 't-l';
+    s.textContent = ch;
+    s.setAttribute('aria-hidden', 'true');
+    h1.append(s);
+    return s;
+  }).filter(Boolean);
+  if (reduced) return;
+  // Amplada fixa per lletra perquè el títol no balli en canviar de font
+  const lock = () => { if (!letters.some(s => s._busy)) letters.forEach(s => { s.style.width = ''; s.style.width = s.getBoundingClientRect().width + 'px'; }); };
+  lock();
+  document.fonts.load('400 4rem "DM Serif Display"', text).then(lock, () => {});
+  addEventListener('resize', lock);
+
+  // Força la descàrrega de les fonts del títol en temps mort, perquè el primer hover ja les tingui
+  const load = () => ['16px "Rubik Dirt"', '700 16px Cinzel', '16px UnifrakturMaguntia', 'italic 16px "IM Fell English"', '16px "Special Elite"']
+    .forEach(f => document.fonts.load(f, text).catch(() => {}));
+  idle(load);
+
+  const run = (s, delay = 0) => {
+    if (s._busy) return;
+    s._busy = true;
+    for (let k = 0; k <= STEPS; k++) {
+      setTimeout(() => {
+        if (k < STEPS) { s.dataset.era = k; s.classList.add('on'); }
+        else { delete s.dataset.era; s.classList.remove('on'); s._busy = false; }
+      }, delay + k * STEP_MS);
+    }
+  };
+  letters.forEach(s => s.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') run(s); }));
+  // En pantalles tàctils, tocar el títol fa passar l'onada per totes les lletres
+  h1.addEventListener('click', () => letters.forEach((s, i) => run(s, i * 45)));
+})();
+
+init();
+
+/* ── Tira de la ràdio ── */
+(() => {
+  const tira = document.getElementById('tira');
+  // Quanta gent escolta: es demana cada mig minut
+  const OIENTS = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? `http://${location.hostname}:8791/n` : 'https://radio-listeners.albert-lloreta.workers.dev/n';
+  async function compta() {
+    if (document.hidden) return;
+    try {
+      const { n } = await (await fetch(OIENTS)).json();
+      document.getElementById('tira-oients').textContent = n < 1 ? 'Nobody listening right now' : n === 1 ? 'One person listening' : `${n.toLocaleString('en-GB')} people listening`;
+    } catch {}
+  }
+  compta(); setInterval(compta, 30000);
+  document.addEventListener('visibilitychange', compta);
+
+  const [soroll, desp, vermell, blau] = ['g-soroll', 'g-desp', 'g-vermell', 'g-blau'].map(id => document.getElementById(id));
+  const posa = (llavor, freq, força, color) => { soroll.setAttribute('seed', llavor); soroll.setAttribute('baseFrequency', `0.002 ${freq}`); desp.setAttribute('scale', força); vermell.setAttribute('dx', -color); blau.setAttribute('dx', color); };
+  let rellotge = 0;
+  tira.addEventListener('pointerenter', () => {
+    clearInterval(rellotge);
+    let n = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 9;
+    rellotge = setInterval(() => {
+      if (n-- <= 0) { clearInterval(rellotge); return posa(7, .28, 7, 1.2); }
+      posa(Math.floor(Math.random() * 99), .06 + Math.random() * .4, 8 + Math.random() * 26, 1 + Math.random() * 4);
+    }, 55);
+  });
+})();
+</script>
+</body>
+</html>

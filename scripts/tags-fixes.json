@@ -1,0 +1,281 @@
+{
+"the-ancients:669696f963ddffa24301eb09": {
+"lloc": {
+"nom": "Teotihuacan",
+"lat": 19.692,
+"lon": -98.844
+},
+"regions": [
+"AL"
+]
+},
+"in-our-time:m0026vs5": {
+"lloc": {
+"nom": "Valmy",
+"lat": 49.08,
+"lon": 4.767
+}
+},
+"in-our-time:m00325cd": {
+"lloc": null,
+"regions": [
+"AN",
+"NA"
+]
+},
+"the-ancients:e3d5010b-4341-4372-b7a5-08481306c32e": {
+"lloc": null
+},
+"the-ancients:651c1a7c36f45d0011cacaf2": {
+"regions": [
+"EUO",
+"EUS"
+]
+},
+"in-our-time:b08vwn6h": {
+"lloc": {
+"nom": "Athens",
+"lat": 37.984,
+"lon": 23.728
+}
+},
+"the-ancients:68627986db315037b752ce3c": {
+"lloc": {
+"nom": "Athens",
+"lat": 37.984,
+"lon": 23.728
+}
+},
+"gone-medieval:652008a77bacb400112c036f": {
+"lloc": null
+},
+"gone-medieval:64b13c1471b62900115c0d1a": {
+"lloc": {
+"nom": "London",
+"lat": 51.507,
+"lon": -0.128
+}
+},
+"in-our-time:b04lsqgs": {
+"lloc": {
+"nom": "Haiti",
+"lat": 18.971,
+"lon": -72.285
+}
+},
+"youre-dead-to-me:urn-bbc-podcast-p08nf7t2": {
+"lloc": {
+"nom": "Haiti",
+"lat": 18.971,
+"lon": -72.285
+}
+},
+"empire:52962b58-32d0-11ee-83cf-abf6beab3576": {
+"lloc": {
+"nom": "Haiti",
+"lat": 18.971,
+"lon": -72.285
+}
+},
+"youre-dead-to-me:urn-bbc-podcast-m00300cj": {
+"lloc": null
+},
+"ottoman-history:3063735579568706-post-734506483977719422": {
+"lloc": {
+"nom": "Jerusalem",
+"lat": 31.778,
+"lon": 35.235
+}
+},
+"gresham-college:a136b9f5-64b7-44be-88c7-0950734c0eb6": {
+"lloc": {
+"nom": "Madrid",
+"lat": 40.417,
+"lon": -3.704
+},
+"regions": [
+"EUO",
+"EUS"
+]
+},
+"100-objects:98": {
+"lloc": null,
+"regions": [
+"AS"
+]
+},
+"rest-is-history:fd5491b8-b8d0-43e1-8f2f-cefca3de1568": {
+"lloc": null
+},
+"empire:3c6ae47c-8621-11ef-b1e1-37dcfaeeefe1": {
+"lloc": {
+"nom": "Pisa",
+"lat": 43.716,
+"lon": 10.397
+}
+},
+"history-of-persia:584b9d7d-1530-4aff-bd48-38b12a617bd5": {
+"lloc": null
+},
+"empire:f0224144-632b-11f0-a2c5-336dc1f857c8": {
+"lloc": {
+"nom": "Panama",
+"lat": 9.08,
+"lon": -79.68
+},
+"regions": [
+"EUO",
+"AL"
+]
+},
+"history-of-byzantium:663e001a9823420012f58523": {
+"lloc": {
+"nom": "Arta",
+"lat": 39.16,
+"lon": 20.985
+}
+},
+"rest-is-history:026df634-a434-11ef-a4c9-4fbbf4a9b670": {
+"lloc": {
+"nom": "Aboukir Bay",
+"lat": 31.33,
+"lon": 30.07
+},
+"regions": [
+"NA",
+"EUO"
+]
+},
+"history-of-byzantium:10b85fb1-ecc6-427b-b4c0-965473762491": {
+"lloc": null
+},
+"rest-is-history:6453e7d37f1afb0011fb311e": {
+"lloc": {
+"nom": "Westminster",
+"lat": 51.499,
+"lon": -0.127
+}
+},
+"empire:c2fe4ed8-55dd-11f1-ac33-7f47935be06c": {
+"lloc": null
+},
+"the-ancients:649bdd36bd828b00112b8518": {
+"lloc": null
+},
+"rest-is-history:71eb2894-01c4-11f1-8087-03c414bedfb3": {
+"lloc": null
+},
+"rest-is-history:971f2d56-02b2-11f1-9bf7-bfa59557947f": {
+"regions": [
+"EUS",
+"NA"
+]
+},
+"china-history:f37d0cfc-036d-11f0-bbc2-f76c461445f0": {
+"lloc": {
+"nom": "Los Angeles",
+"lat": 34.052,
+"lon": -118.244
+}
+},
+"the-ancients:63ff2ce04630cd0011b7ec49": {
+"regions": [
+"AS"
+]
+},
+"the-forum:urn-bbc-podcast-w3csvsft": {
+"regions": [
+"EUS",
+"EUE"
+]
+},
+"youre-dead-to-me:urn-bbc-podcast-m0028kvk": {
+"regions": [
+"AN",
+"EUO"
+]
+},
+"in-our-time:m002rrvz": {
+"regions": [
+"AL",
+"EUS"
+]
+},
+"youre-dead-to-me:urn-bbc-podcast-p0f92pfx": {
+"regions": [
+"AL",
+"EUS"
+]
+},
+"the-ancients:0fa10959-4170-4109-b206-c64cb9ce3a59": {
+"regions": [
+"EUO",
+"EUS"
+]
+},
+"gresham-college:Buzzsprout-10346015": {
+"regions": [
+"AN"
+]
+},
+"in-our-time:m0018nsd": {
+"regions": [
+"EUO"
+]
+},
+"revolutions:20d3ae3fa9379e5992a50ba1275b52d1": {
+"regions": [
+"EUO"
+]
+},
+"tides-of-history:d3mU2KtHwZiJMzAPI9aORmAu0uljgw99e_6xonSI": {
+"regions": [
+"PO"
+]
+},
+"100-objects:14": {
+"regions": [
+"EUO",
+"EUS"
+]
+},
+"the-ancients:627e94d6d3bc110013896592": {
+"regions": [
+"AS"
+]
+},
+"rest-is-history:6372557635647200110318d9": {
+"lloc": null,
+"regions": [
+"AL"
+]
+},
+"rest-is-history:481263d6-405c-11f0-839d-d7beff4fbd4e": {
+"lloc": {
+"nom": "Florence",
+"lat": 43.77,
+"lon": 11.256
+}
+},
+"rest-is-history:02550136-453f-11f0-9054-5b2dc31ef1b0": {
+"lloc": {
+"nom": "Florence",
+"lat": 43.77,
+"lon": 11.256
+}
+},
+"rest-is-history:1deb6f9c-4545-11f0-8b3d-7bfdbee6664f": {
+"lloc": {
+"nom": "Florence",
+"lat": 43.77,
+"lon": 11.256
+}
+},
+"rest-is-history:2fa34374-4caf-11f0-98e7-7fd584575b46": {
+"lloc": {
+"nom": "Florence",
+"lat": 43.77,
+"lon": 11.256
+}
+}
+}
