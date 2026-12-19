@@ -42,11 +42,11 @@ const FONT = Object.fromEntries(Object.entries(hores).map(([k, h]) => [k, h ** 0
 // ── Sèries ── [nom, número de part]
 const NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8, ix: 9, x: 10 };
 function part(t) {
-  const m = t.match(/^(.*?)[\s:,.(–-]*\b(?:part|ep|episode)\.?\s+(\d+|one|two|three|four|five|six|[ivx]+)\b/i);
+  const m = t.match(/^(.*?)[\s:,.(–-]*\b(?:part|pt|ep|episode)\.?\s+(\d+|one|two|three|four|five|six|[ivx]+)\b/i);
   if (!m) return null;
   const n = NUM[m[2].toLowerCase()] ?? +m[2];
   // «The Fall of the Incas: Empire of Gold (Part 1)» → la sèrie és el que hi ha abans dels dos punts
-  const nom = (/\((?:part|ep)/i.test(t) && m[1].includes(':') ? m[1].slice(0, m[1].indexOf(':')) : m[1]).trim().toLowerCase();
+  const nom = (/\((?:part|pt|ep)/i.test(t) && m[1].includes(':') ? m[1].slice(0, m[1].indexOf(':')) : m[1]).trim().toLowerCase();
   return n ? [nom, n] : null;
 }
 const serieDe = x => { const p = part(x.e.titol); return p && p[0] ? `${x.e.podcast}|${p[0]}` : null; };

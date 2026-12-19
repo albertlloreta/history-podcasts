@@ -9,7 +9,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 OUT = 'radio/durations.json'
 OFFSET = {'in-our-time': 73, 'revolutions': 0, 'rest-is-history': -165, 'empire': -104, 'the-ancients': 198, 'gone-medieval': 254,
           'tides-of-history': 305, 'youre-dead-to-me': 109, 'past-present-future': -149, 'history-of-byzantium': 65, 'history-of-egypt': -14,
-          'history-of-persia': 389, 'china-history': 38}
+          'history-of-persia': 389, 'china-history': 38, 'stuff-you-missed': 205}
 MESURA = {'ottoman-history', 'gresham-college'}
 def mesura(u):
     r = subprocess.run(['nice', 'ffprobe', '-v', 'error', '-user_agent', 'Mozilla/5.0 (Macintosh) AppleWebKit/605 Safari/605', '-show_entries', 'format=duration', '-of', 'csv=p=0', u], capture_output=True, text=True, timeout=90)

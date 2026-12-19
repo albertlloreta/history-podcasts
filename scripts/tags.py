@@ -15,7 +15,7 @@ TM={l.split(':',1)[0]:re.compile(r'(?<!\w)(?:'+l.split(':',1)[1].strip()+r')(?!\
 
 # Quan el text no diu on passa: regió i tema habituals de la font o del curs
 FONT={'history-of-egypt':('NA','pol'),'history-of-byzantium':('PO EUS','pol'),'history-of-persia':('PO','pol'),'history-of-rome':('EUS','pol'),
- 'china-history':('AO','pol'),'ottoman-history':('PO','soc'),'africa-past-present':('AS','soc'),'historias':('AL','pol'),
+ 'china-history':('AO','pol'),'history-of-japan':('AO','pol'),'stuff-you-missed':('','soc'),'ottoman-history':('PO','soc'),'africa-past-present':('AS','soc'),'historias':('AL','pol'),
  'past-present-future':('','fil pol'),'gone-medieval':('','soc'),'revolutions':('','pol'),'the-ancients':('','arqu'),'tides-of-history':('','soc'),
  'empire':('','pol'),'gresham-college':('','cul'),'the-forum':('','cul'),'literature-and-history':('','lit'),'100-objects':('','art arqu'),
  'rest-is-history':('','pol'),'in-our-time':('','fil'),'youre-dead-to-me':('','soc'),'fall-of-civilizations':('','pol')}
@@ -25,7 +25,7 @@ CURS={'The Civil War and Reconstruction':('AN','pol gue'),'The American Revoluti
 # Sèries de Revolutions, per número
 REV={'1':'EUO','2':'AN','3':'EUO','4':'AL','5':'AL','6':'EUO','7':'EUC EUO','8':'EUO','9':'AL','10':'EUE'}
 # Fonts d'un sol món: la regió habitual hi és sempre
-FIX={'history-of-egypt','history-of-byzantium','history-of-persia','history-of-rome','china-history'}
+FIX={'history-of-egypt','history-of-byzantium','history-of-persia','history-of-rome','china-history','history-of-japan'}
 
 U=r"(?:University|College|Institute|School|Museum|Library|Centre|Center|Press|Academy|Universit[àéy]\w*)"
 AFIL=re.compile(rf"(?:{U} (?:of|at|for) (?:the )?[A-Z][\w'’.-]+(?:[ ,]+(?:(?:and|of|the|at|in) )*[A-Z][\w'’.-]+){{0,4}}|(?:[A-Z][\w'’.&-]+ ){{1,4}}{U}(?:,? [A-Z][\w-]+)?|\((?:[^()]*{U}[^()]*)\)|(?:Professor|Lecturer|Reader|Fellow|Chair|Curator)s?(?: Emeritus| Emerita)? (?:of|in|at) [^.;,]{{3,70}})")

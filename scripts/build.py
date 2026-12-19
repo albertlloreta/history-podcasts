@@ -44,7 +44,8 @@ P={'hor':('history-of-rome','https://historyofrome.libsyn.com/'),'rev':('revolut
    'per':('history-of-persia','https://historyofpersiapodcast.com/'),'chp':('china-history','https://teacup.media/chinahistorypodcast'),
    'ohp':('ottoman-history','https://www.ottomanhistorypodcast.com/'),'afr':('africa-past-present','https://afripod.aodl.org/'),
    'his':('historias','https://www.secolas.org/'),'lit':('literature-and-history','https://literatureandhistory.com/'),
-   'gre':('gresham-college','https://www.gresham.ac.uk/'),'fob':('the-forum','https://www.bbc.co.uk/programmes/p004kln9')}
+   'gre':('gresham-college','https://www.gresham.ac.uk/'),'fob':('the-forum','https://www.bbc.co.uk/programmes/p004kln9'),
+   'sym':('stuff-you-missed','https://www.iheart.com/podcast/stuff-you-missed-in-history-cl-21124503/'),'jap':('history-of-japan','https://historyofjapan.libsyn.com/')}
 # Africa Past & Present només titula «Episode 12:»: els títols són nostres, fets a partir de la descripció
 TIT={'afr':L('afr-titols.json')}
 PROMO=re.compile(r"live tour|on tour this|see them live|lrb\.me|LRB Empire|goalhanger|left peg|\d+% off|with code +[A-Z]{4}|sale ends|to download, go to|on the go with your mobile|be the first to know|a production (?:by|for)|production for bbc|it.s called past lives|brand-new history show|i wrote a book|you can pre-?order|^pre-?order|get the verge|real person who lived in the past|christmas presents\?|rating and review|who don.t like history!|^know your power|^the history of egypt podcast:|^music:|https?://|www\.|\.com\b|@\w|#\w|subscri|sign up|patreon|\bad[- ]free|produced by|producers?\b|edited by|editor:|our book|book is now|is now available|tickets?\b|club\b|newsletter|learn more|privacy|advert|sponsor|wherever you get|listen (early|now)|join wondery|history hit|^more$|see omnystudio|follow us|twitter|instagram|theme music|audio (engineer|production)|artlist|epidemic sound|all music|vote for|bonus episode|out now|next time:?$|coming (up|next)|available now|gift (?:card|subscription|voucher)|discount|promo code|free trial|research(ed|er) by|written by|presented by|hosted on acast|brought to you by|listener survey|airwave podcast|script and research|script by|next time on|new podcast|new show|hosted by:|social media|on social|megaphone\.fm|adchoices|youtube:|click for more",re.I)
@@ -59,8 +60,14 @@ def sinopsi(d):
     t=re.sub(r'[\s_*-]{3,}',' ',t).strip(' _*-')
     if len(t)>700: t=t[:700].rsplit(' ',1)[0].rstrip(' ,;:–-')+'…'
     return t if len(t)>25 else ''
+# Stuff You Missed i History of Japan: fora bibliografia, notes i avisos. Si tot sembla promoció («Tune in to learn more…»), es deixa el text net
+def retalla(d):
+    return re.split(r'\s*(?:Learn more about your ad-?\s?choices|See omnystudio|Read the show notes|\bResearch:|[Ss]how notes?\s+(?:are |is )?(?:available )?here|Sources, show notes|Show notes and episode transcript|Here.s a link to (?:the|our) show notes|Here are the show notes|You can read the show notes|(?:You can )?[Ll]isten to the episode here)',d)[0].strip()
 def titol(k,t):
     t=re.sub(r'\s+',' ',t).strip()
+    if k=='jap':
+        m=re.match(r'Episol?de (\d+)\s*[-–]?\s*',t)
+        if m: return m[1],t[m.end():].strip()
     if k in('trih','emp','hor','rev'):
         m=re.match({'trih':r'(\d+)\s?[.:]\s*','emp':r'(\d+)\.\s*','hor':r'(\d{3}[a-e]?)[-:]\s*','rev':r'(\d+\.\d+[a-z]?)\s?-?\s*'}[k],t)
         if m: return m[1].lstrip('0') if k=='hor' else m[1],t[m.end():].strip()
@@ -77,8 +84,11 @@ for k,(font,web) in P.items():
         u=x['audio']
         if not u: continue
         link=x['enllac'] or web
+        de=x['descripcio']
+        if k in('sym','jap'): de=retalla(de)
+        sin=sinopsi(de) or (re.sub(r'\s+',' ',de)[:700] if k in('sym','jap') and len(de)>25 else '')
         pid=re.sub(r'\W+','-',x['guid']).strip('-')[-40:] or p[0]
-        add(font,'lecture' if k=='gre' else 'podcast',x,int(p[1]),int(p[-1]),id=pid,num=num,titol=t,data_emissio=x['data'],descripcio=sinopsi(x['descripcio']),enllac=https(link),audio=https(u.split('?')[0]))
+        add(font,'lecture' if k=='gre' else 'podcast',x,int(p[1]),int(p[-1]),id=pid,num=num,titol=t,data_emissio=x['data'],descripcio=sin,enllac=https(link),audio=https(u.split('?')[0]))
 y=L('yale-brut.json'); CURS={}
 for p in dates('yale-dates.txt'):
     x=y[int(p[0])]
