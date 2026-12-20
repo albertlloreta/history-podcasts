@@ -277,5 +277,30 @@
 "lat": 43.77,
 "lon": 11.256
 }
+},
+"empire:2a42e00c-f888-11f1-96f7-d77148698097": {
+"regions": [
+"AN",
+"EUE"
+]
+},
+"gone-medieval:6b193d168d20e768360d6511": {
+"regions": [
+"EUO"
+],
+"tematiques": [
+"dre",
+"gen"
+]
+},
+"gresham-college:Buzzsprout-20288580": {
+"regions": [
+"EUO",
+"AS"
+],
+"tematiques": [
+"gen",
+"med"
+]
 }
 }
