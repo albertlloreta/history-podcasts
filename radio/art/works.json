@@ -1,1 +1,933 @@
-[{"f": "chauvet", "era": "prehistoria", "any": -30000, "t": "Horses from Chauvet Cave (replica), about 31,000 years ago", "pag": "https://commons.wikimedia.org/wiki/File:Paintings_from_the_Chauvet_cave_(museum_replica).jpg"}, {"f": "lascaux", "era": "prehistoria", "any": -17000, "t": "Lascaux Cave, about 17,000 years ago", "pag": "https://commons.wikimedia.org/wiki/File:Lascaux_painting.jpg"}, {"f": "mans", "era": "prehistoria", "any": -7300, "t": "Cueva de las Manos, Patagonia, c. 7300 BC", "pag": "https://commons.wikimedia.org/wiki/File:SantaCruz-CuevaManos-P2210651b.jpg"}, {"f": "cogul", "era": "prehistoria", "any": -5000, "t": "Rock art of Roca dels Moros, El Cogul, copied by Joan Cabré, 1915", "pag": "https://commons.wikimedia.org/wiki/File:Juan_Cabr%C3%A9_relev%C3%A9_de_Roca_dels_Moros_1915.jpg"}, {"f": "ur", "era": "antiguitat", "any": -2500, "t": "Standard of Ur, c. 2500 BC", "pag": "https://commons.wikimedia.org/wiki/File:Standard_of_Ur_-_War.jpg"}, {"f": "akrotiri", "era": "antiguitat", "any": -1600, "t": "Ship Procession fresco, Akrotiri, Santorini, c. 1600 BC", "pag": "https://commons.wikimedia.org/wiki/File:Ship_procession_fresco,_part_4,_Akrotiri,_Greece.jpg"}, {"f": "nebamun", "era": "antiguitat", "any": -1350, "t": "Nebamun hunting in the marshes, Thebes, c. 1350 BC", "pag": "https://commons.wikimedia.org/wiki/File:Tomb_of_Nebamun.jpg"}, {"f": "issos", "era": "antiguitat", "any": -100, "t": "Alexander Mosaic, Pompeii, c. 100 BC", "pag": "https://commons.wikimedia.org/wiki/File:Alexander_(Battle_of_Issus)_Mosaic.jpg"}, {"f": "livia", "era": "antiguitat", "any": -30, "t": "Painted garden from the Villa of Livia, Rome, c. 30 BC", "pag": "https://commons.wikimedia.org/wiki/File:Villa_of_Livia_-_Garden_fresco_003.jpg"}, {"f": "bayeux", "era": "medieval", "any": 1070, "t": "Bayeux Tapestry, c. 1070", "pag": "https://commons.wikimedia.org/wiki/File:Bayeux_Tapestry_scene51_Battle_of_Hastings_Norman_knights_and_archers.jpg"}, {"f": "taull", "era": "medieval", "any": 1123, "t": "Christ Pantocrator from Sant Climent de Taüll, c. 1123", "pag": "https://commons.wikimedia.org/wiki/File:Pantocr%C3%A0tor_de_Ta%C3%BCll.jpg"}, {"f": "lorenzetti", "era": "medieval", "any": 1338, "t": "The Effects of Good Government, Ambrogio Lorenzetti, 1338–1339", "pag": "https://commons.wikimedia.org/wiki/File:Ambrogio_Lorenzetti_-_Effects_of_Good_Government_in_the_city_-_Google_Art_Project.jpg"}, {"f": "atles", "era": "medieval", "any": 1375, "t": "Catalan Atlas, Cresques Abraham, 1375", "pag": "https://commons.wikimedia.org/wiki/File:1375_Atlas_Catalan_Abraham_Cresques_(cropped).jpg"}, {"f": "bruegel", "era": "moderna", "any": 1565, "t": "Hunters in the Snow, Pieter Bruegel the Elder, 1565", "pag": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_Hunters_in_the_Snow_(Winter)_-_Google_Art_Project.jpg"}, {"f": "lepant", "era": "moderna", "any": 1571, "t": "The Battle of Lepanto, unknown artist, late 16th century", "pag": "https://commons.wikimedia.org/wiki/File:Battle_of_Lepanto_1571.jpg"}, {"f": "breda", "era": "moderna", "any": 1635, "t": "The Surrender of Breda, Diego Velázquez, 1635", "pag": "https://commons.wikimedia.org/wiki/File:Velazquez-The_Surrender_of_Breda.jpg"}, {"f": "setge", "era": "moderna", "any": 1714, "t": "The Siege of Barcelona in 1714, engraving by Jacques Rigaud", "pag": "https://commons.wikimedia.org/wiki/File:Setge_de_Barcelona_per_les_tropes_de_Felip_V,_1714.jpg"}, {"f": "qingming", "era": "moderna", "any": 1736, "t": "Along the River During the Qingming Festival, Qing court version, 1736", "pag": "https://commons.wikimedia.org/wiki/File:Along_the_River_7-119-3.jpg"}, {"f": "goya", "era": "contemporania", "any": 1814, "t": "The Third of May 1808, Francisco de Goya, 1814", "pag": "https://commons.wikimedia.org/wiki/File:El_Tres_de_Mayo,_by_Francisco_de_Goya,_from_Prado_(cropped).jpg"}, {"f": "onada", "era": "contemporania", "any": 1831, "t": "The Great Wave off Kanagawa, Katsushika Hokusai, c. 1831", "pag": "https://commons.wikimedia.org/wiki/File:Great_Wave_off_Kanagawa2.jpg"}, {"f": "turner", "era": "contemporania", "any": 1844, "t": "Rain, Steam and Speed, J. M. W. Turner, 1844", "pag": "https://commons.wikimedia.org/wiki/File:Turner_-_Rain,_Steam_and_Speed_-_National_Gallery_file.jpg"}, {"f": "casas", "era": "contemporania", "any": 1900, "t": "The Charge, Ramon Casas, 1899–1903", "pag": "https://commons.wikimedia.org/wiki/File:Ramon_Casas_Charge.jpg"}, {"f": "terra", "era": "contemporania", "any": 1968, "t": "Earthrise, seen from lunar orbit, William Anders (NASA), 1968", "pag": "https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg"}]
+[
+ {
+  "f": "chauvet",
+  "era": "prehistoria",
+  "any": -30000,
+  "t": "Horses from Chauvet Cave (replica), about 31,000 years ago",
+  "pag": "https://commons.wikimedia.org/wiki/File:Paintings_from_the_Chauvet_cave_(museum_replica).jpg",
+  "reg": [
+   "EUO"
+  ]
+ },
+ {
+  "f": "vasnetsov",
+  "era": "prehistoria",
+  "any": -20000,
+  "t": "The Stone Age, Viktor Vasnetsov, 1882–1885",
+  "pag": "https://commons.wikimedia.org/wiki/File:Stone_age_by_Vasnetsov_05.jpg",
+  "reg": [
+   "EUE"
+  ]
+ },
+ {
+  "f": "lascaux",
+  "era": "prehistoria",
+  "any": -17000,
+  "t": "Lascaux Cave, about 17,000 years ago",
+  "pag": "https://commons.wikimedia.org/wiki/File:Lascaux_painting.jpg",
+  "reg": [
+   "EUO"
+  ]
+ },
+ {
+  "f": "altamira",
+  "era": "prehistoria",
+  "any": -14000,
+  "t": "Altamira bison, replica at the Anthropos museum, Brno",
+  "pag": "https://commons.wikimedia.org/wiki/File:Altamira,_bison,_museum_02.JPG",
+  "reg": [
+   "EUS"
+  ]
+ },
+ {
+  "f": "cormon",
+  "era": "prehistoria",
+  "any": -9000,
+  "t": "Cain, Fernand Cormon, 1880",
+  "pag": "https://commons.wikimedia.org/wiki/File:Ca%C3%AFn_Fernand_Cormon.jpg",
+  "reg": [
+   "GLO"
+  ]
+ },
+ {
+  "f": "mans",
+  "era": "prehistoria",
+  "any": -7300,
+  "t": "Cueva de las Manos, Patagonia, c. 7300 BC",
+  "pag": "https://commons.wikimedia.org/wiki/File:SantaCruz-CuevaManos-P2210651b.jpg",
+  "reg": [
+   "AL"
+  ]
+ },
+ {
+  "f": "cogul",
+  "era": "prehistoria",
+  "any": -5000,
+  "t": "Rock art of Roca dels Moros, El Cogul, copied by Joan Cabré, 1915",
+  "pag": "https://commons.wikimedia.org/wiki/File:Juan_Cabr%C3%A9_relev%C3%A9_de_Roca_dels_Moros_1915.jpg",
+  "reg": [
+   "EUS"
+  ]
+ },
+ {
+  "f": "stonehenge",
+  "era": "prehistoria",
+  "any": -3000,
+  "t": "Stonehenge, John Constable, 1835",
+  "pag": "https://commons.wikimedia.org/wiki/File:John_Constable_-_Stonehenge_-_Google_Art_Project.jpg",
+  "reg": [
+   "EUO"
+  ]
+ },
+ {
+  "f": "ur",
+  "era": "antiguitat",
+  "any": -2500,
+  "t": "Standard of Ur, c. 2500 BC",
+  "pag": "https://commons.wikimedia.org/wiki/File:Standard_of_Ur_-_War.jpg",
+  "reg": [
+   "PO"
+  ]
+ },
+ {
+  "f": "akrotiri",
+  "era": "antiguitat",
+  "any": -1600,
+  "t": "Ship Procession fresco, Akrotiri, Santorini, c. 1600 BC",
+  "pag": "https://commons.wikimedia.org/wiki/File:Ship_procession_fresco,_part_4,_Akrotiri,_Greece.jpg",
+  "reg": [
+   "EUS"
+  ]
+ },
+ {
+  "f": "cnossos",
+  "era": "antiguitat",
+  "any": -1450,
+  "t": "Bull-leaping fresco, Knossos, c. 1450 BC",
+  "pag": "https://commons.wikimedia.org/wiki/File:Knossos_bull_leaping_fresco.jpg",
+  "reg": [
+   "EUS"
+  ]
+ },
+ {
+  "f": "nebamun",
+  "era": "antiguitat",
+  "any": -1350,
+  "t": "Nebamun hunting in the marshes, Thebes, c. 1350 BC",
+  "pag": "https://commons.wikimedia.org/wiki/File:Tomb_of_Nebamun.jpg",
+  "reg": [
+   "NA"
+  ]
+ },
+ {
+  "f": "hunefer",
+  "era": "antiguitat",
+  "any": -1275,
+  "t": "Book of the Dead of Hunefer, c. 1275 BC",
+  "pag": "https://commons.wikimedia.org/wiki/File:The_judgement_of_the_dead_in_the_presence_of_Osiris.jpg",
+  "reg": [
+   "NA"
+  ]
+ },
+ {
+  "f": "abusimbel",
+  "era": "antiguitat",
+  "any": -1265,
+  "t": "The Great Temple of Abu Simbel, David Roberts, 1838",
+  "pag": "https://commons.wikimedia.org/wiki/File:David_Roberts_Great_Temple_Aboo_Simbel.jpg",
+  "reg": [
+   "NA"
+  ]
+ },
+ {
+  "f": "ishtar",
+  "era": "antiguitat",
+  "any": -575,
+  "t": "Lion from the Ishtar Gate, Babylon, c. 575 BC",
+  "pag": "https://commons.wikimedia.org/wiki/File:Walking_Lion_from_Ishtar_Gate_of_Nebuchadnezzar_II_of_Babylon,_reconstructed_with_original_bricks_at_the_Pergamon_Museum_in_Berlin,_575_BC_(28086683584).jpg",
+  "reg": [
+   "PO"
+  ]
+ },
+ {
+  "f": "susa",
+  "era": "antiguitat",
+  "any": -510,
+  "t": "Frieze of Archers, Susa, c. 510 BC",
+  "pag": "https://commons.wikimedia.org/wiki/File:Archer_frieze_Louvre_AOD487.jpg",
+  "reg": [
+   "PO"
+  ]
+ },
+ {
+  "f": "tarquinia",
+  "era": "antiguitat",
+  "any": -470,
+  "t": "Tomb of the Leopards, Tarquinia, c. 470 BC",
+  "pag": "https://commons.wikimedia.org/wiki/File:Tarquinia_Tomb_of_the_Leopards.jpg",
+  "reg": [
+   "EUS"
+  ]
+ },
+ {
+  "f": "fidies",
+  "era": "antiguitat",
+  "any": -438,
+  "t": "Phidias Showing the Frieze of the Parthenon, Lawrence Alma-Tadema, 1868",
+  "pag": "https://commons.wikimedia.org/wiki/File:1868_Lawrence_Alma-Tadema_-_Phidias_Showing_the_Frieze_of_the_Parthenon_to_his_Friends.jpg",
+  "reg": [
+   "EUS"
+  ]
+ },
+ {
+  "f": "socrates",
+  "era": "antiguitat",
+  "any": -399,
+  "t": "The Death of Socrates, Jacques-Louis David, 1787",
+  "pag": "https://commons.wikimedia.org/wiki/File:The_Death_of_Socrates_MET_DP-13139-001.jpg",
+  "reg": [
+   "EUS"
+  ]
+ },
+ {
+  "f": "hannibal",
+  "era": "antiguitat",
+  "any": -218,
+  "t": "Hannibal Crossing the Alps, J. M. W. Turner, 1812",
+  "pag": "https://commons.wikimedia.org/wiki/File:Joseph_Mallord_William_Turner_081.jpg",
+  "reg": [
+   "EUS",
+   "NA"
+  ]
+ },
+ {
+  "f": "issos",
+  "era": "antiguitat",
+  "any": -100,
+  "t": "Alexander Mosaic, Pompeii, c. 100 BC",
+  "pag": "https://commons.wikimedia.org/wiki/File:Alexander_(Battle_of_Issus)_Mosaic.jpg",
+  "reg": [
+   "EUS",
+   "PO"
+  ]
+ },
+ {
+  "f": "cicero",
+  "era": "antiguitat",
+  "any": -63,
+  "t": "Cicero Denounces Catiline, Cesare Maccari, 1889",
+  "pag": "https://commons.wikimedia.org/wiki/File:Cicero_Denounces_Catiline_in_the_Roman_Senate_by_Cesare_Maccari_-_4.jpg",
+  "reg": [
+   "EUS"
+  ]
+ },
+ {
+  "f": "misteris",
+  "era": "antiguitat",
+  "any": -60,
+  "t": "Fresco from the Villa of the Mysteries, Pompeii, c. 60 BC",
+  "pag": "https://commons.wikimedia.org/wiki/File:Roman_fresco_Villa_dei_Misteri_Pompeii_005.jpg",
+  "reg": [
+   "EUS"
+  ]
+ },
+ {
+  "f": "livia",
+  "era": "antiguitat",
+  "any": -30,
+  "t": "Painted garden from the Villa of Livia, Rome, c. 30 BC",
+  "pag": "https://commons.wikimedia.org/wiki/File:Villa_of_Livia_-_Garden_fresco_003.jpg",
+  "reg": [
+   "EUS"
+  ]
+ },
+ {
+  "f": "pompeia",
+  "era": "antiguitat",
+  "any": 79,
+  "t": "The Destruction of Pompeii and Herculaneum, John Martin, 1822",
+  "pag": "https://commons.wikimedia.org/wiki/File:Destruction_of_Pompeii_and_Herculaneum.jpg",
+  "reg": [
+   "EUS"
+  ]
+ },
+ {
+  "f": "gladiadors",
+  "era": "antiguitat",
+  "any": 80,
+  "t": "Pollice Verso, Jean-Léon Gérôme, 1872",
+  "pag": "https://commons.wikimedia.org/wiki/File:Jean-Leon_Gerome_Pollice_Verso.jpg",
+  "reg": [
+   "EUS"
+  ]
+ },
+ {
+  "f": "philae",
+  "era": "antiguitat",
+  "any": 100,
+  "t": "The Temple of Philae, David Roberts, 1838",
+  "pag": "https://commons.wikimedia.org/wiki/File:David_Roberts_Hypaethral_Temple_Philae.jpg",
+  "reg": [
+   "NA"
+  ]
+ },
+ {
+  "f": "cole",
+  "era": "antiguitat",
+  "any": 150,
+  "t": "The Consummation of Empire, Thomas Cole, 1836",
+  "pag": "https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Consummation_The_Course_of_the_Empire_1836.jpg",
+  "reg": [
+   "EUS"
+  ]
+ },
+ {
+  "f": "cole-destruccio",
+  "era": "antiguitat",
+  "any": 410,
+  "t": "The Destruction of Empire, Thomas Cole, 1836",
+  "pag": "https://commons.wikimedia.org/wiki/File:The_Course_of_Empire_-_The_Destruction_(IA_the-course-of-empire-the-destruction-thomas-cole).jpg",
+  "reg": [
+   "EUS"
+  ]
+ },
+ {
+  "f": "ajanta",
+  "era": "antiguitat",
+  "any": 480,
+  "t": "Ajanta cave painting, 5th century",
+  "pag": "https://commons.wikimedia.org/wiki/File:Hamsa_j%C3%A2taka,_Ajanta,_India.jpg",
+  "reg": [
+   "ASM"
+  ]
+ },
+ {
+  "f": "facundus",
+  "era": "medieval",
+  "any": 1047,
+  "t": "Facundus Beatus, 1047",
+  "pag": "https://commons.wikimedia.org/wiki/File:B_Facundus_173.jpg",
+  "reg": [
+   "EUS"
+  ]
+ },
+ {
+  "f": "bayeux",
+  "era": "medieval",
+  "any": 1070,
+  "t": "Bayeux Tapestry, c. 1070",
+  "pag": "https://commons.wikimedia.org/wiki/File:Bayeux_Tapestry_scene51_Battle_of_Hastings_Norman_knights_and_archers.jpg",
+  "reg": [
+   "EUO"
+  ]
+ },
+ {
+  "f": "jerusalem",
+  "era": "medieval",
+  "any": 1099,
+  "t": "The Taking of Jerusalem, Émile Signol, 1847",
+  "pag": "https://commons.wikimedia.org/wiki/File:Taking_of_Jerusalem_by_the_Crusaders,_15th_July_1099.jpg",
+  "reg": [
+   "PO",
+   "EUO"
+  ]
+ },
+ {
+  "f": "taull",
+  "era": "medieval",
+  "any": 1123,
+  "t": "Christ Pantocrator from Sant Climent de Taüll, c. 1123",
+  "pag": "https://commons.wikimedia.org/wiki/File:Pantocr%C3%A0tor_de_Ta%C3%BCll.jpg",
+  "reg": [
+   "EUS"
+  ]
+ },
+ {
+  "f": "dresden",
+  "era": "medieval",
+  "any": 1200,
+  "t": "Dresden Codex, Maya, 11th–13th century",
+  "pag": "https://commons.wikimedia.org/wiki/File:Dresden_Codex_pp.58-62_78.jpg",
+  "reg": [
+   "AL"
+  ]
+ },
+ {
+  "f": "portopi",
+  "era": "medieval",
+  "any": 1229,
+  "t": "Murals of the Conquest of Mallorca, c. 1285–1290",
+  "pag": "https://commons.wikimedia.org/wiki/File:Batalla_de_Portop%C3%AD-Pintures_murals_conquesta_de_Mallorca.jpg",
+  "reg": [
+   "EUS"
+  ]
+ },
+ {
+  "f": "maqamat",
+  "era": "medieval",
+  "any": 1237,
+  "t": "Maqamat of al-Hariri, Yahya al-Wasiti, 1237",
+  "pag": "https://commons.wikimedia.org/wiki/File:Yahy%C3%A2_ibn_Mahm%C3%BBd_al-W%C3%A2sit%C3%AE_005.jpg",
+  "reg": [
+   "PO"
+  ]
+ },
+ {
+  "f": "kublai",
+  "era": "medieval",
+  "any": 1280,
+  "t": "Kublai Khan Hunting, Liu Guandao, 1280",
+  "pag": "https://commons.wikimedia.org/wiki/File:Liu-Kuan-Tao-Jagd.JPG",
+  "reg": [
+   "AO"
+  ]
+ },
+ {
+  "f": "alfons",
+  "era": "medieval",
+  "any": 1283,
+  "t": "Alfonso X, Book of Games, 1283",
+  "pag": "https://commons.wikimedia.org/wiki/File:Libro_de_los_Juegos,_Alfonso_X_y_su_corte.jpg",
+  "reg": [
+   "EUS"
+  ]
+ },
+ {
+  "f": "suenaga",
+  "era": "medieval",
+  "any": 1293,
+  "t": "Mongol Invasion Scrolls, Japan, c. 1293",
+  "pag": "https://commons.wikimedia.org/wiki/File:Samurai_Takezaki_Suenaga_detail_M%C5%8Dko_Sh%C5%ABrai_Ekotoba.jpg",
+  "reg": [
+   "AO"
+  ]
+ },
+ {
+  "f": "lorenzetti",
+  "era": "medieval",
+  "any": 1338,
+  "t": "The Effects of Good Government, Ambrogio Lorenzetti, 1338–1339",
+  "pag": "https://commons.wikimedia.org/wiki/File:Ambrogio_Lorenzetti_-_Effects_of_Good_Government_in_the_city_-_Google_Art_Project.jpg",
+  "reg": [
+   "EUS"
+  ]
+ },
+ {
+  "f": "crecy",
+  "era": "medieval",
+  "any": 1346,
+  "t": "The Battle of Crécy, Froissart’s Chronicles, 15th century",
+  "pag": "https://commons.wikimedia.org/wiki/File:Battle_of_crecy_froissart.jpg",
+  "reg": [
+   "EUO"
+  ]
+ },
+ {
+  "f": "atles",
+  "era": "medieval",
+  "any": 1375,
+  "t": "Catalan Atlas, Cresques Abraham, 1375",
+  "pag": "https://commons.wikimedia.org/wiki/File:1375_Atlas_Catalan_Abraham_Cresques_(cropped).jpg",
+  "reg": [
+   "EUS",
+   "GLO"
+  ]
+ },
+ {
+  "f": "berry",
+  "era": "medieval",
+  "any": 1412,
+  "t": "Très Riches Heures du Duc de Berry, 15th century",
+  "pag": "https://commons.wikimedia.org/wiki/File:Les_Tr%C3%A8s_Riches_Heures_du_duc_de_Berry_octobre_detail.jpg",
+  "reg": [
+   "EUO"
+  ]
+ },
+ {
+  "f": "uccello",
+  "era": "medieval",
+  "any": 1438,
+  "t": "The Battle of San Romano, Paolo Uccello, c. 1438–1440",
+  "pag": "https://commons.wikimedia.org/wiki/File:San_Romano_Battle_(Paolo_Uccello,_London)_01.jpg",
+  "reg": [
+   "EUS"
+  ]
+ },
+ {
+  "f": "palerm",
+  "era": "medieval",
+  "any": 1446,
+  "t": "The Triumph of Death, Palermo, c. 1446",
+  "pag": "https://commons.wikimedia.org/wiki/File:Palermo_-_Palazzo_Abatellis_2371.jpg",
+  "reg": [
+   "EUS"
+  ]
+ },
+ {
+  "f": "atenes",
+  "era": "moderna",
+  "any": 1510,
+  "t": "The School of Athens, Raphael, 1509–1511",
+  "pag": "https://commons.wikimedia.org/wiki/File:Raphael_School_of_Athens.jpg",
+  "reg": [
+   "EUS"
+  ]
+ },
+ {
+  "f": "tenochtitlan",
+  "era": "moderna",
+  "any": 1521,
+  "t": "The Conquest of Tenochtitlan, 17th century",
+  "pag": "https://commons.wikimedia.org/wiki/File:Conquista-de-M%C3%A9xico-por-Cort%C3%A9s-Tenochtitlan-Painting.png",
+  "reg": [
+   "AL",
+   "EUS"
+  ]
+ },
+ {
+  "f": "ambaixadors",
+  "era": "moderna",
+  "any": 1533,
+  "t": "The Ambassadors, Hans Holbein the Younger, 1533",
+  "pag": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg",
+  "reg": [
+   "EUO"
+  ]
+ },
+ {
+  "f": "babel",
+  "era": "moderna",
+  "any": 1563,
+  "t": "The Tower of Babel, Pieter Bruegel the Elder, 1563",
+  "pag": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_(Vienna)_-_Google_Art_Project_-_edited.jpg",
+  "reg": [
+   "EUO",
+   "EUC"
+  ]
+ },
+ {
+  "f": "bruegel",
+  "era": "moderna",
+  "any": 1565,
+  "t": "Hunters in the Snow, Pieter Bruegel the Elder, 1565",
+  "pag": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_Hunters_in_the_Snow_(Winter)_-_Google_Art_Project.jpg",
+  "reg": [
+   "EUO",
+   "EUC"
+  ]
+ },
+ {
+  "f": "lepant",
+  "era": "moderna",
+  "any": 1571,
+  "t": "The Battle of Lepanto, unknown artist, late 16th century",
+  "pag": "https://commons.wikimedia.org/wiki/File:Battle_of_Lepanto_1571.jpg",
+  "reg": [
+   "EUS",
+   "PO"
+  ]
+ },
+ {
+  "f": "barcelona-braun",
+  "era": "moderna",
+  "any": 1572,
+  "t": "View of Barcelona, Civitates Orbis Terrarum, 1572",
+  "pag": "https://commons.wikimedia.org/wiki/File:Braun_Barcelona_UBHD.jpg",
+  "reg": [
+   "EUS"
+  ]
+ },
+ {
+  "f": "nanban",
+  "era": "moderna",
+  "any": 1600,
+  "t": "Nanban screen, Kano Naizen, c. 1600",
+  "pag": "https://commons.wikimedia.org/wiki/File:Nanban-Screens-by-Kano-Naizen-c1600.png",
+  "reg": [
+   "AO",
+   "EUS"
+  ]
+ },
+ {
+  "f": "moriscos",
+  "era": "moderna",
+  "any": 1609,
+  "t": "Embarkation of the Moriscos at Valencia, Pere Oromig, c. 1613",
+  "pag": "https://commons.wikimedia.org/wiki/File:Embarco_moriscos_en_el_Grao_de_valencia.jpg",
+  "reg": [
+   "EUS",
+   "NA"
+  ]
+ },
+ {
+  "f": "breda",
+  "era": "moderna",
+  "any": 1635,
+  "t": "The Surrender of Breda, Diego Velázquez, 1635",
+  "pag": "https://commons.wikimedia.org/wiki/File:Velazquez-The_Surrender_of_Breda.jpg",
+  "reg": [
+   "EUO",
+   "EUS"
+  ]
+ },
+ {
+  "f": "blaeu",
+  "era": "moderna",
+  "any": 1635,
+  "t": "Blaeu’s world map, before 1635",
+  "pag": "https://commons.wikimedia.org/wiki/File:Nova_Totius_Terrarum_orbis_Geographica_ac_Hydrographica_Tabula_-_no-nb_krt_00783.jpg",
+  "reg": [
+   "GLO"
+  ]
+ },
+ {
+  "f": "rembrandt",
+  "era": "moderna",
+  "any": 1642,
+  "t": "The Night Watch, Rembrandt, 1642",
+  "pag": "https://commons.wikimedia.org/wiki/File:The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg",
+  "reg": [
+   "EUO"
+  ]
+ },
+ {
+  "f": "meninas",
+  "era": "moderna",
+  "any": 1656,
+  "t": "Las Meninas, Diego Velázquez, 1656",
+  "pag": "https://commons.wikimedia.org/wiki/File:Las_Meninas_01.jpg",
+  "reg": [
+   "EUS"
+  ]
+ },
+ {
+  "f": "londres",
+  "era": "moderna",
+  "any": 1666,
+  "t": "The Great Fire of London, unknown artist, 17th century",
+  "pag": "https://commons.wikimedia.org/wiki/File:Great_Fire_London.jpg",
+  "reg": [
+   "EUO"
+  ]
+ },
+ {
+  "f": "geograf",
+  "era": "moderna",
+  "any": 1669,
+  "t": "The Geographer, Johannes Vermeer, 1669",
+  "pag": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_The_Geographer_-_Google_Art_Project.jpg",
+  "reg": [
+   "EUO"
+  ]
+ },
+ {
+  "f": "setge",
+  "era": "moderna",
+  "any": 1714,
+  "t": "The Siege of Barcelona in 1714, engraving by Jacques Rigaud",
+  "pag": "https://commons.wikimedia.org/wiki/File:Setge_de_Barcelona_per_les_tropes_de_Felip_V,_1714.jpg",
+  "reg": [
+   "EUS"
+  ]
+ },
+ {
+  "f": "surname",
+  "era": "moderna",
+  "any": 1720,
+  "t": "Surname-i Vehbi, Levni, Istanbul, c. 1720",
+  "pag": "https://commons.wikimedia.org/wiki/File:Surname-%C4%B1_H%C3%BCmayun_parade.png",
+  "reg": [
+   "PO"
+  ]
+ },
+ {
+  "f": "qingming",
+  "era": "moderna",
+  "any": 1736,
+  "t": "Along the River During the Qingming Festival, Qing court version, 1736",
+  "pag": "https://commons.wikimedia.org/wiki/File:Along_the_River_7-119-3.jpg",
+  "reg": [
+   "AO"
+  ]
+ },
+ {
+  "f": "wright",
+  "era": "moderna",
+  "any": 1768,
+  "t": "An Experiment on a Bird in the Air Pump, Joseph Wright of Derby, 1768",
+  "pag": "https://commons.wikimedia.org/wiki/File:An_Experiment_on_a_Bird_in_an_Air_Pump_by_Joseph_Wright_of_Derby,_1768.jpg",
+  "reg": [
+   "EUO"
+  ]
+ },
+ {
+  "f": "delaware",
+  "era": "moderna",
+  "any": 1776,
+  "t": "Washington Crossing the Delaware, Emanuel Leutze, 1851",
+  "pag": "https://commons.wikimedia.org/wiki/File:Washington_Crossing_the_Delaware_by_Emanuel_Leutze,_MMA-NYC,_1851.jpg",
+  "reg": [
+   "AN",
+   "EUO"
+  ]
+ },
+ {
+  "f": "coalbrookdale",
+  "era": "contemporania",
+  "any": 1801,
+  "t": "Coalbrookdale by Night, Philip James de Loutherbourg, 1801",
+  "pag": "https://commons.wikimedia.org/wiki/File:Philipp_Jakob_Loutherbourg_d._J._002.jpg",
+  "reg": [
+   "EUO"
+  ]
+ },
+ {
+  "f": "goya",
+  "era": "contemporania",
+  "any": 1814,
+  "t": "The Third of May 1808, Francisco de Goya, 1814",
+  "pag": "https://commons.wikimedia.org/wiki/File:El_Tres_de_Mayo,_by_Francisco_de_Goya,_from_Prado_(cropped).jpg",
+  "reg": [
+   "EUS"
+  ]
+ },
+ {
+  "f": "ayacucho",
+  "era": "contemporania",
+  "any": 1824,
+  "t": "The Battle of Ayacucho, Martín Tovar y Tovar, 19th century",
+  "pag": "https://commons.wikimedia.org/wiki/File:Batalla_de_Ayacucho_by_Mart%C3%ADn_Tovar_y_Tovar_(1827_-_1902).jpg",
+  "reg": [
+   "AL"
+  ]
+ },
+ {
+  "f": "llibertat",
+  "era": "contemporania",
+  "any": 1830,
+  "t": "Liberty Leading the People, Eugène Delacroix, 1830",
+  "pag": "https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Delacroix_-_La_libert%C3%A9_guidant_le_peuple.jpg",
+  "reg": [
+   "EUO"
+  ]
+ },
+ {
+  "f": "onada",
+  "era": "contemporania",
+  "any": 1831,
+  "t": "The Great Wave off Kanagawa, Katsushika Hokusai, c. 1831",
+  "pag": "https://commons.wikimedia.org/wiki/File:Great_Wave_off_Kanagawa2.jpg",
+  "reg": [
+   "AO"
+  ]
+ },
+ {
+  "f": "negrer",
+  "era": "contemporania",
+  "any": 1840,
+  "t": "The Slave Ship, J. M. W. Turner, 1840",
+  "pag": "https://commons.wikimedia.org/wiki/File:Slave-ship.jpg",
+  "reg": [
+   "GLO",
+   "AS",
+   "EUO",
+   "AN"
+  ]
+ },
+ {
+  "f": "turner",
+  "era": "contemporania",
+  "any": 1844,
+  "t": "Rain, Steam and Speed, J. M. W. Turner, 1844",
+  "pag": "https://commons.wikimedia.org/wiki/File:Turner_-_Rain,_Steam_and_Speed_-_National_Gallery_file.jpg",
+  "reg": [
+   "EUO"
+  ]
+ },
+ {
+  "f": "tetuan",
+  "era": "contemporania",
+  "any": 1860,
+  "t": "The Battle of Tetuan, Marià Fortuny, 1863–1865",
+  "pag": "https://commons.wikimedia.org/wiki/File:(Barcelona)_La_batalla_de_Tetuan_-_Mari%C3%A0_Fortuny_Marsal_-_MNAC.jpg",
+  "reg": [
+   "EUS",
+   "NA"
+  ]
+ },
+ {
+  "f": "bierstadt",
+  "era": "contemporania",
+  "any": 1863,
+  "t": "The Rocky Mountains, Albert Bierstadt, 1863",
+  "pag": "https://commons.wikimedia.org/wiki/File:Albert_Bierstadt_-_The_Rocky_Mountains,_Lander%27s_Peak.jpg",
+  "reg": [
+   "AN"
+  ]
+ },
+ {
+  "f": "volga",
+  "era": "contemporania",
+  "any": 1873,
+  "t": "Barge Haulers on the Volga, Ilya Repin, 1870–1873",
+  "pag": "https://commons.wikimedia.org/wiki/File:Ilya_Repin_-_Barge_Haulers_on_the_Volga_-_Google_Art_Project.jpg",
+  "reg": [
+   "EUE"
+  ]
+ },
+ {
+  "f": "tren",
+  "era": "contemporania",
+  "any": 1874,
+  "t": "Steam train on the Yokohama coast, Utagawa Hiroshige III, 1874",
+  "pag": "https://commons.wikimedia.org/wiki/File:Steam-Locomotive-on-the-coast-in-Yokohama-1874-Utagawa-Hiroshige-III.png",
+  "reg": [
+   "AO"
+  ]
+ },
+ {
+  "f": "menzel",
+  "era": "contemporania",
+  "any": 1875,
+  "t": "The Iron Rolling Mill, Adolph von Menzel, 1872–1875",
+  "pag": "https://commons.wikimedia.org/wiki/File:Adolph_Menzel_-_Eisenwalzwerk_-_Google_Art_Project.jpg",
+  "reg": [
+   "EUC"
+  ]
+ },
+ {
+  "f": "planella",
+  "era": "contemporania",
+  "any": 1889,
+  "t": "The Working Girl, Joan Planella, 1889",
+  "pag": "https://commons.wikimedia.org/wiki/File:La_petita_obrera.jpg",
+  "reg": [
+   "EUS"
+  ]
+ },
+ {
+  "f": "garrot",
+  "era": "contemporania",
+  "any": 1894,
+  "t": "Garrote Vil, Ramon Casas, 1894",
+  "pag": "https://commons.wikimedia.org/wiki/File:Garrote_vil,_de_Ram%C3%B3n_Casas.jpg",
+  "reg": [
+   "EUS"
+  ]
+ },
+ {
+  "f": "casas",
+  "era": "contemporania",
+  "any": 1900,
+  "t": "The Charge, Ramon Casas, 1899–1903",
+  "pag": "https://commons.wikimedia.org/wiki/File:Ramon_Casas_Charge.jpg",
+  "reg": [
+   "EUS"
+  ]
+ },
+ {
+  "f": "quart-estat",
+  "era": "contemporania",
+  "any": 1901,
+  "t": "The Fourth Estate, Giuseppe Pellizza da Volpedo, 1901",
+  "pag": "https://commons.wikimedia.org/wiki/File:Quarto_Stato.jpg",
+  "reg": [
+   "EUS"
+  ]
+ },
+ {
+  "f": "gassed",
+  "era": "contemporania",
+  "any": 1918,
+  "t": "Gassed, John Singer Sargent, 1919",
+  "pag": "https://commons.wikimedia.org/wiki/File:Sargent,_John_Singer_(RA)_-_Gassed_-_Google_Art_Project.jpg",
+  "reg": [
+   "EUO",
+   "EUC"
+  ]
+ },
+ {
+  "f": "bolxevic",
+  "era": "contemporania",
+  "any": 1920,
+  "t": "The Bolshevik, Boris Kustodiev, 1920",
+  "pag": "https://commons.wikimedia.org/wiki/File:Kustodiev_The_Bolshevik.jpg",
+  "reg": [
+   "EUE"
+  ]
+ },
+ {
+  "f": "hine",
+  "era": "contemporania",
+  "any": 1930,
+  "t": "Icarus, Empire State Building, Lewis Hine, 1930",
+  "pag": "https://commons.wikimedia.org/wiki/File:Icarus,_Empire_State_Building_MET_DP106525.jpg",
+  "reg": [
+   "AN"
+  ]
+ },
+ {
+  "f": "gandhi",
+  "era": "contemporania",
+  "any": 1930,
+  "t": "Gandhi on the Salt March, 1930",
+  "pag": "https://commons.wikimedia.org/wiki/File:Marche_sel.jpg",
+  "reg": [
+   "ASM"
+  ]
+ },
+ {
+  "f": "xangai",
+  "era": "contemporania",
+  "any": 1934,
+  "t": "The Bund, Shanghai, c. 1934",
+  "pag": "https://commons.wikimedia.org/wiki/File:Shanghai_Bund_seen_from_the_French_Concession.jpg",
+  "reg": [
+   "AO"
+  ]
+ },
+ {
+  "f": "bcn1938",
+  "era": "contemporania",
+  "any": 1938,
+  "t": "Bombing of Barcelona, Italian air force, March 1938",
+  "pag": "https://commons.wikimedia.org/wiki/File:Barcelona_bombing_(1938).jpg",
+  "reg": [
+   "EUS"
+  ]
+ },
+ {
+  "f": "omaha",
+  "era": "contemporania",
+  "any": 1944,
+  "t": "Landing at Omaha Beach, Robert F. Sargent, 6 June 1944",
+  "pag": "https://commons.wikimedia.org/wiki/File:Into_the_Jaws_of_Death_23-0455M_edit.jpg",
+  "reg": [
+   "EUO",
+   "AN",
+   "EUC"
+  ]
+ },
+ {
+  "f": "nagasaki",
+  "era": "contemporania",
+  "any": 1945,
+  "t": "Atomic bomb over Nagasaki, 9 August 1945",
+  "pag": "https://commons.wikimedia.org/wiki/File:Nagasakibomb.jpg",
+  "reg": [
+   "AO",
+   "AN"
+  ]
+ },
+ {
+  "f": "terra",
+  "era": "contemporania",
+  "any": 1968,
+  "t": "Earthrise, seen from lunar orbit, William Anders (NASA), 1968",
+  "pag": "https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg",
+  "reg": [
+   "GLO",
+   "AN"
+  ]
+ }
+]
