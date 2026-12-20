@@ -183,6 +183,13 @@ a { color: inherit; }
 .credit { color: var(--faint); font-size: 0.78rem; }
 .credit a { color: inherit; }
 .foot-credit { margin-top: 1.25rem; }
+.suport { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.25rem 0; }
+.suport a { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.45rem 1rem 0.45rem 0.6rem; border: 1px solid var(--faint); border-radius: 99px; color: var(--fg); font-size: 0.95rem; line-height: 1.3; text-decoration: none; }
+.suport a:hover { border-color: var(--fg); }
+.suport img { width: 28px; height: 28px; object-fit: contain; }
+.suport a:hover .tassa { animation: tassa 0.6s; }
+@keyframes tassa { 25%, 75% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+@media (prefers-reduced-motion: reduce) { .suport a:hover .tassa { animation: none; } }
 
 /* ── Èpoques ── */
 .era-section { margin-bottom: 0.75rem; }
@@ -515,7 +522,10 @@ a { color: inherit; }
     <li><a href="https://oyc.yale.edu/" target="_blank" rel="noopener">Yale Courses</a> (<span data-count="yale"></span> lectures)</li>
   </ul>
   <p class="credit foot-credit">A non-profit educational project, not affiliated with or endorsed by any of the sources. All titles, descriptions, artwork and recordings belong to their producers; audio and video play directly from their servers. To request a correction or removal: <a href="mailto:albert@allr.cat">albert@allr.cat</a>.</p>
-  <p class="credit foot-credit">This site is free and runs no ads of its own. If you find it useful, <a href="https://ko-fi.com/allrallr" target="_blank" rel="noopener">you can support my work on Ko-fi</a>. Contributions go to me, not to the podcasts: please support their producers directly too.</p>
+  <p class="credit foot-credit">This site is free and runs no ads of its own. If you find it useful, you can support my work. Contributions go to me, not to the podcasts: please support their producers directly too.</p>
+  <div class="suport">
+    <a href="https://ko-fi.com/allrallr" target="_blank" rel="noopener"><img class="tassa" src="img/suport/kofi.png" width="28" height="28" alt="" loading="lazy">Support me on Ko-fi</a>
+  </div>
   <p class="credit foot-credit">A project by <a href="https://allr.cat" target="_blank" rel="noopener">Albert Lloreta</a>, in English and in Catalan: <a href="https://historia.allr.cat" lang="ca">Història en pòdcasts</a> (historia.allr.cat) also gathers history podcasts and lectures in Catalan, with <a href="https://historia.allr.cat/radio/" lang="ca">its own radio</a>. Vibecoded with love · <a href="https://allr.cat" target="_blank" rel="noopener">allr.cat</a> · <a href="https://github.com/albertlloreta/history-podcasts" target="_blank" rel="noopener">Open source on GitHub</a> · <a href="/legal.html">Legal notice and privacy</a></p>
 </footer>
 
