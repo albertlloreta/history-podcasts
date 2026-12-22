@@ -45,7 +45,8 @@ P={'hor':('history-of-rome','https://historyofrome.libsyn.com/'),'rev':('revolut
    'ohp':('ottoman-history','https://www.ottomanhistorypodcast.com/'),'afr':('africa-past-present','https://afripod.aodl.org/'),
    'his':('historias','https://www.secolas.org/'),'lit':('literature-and-history','https://literatureandhistory.com/'),
    'gre':('gresham-college','https://www.gresham.ac.uk/'),'fob':('the-forum','https://www.bbc.co.uk/programmes/p004kln9'),
-   'sym':('stuff-you-missed','https://www.iheart.com/podcast/stuff-you-missed-in-history-cl-21124503/'),'jap':('history-of-japan','https://historyofjapan.libsyn.com/')}
+   'sym':('stuff-you-missed','https://www.iheart.com/podcast/stuff-you-missed-in-history-cl-21124503/'),'jap':('history-of-japan','https://historyofjapan.libsyn.com/'),
+   'htd':('history-that-doesnt-suck','https://www.htdspodcast.com/')}
 # Africa Past & Present només titula «Episode 12:»: els títols són nostres, fets a partir de la descripció
 TIT={'afr':L('afr-titols.json')}
 PROMO=re.compile(r"live tour|on tour this|see them live|lrb\.me|LRB Empire|goalhanger|left peg|\d+% off|with code +[A-Z]{4}|sale ends|to download, go to|on the go with your mobile|be the first to know|a production (?:by|for)|production for bbc|it.s called past lives|brand-new history show|i wrote a book|you can pre-?order|^pre-?order|get the verge|real person who lived in the past|christmas presents\?|rating and review|who don.t like history!|^know your power|^the history of egypt podcast:|^music:|https?://|www\.|\.com\b|@\w|#\w|subscri|sign up|patreon|\bad[- ]free|produced by|producers?\b|edited by|editor:|our book|book is now|is now available|tickets?\b|club\b|newsletter|learn more|privacy|advert|sponsor|wherever you get|listen (early|now)|join wondery|history hit|^more$|see omnystudio|follow us|twitter|instagram|theme music|audio (engineer|production)|artlist|epidemic sound|all music|vote for|bonus episode|out now|next time:?$|coming (up|next)|available now|gift (?:card|subscription|voucher)|discount|promo code|free trial|research(ed|er) by|written by|presented by|hosted on acast|brought to you by|listener survey|airwave podcast|script and research|script by|next time on|new podcast|new show|hosted by:|social media|on social|megaphone\.fm|adchoices|youtube:|click for more",re.I)
@@ -71,6 +72,9 @@ def titol(k,t):
     if k in('trih','emp','hor','rev'):
         m=re.match({'trih':r'(\d+)\s?[.:]\s*','emp':r'(\d+)\.\s*','hor':r'(\d{3}[a-e]?)[-:]\s*','rev':r'(\d+\.\d+[a-z]?)\s?-?\s*'}[k],t)
         if m: return m[1].lstrip('0') if k=='hor' else m[1],t[m.end():].strip()
+    if k=='htd':
+        m=re.match(r'(\d+):\s*',t)
+        if m: return m[1],t[m.end():].strip()
     m=k in('byz','per','lit','his','egy','afr') and re.match(r'(?:(?:Byzantine Stories,? |Backer Rewards )?(?:Episode|Historias) )?(\d+(?:\.\d+)?[a-f]?)\s?[-–:.]\s*',t)
     if m and not t.startswith(('Byzantine Stories','Backer Rewards')): return m[1].lstrip('0'),t[m.end():].strip()
     if k=='byz': t=re.sub(r'^(?:Byzantine Stories|Backer Rewards),? Episode \d+\s*[-–]\s*','',t)
@@ -86,6 +90,7 @@ for k,(font,web) in P.items():
         link=x['enllac'] or web
         de=x['descripcio']
         if k in('sym','jap'): de=retalla(de)
+        if k=='htd': de=re.split(r'\s*_{3,}|\s*Connect with us on',de)[0]
         sin=sinopsi(de) or (re.sub(r'\s+',' ',de)[:700] if k in('sym','jap') and len(de)>25 else '')
         pid=re.sub(r'\W+','-',x['guid']).strip('-')[-40:] or p[0]
         add(font,'lecture' if k=='gre' else 'podcast',x,int(p[1]),int(p[-1]),id=pid,num=num,titol=t,data_emissio=x['data'],descripcio=sin,enllac=https(link),audio=https(u.split('?')[0]))
