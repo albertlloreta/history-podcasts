@@ -8,6 +8,9 @@
 <meta name="description" content="A radio station playing history podcasts and lectures around the clock. Everyone hears the same episode at the same time.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23f0644d'/%3E%3Cpath d='M12.5 9.5v13l11-6.5z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://history.allr.cat/radio/">
+<link rel="alternate" hreflang="ca" href="https://historia.allr.cat/radio/">
+<link rel="alternate" hreflang="en" href="https://history.allr.cat/radio/">
+<link rel="alternate" hreflang="it" href="https://storia.allr.cat/radio/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://history.allr.cat/radio/">
 <meta property="og:locale" content="en_GB">
@@ -60,8 +63,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .idioma { flex: 0 0 100%; display: flex; justify-content: flex-end; gap: .4rem; margin-bottom: -.2rem; }
 .idioma a { display: flex; text-decoration: none; }
 .idioma b { font-weight: inherit; }
-.idioma span { display: inline-flex; align-items: center; min-height: 1.6rem; gap: .35rem; padding: .2rem .7rem; border-radius: 999px; background: rgba(255,255,255,.16); color: #fff; font-size: .8rem; text-decoration: none; }
-.idioma a:hover span { background: rgba(255,255,255,.28); }
+.idioma span { display: inline-flex; align-items: center; min-height: 1.75rem; padding: 0 .4rem; color: #fff; font-size: .8rem; text-decoration: none; }
+.idioma a:hover span { text-decoration: underline; text-underline-offset: 3px; }
 .nom a { text-decoration: none; }
 .nom a:hover { text-decoration: underline; }
 #oients { white-space: nowrap; font-size: 1.05rem; text-align: right; font-variant-numeric: tabular-nums; min-height: 1.55em; }
@@ -201,6 +204,17 @@ footer p + p { margin-top: .5rem; }
   .llistes { margin-top: 2.25rem; padding-top: 2rem; }
   #xifres { font-size: 1.2rem; }
 }
+.llengues { flex: none; display: inline-flex; align-items: center; padding: 2px; border-radius: 999px; background: rgba(255,255,255,.16); font-size: .74rem; letter-spacing: .03em; }
+.llengues a, .idioma .llengues a { display: inline-flex; align-items: center; min-height: 1.5rem; padding: 0 .55rem; border-radius: 999px; color: inherit; text-decoration: none; }
+.llengues a[href]:hover { background: rgba(255,255,255,.28); }
+.llengues a[aria-current] { background: #fdf6e3; color: #002b36; font-weight: 600; }
+.llengues-dalt { background: rgba(0,0,0,.45); color: #fff; }
+.llengues-peu { display: none; }
+@media (max-width: 680px) {
+  .llengues-dalt { display: none; }
+  .llengues-peu { display: flex; width: max-content; margin: 0 0 1.4rem; background: #002b36; color: #fdf6e3; font-size: .85rem; }
+  .llengues-peu a { min-height: 2.75rem; min-width: 3.6rem; justify-content: center; }
+}
 </style>
 <script>
 // Live visits: reports which part of the site is being viewed. What it collects and what it doesn't: legal.html
@@ -222,7 +236,7 @@ footer p + p { margin-top: .5rem; }
 <div class="escena">
   <div class="fons" id="fons" aria-hidden="true"></div>
   <header class="cap wrap">
-    <div class="idioma"><a href="https://ko-fi.com/allrallr" target="_blank" rel="noopener"><span>Support&nbsp;&lt;3</span></a><a href="https://historia.allr.cat/radio/" hreflang="ca" aria-label="Catalan version" title="Catalan version"><span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.7 5.7 3.7 9s-1.2 6.3-3.7 9c-2.5-2.7-3.7-5.7-3.7-9S9.5 5.7 12 3z"/></svg><b>Catalan version</b></span></a></div>
+    <div class="idioma"><a href="https://ko-fi.com/allrallr" target="_blank" rel="noopener"><span>Support&nbsp;&lt;3</span></a><nav class="llengues llengues-dalt" aria-label="Language"><a href="https://historia.allr.cat/radio/" hreflang="ca" title="History podcasts in Catalan" aria-label="CAT: History podcasts in Catalan">CAT</a><a aria-current="page" title="History podcasts in English">ENG</a><a href="https://storia.allr.cat/radio/" hreflang="it" title="History podcasts in Italian" aria-label="ITA: History podcasts in Italian">ITA</a></nav></div>
     <p class="nom"><span id="ones">Radio</span> <a href="/" target="_blank" title="Every episode, in chronological order">history.allr.cat</a></p>
     <p id="oients" role="status"></p>
     <p class="lema">A 24/7 digital radio playing history podcasts and lectures.</p>
@@ -276,11 +290,12 @@ footer p + p { margin-top: .5rem; }
 </main>
 
 <footer><div class="wrap">
+  <nav class="llengues llengues-peu" aria-label="Language"><a href="https://historia.allr.cat/radio/" hreflang="ca" title="History podcasts in Catalan" aria-label="CAT: History podcasts in Catalan">CAT</a><a aria-current="page" title="History podcasts in English">ENG</a><a href="https://storia.allr.cat/radio/" hreflang="it" title="History podcasts in Italian" aria-label="ITA: History podcasts in Italian">ITA</a></nav>
   <p id="xifres" hidden></p>
   <p>This is a round-the-clock digital radio playing episodes from a range of history podcasts and lectures. Every episode plays directly from its producer’s own servers, ads included: this page is just another way to come across them. It is a non-profit educational project, not affiliated with or endorsed by any of the sources.</p>
   <p><a href="/" target="_blank">Every episode, in chronological order</a>. Corrections and removals: <a href="mailto:albert@allr.cat">albert@allr.cat</a>. <a href="/legal.html" target="_blank">Legal notice and privacy</a>. <a href="https://github.com/albertlloreta/history-podcasts" target="_blank" rel="noopener">Open source on GitHub</a>.</p>
   <p>This site is free and runs no ads of its own. If you find it useful, <a href="https://ko-fi.com/allrallr" target="_blank" rel="noopener">you can support my work on Ko-fi</a>. Contributions go to me, not to the podcasts: please support their producers directly too.</p>
-  <p>A project by <a href="https://allr.cat" target="_blank" rel="noopener">Albert Lloreta</a>, in English and in Catalan. In Catalan: <a href="https://historia.allr.cat/radio/" lang="ca">La ràdio d’historia.allr.cat</a> and <a href="https://historia.allr.cat/" lang="ca">Història en pòdcasts</a>.</p>
+  <p>A project by <a href="https://allr.cat" target="_blank" rel="noopener">Albert Lloreta</a>. Also in Catalan, <a href="https://historia.allr.cat/radio/" lang="ca">La ràdio d’historia.allr.cat</a>, and in Italian, <a href="https://storia.allr.cat/radio/" lang="it">Radio storia.allr.cat</a>: each language has its own podcasts, not translations.</p>
 </div></footer>
 <audio id="audio" preload="none"></audio>
 
